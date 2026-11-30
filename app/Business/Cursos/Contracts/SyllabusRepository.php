@@ -20,6 +20,9 @@ interface SyllabusRepository
 
     public function deleteTopic(string $courseId, string $topicId): void;
 
+    /** (+) CU26: horario y lugar de la sesión; reinicia el recordatorio. */
+    public function updateSchedule(string $courseId, string $topicId, ?string $startTime, ?string $endTime, ?string $location): void;
+
     public function addResource(string $courseId, string $topicId, string $name, string $url): string;
 
     /** Devuelve false si el recurso no pertenece a ese curso. */

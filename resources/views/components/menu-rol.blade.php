@@ -34,6 +34,7 @@
         'usuarios' => '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.5.6 4 2.5 4 5.5"/>',
         'etiqueta' => '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
         'calendario' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+        'reloj' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
         'grafico' => '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
         'imagen' => '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>',
         'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -51,6 +52,13 @@
             ['notificaciones', 'Notificaciones', 'notificaciones', 'campana', $noLeidas],
         ],
     ]];
+
+    // (+) CU26: calendario para quien asiste o dicta tutorías
+    if ($esEstudiante || $esTutor) {
+        $secciones[0][2][] = ['calendario', 'Mi calendario', 'calendario', 'calendario', null];
+        // (+) CU29: horario académico
+        $secciones[0][2][] = ['horario', 'Mi horario académico', 'horario', 'reloj', null];
+    }
 
     if ($esEstudiante) {
         $items = [

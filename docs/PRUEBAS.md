@@ -28,12 +28,17 @@ CREATE DATABASE sistema_tutorias_uagrm_test;
 | `Flows/ReportesFlowTest` | CU22, CU23 | Totales, mejor tutor, categoría y facultad más solicitadas, mejor tutoría, promedio de inscritos, ocupación, periodo, exportación CSV |
 | `Flows/PortadaPerfilContactoFlowTest` | CU07, CU13, CU14 (+) | Subir/cambiar/quitar portada, formatos y dueño, visibilidad por estado, crear con portada, perfil público del tutor, teléfono solo para inscritos, enlace de WhatsApp |
 | `Flows/LogoSistemaFlowTest` | (+) | Texto por defecto, subir/reemplazar/quitar logo, solo admin, sin SVG, login/registro/menú |
+| `Flows/RecuperarClaveFlowTest` | CU24 (+) | Enlace por correo, token con hash y de un solo uso, vencimiento de 60 min, correo inexistente sin envío, 1 solicitud por minuto, validaciones |
+| `Flows/CertificadoFlowTest` | CU25 (+) | Requisitos (confirmada + finalizada), emisión única, código, verificación pública, botón en Mis inscripciones |
+| `Flows/CalendarioFlowTest` | CU26 (+) | Horario y lugar con validaciones, calendario del estudiante y del tutor, recordatorio único y reiniciado al cambiar la fecha, comando |
+| `Flows/PanelInicioFlowTest` | CU27 (+) | Indicadores por rol (estudiante, tutor, administrador) y pantalla de inicio |
+| `Flows/HorarioRecomendacionFlowTest` | CU29, CU30 (+) | Bloques manuales y validaciones (cruces, domingo, horas), importación de una boleta PDF sintética (agrupa periodos, vista previa, conserva bloques manuales, reimportar), PDF inválido, compatibilidad y recomendaciones, catálogo y detalle, aviso de choque al tutor, pantalla Mi horario y acceso por rol |
 | `Flows/AccesoPorRolTest` | Todos | Matriz de rutas por rol (invitado, estudiante, tutor, administrador), cuenta desactivada, menú por rol |
 
-## Resultado de la última ejecución (17/11/2026)
+## Resultado de la última ejecución (19/11/2026)
 
-- Unitarias + Feature: **25/25** ✅ (los 61 de integración aparecen como *skipped* en esta suite, es lo esperado).
-- Integración: **61/61** ✅.
+- Unitarias + Feature: **25/25** ✅ (los 85 de integración aparecen como *skipped* en esta suite, es lo esperado).
+- Integración: **85/85** ✅ (454 aserciones).
 
 ## Pruebas manuales recomendadas antes de la defensa
 
@@ -43,3 +48,4 @@ CREATE DATABASE sistema_tutorias_uagrm_test;
 4. Asistencia → confirmación → calificación y encuesta → ver reseñas como tutor.
 5. Reportes: filtrar por periodo, exportar CSV (abrir en Excel) e imprimir.
 6. Vista móvil (ancho < 600 px) del menú y de las tablas.
+7. Mi horario académico: importar la boleta real en PDF, revisar la vista previa y confirmar; en Buscar tutorías verificar "Recomendadas para tu horario".

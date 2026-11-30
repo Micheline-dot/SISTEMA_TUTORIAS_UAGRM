@@ -51,7 +51,7 @@ erDiagram
 | perfil_academico | id_perfil_academico PK, biografia, enlaces, conocimiento (text), id_tutor único FK→tutor |
 | categoria | id_categoria PK, nombre v100 único |
 | curso | id_curso PK, titulo v150, modalidad v20, cupos, es_gratuito, id_categoria FK, id_tutor FK→tutor; **(+)** descripcion, fecha_inicio, fecha_finalizacion, estado (`BORRADOR`/`PUBLICADO`/`CANCELADO`/`FINALIZADO`), motivo_cancelacion, fecha_cancelacion, portada v255 (imagen opcional en `storage/app/private/cursos/portadas`, se sirve por ruta autenticada). **(+)** titulo/modalidad/cupos/es_gratuito/id_categoria anulables mientras el curso es borrador |
-| temario | PK (id_curso, id_temario identity), nombre v150, fecha, estado v20; cascade con curso; **(+)** estado `PENDIENTE`/`COMPLETADO` (CHECK, default PENDIENTE) |
+| temario | PK (id_curso, id_temario identity), nombre v150, fecha, estado v20; cascade con curso; **(+)** estado `PENDIENTE`/`COMPLETADO` (CHECK, default PENDIENTE); **(+)** hora_inicio, hora_fin (time), lugar v255 (aula o enlace), recordatorio_enviado bool (CU26) |
 | recurso | PK (id_recurso identity, id_temario, id_curso), nombre v150; FK (id_curso,id_temario)→temario cascade; **(+)** enlace v255 (material como enlace http/https) |
 | inscripcion | id_inscripcion PK, fecha, estado bool (true activa), motivo_cancelacion v500, id_usuario FK→usuario |
 | curso_inscripcion | PK (id_inscripcion, id_curso), estado v20: `activa`, `asistio` (tutor registró asistencia), `confirmada` (estudiante confirmó), `cancelada`, `eliminada` (retirado por tutor) |
@@ -61,7 +61,10 @@ erDiagram
 | documento_solicitud | id_documento PK, nombre v150 (tipo de documento), ruta v500 (PDF en `storage/app/private`), id_solicitud FK cascade |
 | notificacion | id_notificacion PK, mensaje v500, fecha, estado bool (false = no leída); **(+)** titulo v150, enlace v255 (ruta interna). Una notificación por destinatario; estado = leída |
 | notificacion_usuario | PK (id_usuario, id_notificacion), ambas FK cascade |
+| **restablecimiento_clave (+)** | correo v150 PK, token_hash v64 (SHA-256 del token), creado_en. CU24: un token vigente por correo, 60 min, un solo uso |
+| **certificado (+)** | id_certificado PK identity, codigo v20 único (`UAGRM-XXXX-XXXX`), fecha_emision, (id_inscripcion, id_curso) único FK→curso_inscripcion cascade. CU25 |
 | **configuracion (+)** | clave v60 PK, valor v500, actualizado_en. Configuración administrable; `logo` = ruta del logo institucional en `storage/app/private/sistema` |
+| **horario_academico (+)** | id_horario PK identity, id_usuario FK→usuario cascade, dia_semana smallint CHECK 1–6 (lunes–sábado), hora_inicio/hora_fin time CHECK fin > inicio, tipo v15 CHECK (CLASE, TRABAJO, LABORATORIO, OTRO), descripcion v100, origen v10 CHECK (MANUAL, BOLETA), creado_en; índice (id_usuario, dia_semana). CU29–CU30: horario semanal y recomendaciones. Los bloques de un usuario no se superponen (regla validada en `ManageAcademicSchedule`) |
 
 ## 4. Reglas de negocio reflejadas en datos
 

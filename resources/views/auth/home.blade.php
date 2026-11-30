@@ -283,12 +283,9 @@
 
         </section>
 
-        <h2 class="section-title">Actividad académica</h2>
+        <h2 class="section-title">Mi actividad</h2>
 
-        <section class="notice">
-            <strong>Bienvenido al sistema de tutorías.</strong><br>
-            Aquí aparecerá la información de tus tutorías, solicitudes e inscripciones cuando estén disponibles los módulos correspondientes.
-        </section>
+        @include('auth._panel-inicio')
 
     </main>
 

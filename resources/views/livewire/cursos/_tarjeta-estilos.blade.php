@@ -22,4 +22,8 @@
     .tt-card .tt-tutor strong { display: block; color: #172b4d; font-size: 14px; }
     .tt-card .tt-tutor small { color: #8492a6; font-size: 12.5px; }
     .tt-card .estrellas { color: #e0a100; letter-spacing: 1px; }
+    /* (+) CU30 compatibilidad con el horario académico */
+    .tt-card .tt-ajuste { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+    .tt-card .tt-ajuste.si { background: #fff3c4; color: #6b4e00; }
+    .tt-card .tt-ajuste.parcial { background: #fdecea; color: #9b2c22; }
 </style>

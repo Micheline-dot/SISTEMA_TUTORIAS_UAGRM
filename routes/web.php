@@ -3,11 +3,14 @@
 use App\Presentation\Http\Controllers\DocumentoSolicitudHabilitacionController;
 use App\Presentation\Http\Controllers\FotoPerfilController;
 use App\Presentation\Http\Controllers\LogoutController;
+use App\Presentation\Http\Controllers\CertificadoController;
 use App\Presentation\Http\Controllers\LogoSistemaController;
 use App\Presentation\Livewire\Administracion\ConfigurarLogo;
 use App\Presentation\Http\Controllers\PortadaTutoriaController;
 use App\Presentation\Livewire\Cursos\PerfilTutor;
 use App\Presentation\Livewire\Notificaciones\MisNotificaciones;
+use App\Presentation\Livewire\Calendario\MiCalendario;
+use App\Presentation\Livewire\Horario\MiHorario;
 use App\Presentation\Livewire\Tutor\PerfilAcademico;
 use App\Presentation\Livewire\Usuarios\MiPerfil;
 use App\Presentation\Livewire\Administracion\GestionarTutorias;
@@ -19,6 +22,8 @@ use App\Presentation\Livewire\Calificaciones\CalificarTutoria;
 use App\Presentation\Livewire\Calificaciones\ResenasTutor;
 use App\Presentation\Livewire\Auth\Login;
 use App\Presentation\Livewire\Auth\Register;
+use App\Presentation\Livewire\Auth\OlvideClave;
+use App\Presentation\Livewire\Auth\RestablecerClave;
 use App\Presentation\Livewire\Cursos\CatalogoTutorias;
 use App\Presentation\Livewire\Cursos\MisTutorias;
 use App\Presentation\Livewire\Habilitaciones\GestionarSolicitudesHabilitacion;
@@ -40,10 +45,21 @@ Route::get('/', function () {
 Route::get('/sistema/logo', [LogoSistemaController::class, 'logo'])->name('sistema.logo');
 Route::get('/sistema/fondo-login', [LogoSistemaController::class, 'fondoLogin'])->name('sistema.fondo-login');
 
+// (+) CU25 Verificación pública de certificados
+Route::get('/certificados', [CertificadoController::class, 'verificar'])->name('certificados.verificar');
+Route::get('/certificados/{codigo}', [CertificadoController::class, 'ver'])
+    ->where('codigo', '[A-Za-z0-9-]{1,20}')
+    ->name('certificados.ver');
+
 // Invitados (sin sesión) — CU01
 Route::middleware('guest')->group(function () {
     Route::get('/registro', Register::class)->name('register');
     Route::get('/login', Login::class)->name('login');
+    // (+) CU24 Recuperar contraseña
+    Route::get('/olvide-mi-clave', OlvideClave::class)->name('password.request');
+    Route::get('/restablecer-clave/{token}', RestablecerClave::class)
+        ->where('token', '[a-f0-9]{64}')
+        ->name('password.reset');
 });
 
 // Usuarios autenticados
@@ -54,6 +70,12 @@ Route::middleware('auth')->group(function () {
 
     // Notificaciones — CU19 (todos los roles)
     Route::get('/notificaciones', MisNotificaciones::class)->name('notificaciones');
+
+    // (+) CU26 Calendario de sesiones (estudiantes y tutores)
+    Route::get('/calendario', MiCalendario::class)->middleware('rol:ESTUDIANTE,TUTOR')->name('calendario');
+
+    // (+) CU29 Horario académico (estudiantes y tutores)
+    Route::get('/mi-horario', MiHorario::class)->middleware('rol:ESTUDIANTE,TUTOR')->name('horario');
 
     // Mi perfil — CU02 (todos los roles)
     Route::get('/mi-perfil', MiPerfil::class)->name('perfil');
@@ -79,6 +101,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/estudiante/tutores/{tutorId}', PerfilTutor::class)
             ->whereNumber('tutorId')
             ->name('estudiante.tutor');
+        Route::get('/estudiante/tutorias/{courseId}/certificado', [CertificadoController::class, 'emitir'])
+            ->whereNumber('courseId')
+            ->name('estudiante.certificado');
         Route::get('/estudiante/mis-inscripciones', MisInscripciones::class)
             ->name('estudiante.inscripciones');
     });

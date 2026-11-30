@@ -29,6 +29,15 @@
         .cat .sin-val { color: #8492a6; }
         .cat .ver { margin-top: auto; color: #174ea6; font-weight: 700; font-size: 14px; }
         .cat .vacio { background: white; border-radius: 12px; padding: 30px; text-align: center; color: #718096; }
+        .cat .reco { background: #fffbea; border: 1px solid #f5e1a0; border-radius: 14px; padding: 18px 20px; display: grid; gap: 10px; }
+        .cat .reco.aviso { background: white; border-color: #dfe6f0; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
+        .cat .reco h3 { margin: 0; font-size: 17px; color: #4a3800; }
+        .cat .reco p { margin: 0; color: #65738a; font-size: 14px; line-height: 1.5; }
+        .cat .reco-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .cat .reco-cab a { color: #174ea6; font-weight: 700; font-size: 14px; }
+        .cat .reco-ico { font-size: 28px; }
+        .cat .reco-btn { background: #174ea6; color: white; padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+        @media (max-width: 700px) { .cat .reco.aviso { grid-template-columns: 1fr; } }
         @media (max-width: 1000px) { .cat .filtros { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         @media (max-width: 600px) { .cat .filtros { grid-template-columns: 1fr 1fr; } }
     </style>
@@ -42,6 +51,37 @@
                    placeholder="Ej. Cálculo, Ana Pérez, Programación…" aria-label="Buscar tutorías">
         </div>
     </section>
+
+    @include('livewire.cursos._tarjeta-estilos')
+
+    {{-- (+) CU30 Recomendaciones según el horario académico --}}
+    @if (! $tieneHorario)
+        <section class="reco aviso">
+            <span class="reco-ico" aria-hidden="true">🕒</span>
+            <div>
+                <strong>¿Quieres tutorías que no choquen con tus clases?</strong>
+                <p>Registra tu horario académico o importa tu boleta de inscripción y te mostraremos primero las tutorías que encajan en tus horas libres.</p>
+            </div>
+            <a class="reco-btn" href="{{ route('horario') }}" wire:navigate>Subir mi horario</a>
+        </section>
+    @elseif (! $hayFiltros)
+        <section class="reco">
+            <div class="reco-cab">
+                <h3>⭐ Recomendadas para tu horario</h3>
+                <a href="{{ route('horario') }}" wire:navigate>Ver mi horario</a>
+            </div>
+            @if (count($recomendadas) > 0)
+                <p>Ninguna de sus sesiones choca con tus clases.</p>
+                <div class="tt-lista">
+                    @foreach ($recomendadas as $t)
+                        @include('livewire.cursos._tarjeta-tutoria', ['t' => $t, 'ajuste' => $ajustes[$t->id] ?? null, 'clave' => 'reco-'])
+                    @endforeach
+                </div>
+            @else
+                <p>Por ahora no hay tutorías con horario definido que encajen por completo en tus horas libres. Revisa el catálogo: en cada tarjeta verás cuántas sesiones encajan.</p>
+            @endif
+        </section>
+    @endif
 
     <section class="filtros" aria-label="Filtros">
         <div class="campo">
@@ -86,7 +126,12 @@
             </select>
         </div>
         <div class="extra">
-            <label class="check"><input type="checkbox" wire:model.live="conCupos"> Solo con cupos disponibles</label>
+            <span style="display:flex;gap:18px;flex-wrap:wrap">
+                <label class="check"><input type="checkbox" wire:model.live="conCupos"> Solo con cupos disponibles</label>
+                @if ($tieneHorario)
+                    <label class="check"><input type="checkbox" wire:model.live="compatibles"> Solo compatibles con mi horario</label>
+                @endif
+            </span>
             @if ($hayFiltros)
                 <button class="btn-link" wire:click="limpiarFiltros">Limpiar filtros</button>
             @endif
@@ -106,10 +151,9 @@
             @endif
         </div>
     @else
-        @include('livewire.cursos._tarjeta-estilos')
         <div class="tt-lista">
             @foreach ($tutorias as $t)
-                @include('livewire.cursos._tarjeta-tutoria', ['t' => $t])
+                @include('livewire.cursos._tarjeta-tutoria', ['t' => $t, 'ajuste' => $ajustes[$t->id] ?? null])
             @endforeach
         </div>
     @endif

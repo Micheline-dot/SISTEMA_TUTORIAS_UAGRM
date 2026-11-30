@@ -55,6 +55,7 @@
     <a class="volver" href="{{ route('tutor.tutorias') }}" wire:navigate>← Mis tutorías</a>
 
     @if (session('ok')) <div class="ok">{{ session('ok') }}</div> @endif
+    @if (session('aviso')) <div class="err" style="background:#fff4d6;color:#7a5200;">{{ session('aviso') }} <a href="{{ route('horario') }}" wire:navigate style="color:inherit;font-weight:700;">Ver mi horario</a></div> @endif
     @error('general') <div class="err">{{ $message }}</div> @enderror
 
     {{-- Cabecera y acciones del ciclo de vida --}}
@@ -277,6 +278,8 @@
                             <div class="sub">
                                 {{ $tema->date ? \Illuminate\Support\Carbon::parse($tema->date)->format('d/m/Y') : 'Sin fecha' }}
                                 · {{ $tema->isCompleted() ? 'Completado' : 'Pendiente' }}
+                                @if ($tema->startTime) · 🕒 {{ $tema->startTime }}{{ $tema->endTime ? '–'.$tema->endTime : '' }} @endif
+                                @if ($tema->location) · 📍 @if ($tema->locationIsLink())<a href="{{ $tema->location }}" target="_blank" rel="noopener noreferrer">Enlace de la sesión</a>@else{{ $tema->location }}@endif @endif
                             </div>
                         </div>
                         @if ($editableTemario)
@@ -287,6 +290,7 @@
                                     </button>
                                 @endif
                                 <button class="btn sec mini" wire:click="editarTema('{{ $tema->id }}', @js($tema->name), @js($tema->date))">Editar</button>
+                                <button class="btn sec mini" wire:click="abrirHorario('{{ $tema->id }}', @js($tema->startTime), @js($tema->endTime), @js($tema->location))">🕒 Horario</button>
                                 <button class="btn sec mini" wire:click="abrirRecurso('{{ $tema->id }}')">+ Recurso</button>
                                 <button class="btn peligro mini" wire:click="eliminarTema('{{ $tema->id }}')"
                                         wire:confirm="¿Eliminar el tema y sus recursos?">Eliminar</button>
@@ -306,6 +310,18 @@
                             </li>
                         @endforeach
                     </ul>
+                @endif
+
+                @if ($horarioTemaId === $tema->id)
+                    <form class="fila" style="margin-top: 10px;" wire:submit="guardarHorario">
+                        <div style="max-width: 130px;"><input type="time" wire:model="horaInicio" aria-label="Hora de inicio"></div>
+                        <div style="max-width: 130px;"><input type="time" wire:model="horaFin" aria-label="Hora de fin"></div>
+                        <div><input type="text" wire:model="lugar" maxlength="255" placeholder="Aula 236 o enlace https://meet.google.com/…" aria-label="Lugar o enlace"></div>
+                        <button class="btn mini" type="submit">Guardar horario</button>
+                        <button class="btn sec mini" type="button" wire:click="cerrarHorario">Cancelar</button>
+                    </form>
+                    @error('horario') <div class="error">{{ $message }}</div> @enderror
+                    @if (! $tema->date) <div class="sub" style="margin-top:4px;">Este tema aún no tiene fecha: asígnala con «Editar» para que aparezca en el calendario.</div> @endif
                 @endif
 
                 @if ($recursoTemaId === $tema->id)

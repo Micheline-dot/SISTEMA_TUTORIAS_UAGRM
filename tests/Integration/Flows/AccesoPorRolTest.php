@@ -47,6 +47,43 @@ final class AccesoPorRolTest extends FlowTestCase
         $this->actingAs($this->user($student))->get('/estudiante/mis-inscripciones')->assertRedirect(route('login'));
     }
 
+    public function test_login_no_devuelve_a_una_pagina_de_otro_rol(): void
+    {
+        // Livewire::test no adjunta sesión a la petición: autenticador equivalente sin regenerar la sesión.
+        $this->app->bind(\App\Business\Usuarios\Contracts\SessionAuthenticator::class, fn () => new class implements \App\Business\Usuarios\Contracts\SessionAuthenticator {
+            public function attempt(string $email, string $plainTextPassword): ?string
+            {
+                return \Illuminate\Support\Facades\Auth::attempt(['correo' => $email, 'password' => $plainTextPassword, 'activo' => true]) ? (string) \Illuminate\Support\Facades\Auth::id() : null;
+            }
+
+            public function logout(): void
+            {
+                \Illuminate\Support\Facades\Auth::logout();
+            }
+        });
+
+        // La página recordada antes del login era de estudiante; entra un administrador.
+        $this->get('/estudiante/mis-inscripciones')->assertRedirect(route('login'));
+        \Livewire\Livewire::test(\App\Presentation\Livewire\Auth\Login::class)
+            ->set('email', 'admin.pruebas@gmail.com')->set('password', self::PASSWORD)
+            ->call('login')->assertRedirect(route('home'));
+        auth()->logout();
+
+        // Un estudiante sí vuelve a la página que intentaba abrir.
+        $student = $this->student();
+        $email = \Illuminate\Support\Facades\DB::table('usuario')->where('id_usuario', (int) $student)->value('correo');
+        $this->get('/estudiante/mis-inscripciones')->assertRedirect(route('login'));
+        \Livewire\Livewire::test(\App\Presentation\Livewire\Auth\Login::class)
+            ->set('email', $email)->set('password', self::PASSWORD)
+            ->call('login')->assertRedirect(url('/estudiante/mis-inscripciones'));
+    }
+
+    public function test_pagina_403_amigable(): void
+    {
+        $this->actingAs($this->user($this->adminId))->get('/estudiante/buscar-tutorias')
+            ->assertForbidden()->assertSee('No tienes acceso a esta sección')->assertSee('Ir a mi inicio')->assertSee('Administrador');
+    }
+
     public function test_menu_muestra_solo_las_secciones_del_rol(): void
     {
         $this->actingAs($this->user($this->student()))->get('/inicio')

@@ -102,6 +102,49 @@ final class ManageSyllabus
         }
     }
 
+    /**
+     * (+) CU26: horario (HH:MM) y lugar de la sesión del tema. El lugar puede ser
+     * un aula ("Aula 236, Módulo 225") o un enlace http/https (Meet, Zoom).
+     */
+    public function setSchedule(string $tutorId, string $courseId, string $topicId, ?string $startTime, ?string $endTime, ?string $location): void
+    {
+        $this->editableCourse($tutorId, $courseId);
+        $this->assertTopic($courseId, $topicId);
+
+        $startTime = self::time($startTime, 'inicio');
+        $endTime = self::time($endTime, 'fin');
+        if ($endTime !== null && $startTime === null) {
+            throw new CourseRuleViolation('Indica también la hora de inicio.');
+        }
+        if ($startTime !== null && $endTime !== null && $endTime <= $startTime) {
+            throw new CourseRuleViolation('La hora de fin debe ser posterior a la de inicio.');
+        }
+
+        $location = $location === null ? null : trim(preg_replace('/\s+/u', ' ', $location));
+        $location = $location === '' ? null : $location;
+        if ($location !== null && mb_strlen($location) > 255) {
+            throw new CourseRuleViolation('El lugar no debe superar 255 caracteres.');
+        }
+        if ($location !== null && preg_match('#^[a-z][a-z0-9+.-]*:#i', $location) === 1 && preg_match('#^https?://#i', $location) !== 1) {
+            throw new CourseRuleViolation('El enlace debe empezar con http:// o https://.');
+        }
+
+        $this->syllabus->updateSchedule($courseId, $topicId, $startTime, $endTime, $location);
+    }
+
+    private static function time(?string $value, string $label): ?string
+    {
+        $value = $value === null ? '' : trim($value);
+        if ($value === '') {
+            return null;
+        }
+        if (preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $value) !== 1) {
+            throw new CourseRuleViolation("La hora de {$label} no es válida (usa HH:MM).");
+        }
+
+        return $value;
+    }
+
     private function ownedCourse(string $tutorId, string $courseId): CourseDetails
     {
         if (! $this->tutors->isEnabledTutor($tutorId)) {

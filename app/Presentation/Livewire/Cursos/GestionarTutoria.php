@@ -18,6 +18,7 @@ use App\Business\Cursos\UseCases\ManageSyllabus;
 use App\Business\Cursos\UseCases\ManageTutorCourse;
 use App\Business\Cursos\UseCases\PublishCourseDraft;
 use App\Business\Cursos\UseCases\UpdateCourseDraft;
+use App\Business\Horarios\UseCases\ManageAcademicSchedule;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -57,6 +58,12 @@ final class GestionarTutoria extends Component
     public string $recursoNombre = '';
     public string $recursoEnlace = '';
 
+    // (+) CU26 horario de la sesión
+    public ?string $horarioTemaId = null;
+    public string $horaInicio = '';
+    public string $horaFin = '';
+    public string $lugar = '';
+
     // Cancelación
     public bool $mostrarCancelar = false;
     public string $motivo = '';
@@ -67,6 +74,7 @@ final class GestionarTutoria extends Component
     protected ManageSyllabus $temario;
     protected ManageCategories $categorias;
     protected ManageCourseCover $portadas;
+    protected ManageAcademicSchedule $horarioAcademico;
 
     public function boot(
         ManageTutorCourse $gestion,
@@ -75,7 +83,9 @@ final class GestionarTutoria extends Component
         ManageSyllabus $temario,
         ManageCategories $categorias,
         ManageCourseCover $portadas,
+        ManageAcademicSchedule $horarioAcademico,
     ): void {
+        $this->horarioAcademico = $horarioAcademico;
         $this->portadas = $portadas;
         $this->gestion = $gestion;
         $this->actualizarBorrador = $actualizarBorrador;
@@ -329,6 +339,56 @@ final class GestionarTutoria extends Component
     public function cambiarEstadoTema(string $id, string $nombre, ?string $fecha, string $estado): void
     {
         $this->temarioAccion(fn () => $this->temario->updateTopic($this->tutorId(), $this->courseId, $id, $nombre, $fecha, $estado), 'temario');
+    }
+
+    // ---------- (+) CU26: horario de la sesión ----------
+
+    public function abrirHorario(string $id, ?string $inicio, ?string $fin, ?string $lugar): void
+    {
+        $this->resetValidation();
+        $this->horarioTemaId = $id;
+        $this->horaInicio = $inicio ?? '';
+        $this->horaFin = $fin ?? '';
+        $this->lugar = $lugar ?? '';
+    }
+
+    public function cerrarHorario(): void
+    {
+        $this->reset('horarioTemaId', 'horaInicio', 'horaFin', 'lugar');
+    }
+
+    public function guardarHorario(): void
+    {
+        $this->temarioAccion(function (): void {
+            $temaId = (string) $this->horarioTemaId;
+            $this->temario->setSchedule($this->tutorId(), $this->courseId, $temaId, $this->horaInicio, $this->horaFin, $this->lugar);
+            $aviso = $this->choqueConHorarioAcademico($temaId);
+            $this->cerrarHorario();
+            session()->flash('ok', 'Horario de la sesión guardado. Los inscritos lo verán en su calendario.');
+            if ($aviso !== null) {
+                session()->flash('aviso', $aviso);
+            }
+        }, 'horario');
+    }
+
+    /** (+) CU29: aviso (no bloquea) si la sesión choca con el horario académico del tutor. */
+    private function choqueConHorarioAcademico(string $temaId): ?string
+    {
+        if ($this->horaInicio === '' || $this->horaFin === '') {
+            return null;
+        }
+        foreach ($this->temario->topics($this->tutorId(), $this->courseId) as $tema) {
+            if ($tema->id === $temaId && $tema->date) {
+                $bloque = $this->horarioAcademico->conflictFor($this->tutorId(), $tema->date, $this->horaInicio, $this->horaFin);
+
+                return $bloque === null ? null : sprintf(
+                    '⚠ Esta sesión choca con tu horario académico: %s (%s %s–%s).',
+                    $bloque->label(), $bloque->dayName(), $bloque->startTime, $bloque->endTime,
+                );
+            }
+        }
+
+        return null;
     }
 
     public function eliminarTema(string $id): void

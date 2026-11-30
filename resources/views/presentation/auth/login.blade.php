@@ -37,6 +37,10 @@
             <div class="error">{{ $message }}</div>
         @enderror
 
+        <div style="text-align: right; margin-top: 8px; font-size: .92rem;">
+            <a href="{{ route('password.request') }}">¿Olvidaste tu contraseña?</a>
+        </div>
+
         <button type="submit">
             Iniciar sesión
         </button>

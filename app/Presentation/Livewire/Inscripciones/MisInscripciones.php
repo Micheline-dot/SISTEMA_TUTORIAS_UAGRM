@@ -10,6 +10,7 @@ use App\Business\Inscripciones\Exceptions\StudentNotEligible;
 use App\Business\Inscripciones\UseCases\CancelEnrollment;
 use App\Business\Inscripciones\UseCases\ConfirmParticipation;
 use App\Business\Inscripciones\UseCases\ListStudentEnrollments;
+use App\Business\Certificados\UseCases\ManageCertificates;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
 
@@ -95,6 +96,7 @@ final class MisInscripciones extends Component
         $historial = array_values(array_filter($todas, fn ($i) => $i['estado'] !== 'INSCRITO'));
 
         return view('livewire.inscripciones.mis-inscripciones', [
+            'conCertificado' => app(ManageCertificates::class)->eligibleCourseIds($this->studentId()),
             'inscripciones' => $this->vista === 'historial' ? $historial : $activas,
             'totalActivas' => count($activas),
             'totalHistorial' => count($historial),

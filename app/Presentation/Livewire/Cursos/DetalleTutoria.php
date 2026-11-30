@@ -5,6 +5,7 @@ namespace App\Presentation\Livewire\Cursos;
 use App\Business\Cursos\DTO\PublicCourseDetail;
 use App\Business\Cursos\UseCases\CourseNotFound;
 use App\Business\Cursos\UseCases\GetPublicCourseDetail;
+use App\Business\Horarios\UseCases\RecommendCourses;
 use App\Business\Inscripciones\Exceptions\AlreadyEnrolled;
 use App\Business\Inscripciones\Exceptions\AttendanceAlreadyVerified;
 use App\Business\Inscripciones\Exceptions\CannotEnrollOwnCourse;
@@ -57,11 +58,13 @@ final class DetalleTutoria extends Component
         }
     }
 
-    public function render(): View
+    public function render(RecommendCourses $recomendaciones): View
     {
         $d = $this->cargar();
+        // (+) CU30: ¿las sesiones chocan con el horario académico del estudiante?
+        $ajuste = $recomendaciones->fits((string) auth()->id())[$this->courseId] ?? null;
 
-        return view('livewire.cursos.detalle-tutoria', ['d' => $d])
+        return view('livewire.cursos.detalle-tutoria', ['d' => $d, 'ajuste' => $ajuste])
             ->layout('layouts.student')
             ->title($d->course->title ?: 'Detalle de tutoría');
     }

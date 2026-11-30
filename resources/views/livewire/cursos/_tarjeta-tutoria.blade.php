@@ -1,10 +1,11 @@
-{{-- Tarjeta de tutoría publicada ($t: PublishedCourseSummary). $mostrarTutor = false en el perfil del tutor. --}}
+{{-- Tarjeta de tutoría publicada ($t: PublishedCourseSummary). $mostrarTutor = false en el perfil del tutor.
+     $ajuste (opcional, CourseFit): compatibilidad con el horario académico del usuario. --}}
 @php
     $libres = $t->availableSeats();
     $mostrarTutor ??= true;
     $detalle = route('estudiante.tutoria', $t->id);
 @endphp
-<article class="tt-card" wire:key="tarjeta-{{ $t->id }}">
+<article class="tt-card" wire:key="tarjeta-{{ $clave ?? '' }}{{ $t->id }}">
     <a class="tt-portada" href="{{ $detalle }}" wire:navigate aria-label="Ver {{ $t->title }}">
         @if ($t->hasCover)
             <img src="{{ route('tutoria.portada', ['courseId' => $t->id]) }}" alt="" loading="lazy">
@@ -20,6 +21,13 @@
 
     <div class="tt-cuerpo">
         <h3><a href="{{ $detalle }}" wire:navigate>{{ $t->title ?: 'Tutoría sin título' }}</a></h3>
+        @if (! empty($ajuste))
+            @if ($ajuste->fitsCompletely())
+                <span class="tt-ajuste si" title="Ninguna sesión choca con tu horario académico">⭐ Encaja en tu horario</span>
+            @else
+                <span class="tt-ajuste parcial" title="Algunas sesiones chocan con tu horario académico">⚠ {{ $ajuste->freeSessions }} de {{ $ajuste->totalSessions }} sesiones encajan</span>
+            @endif
+        @endif
         <p class="tt-desc">{{ $t->description }}</p>
         <div class="tt-meta">
             {{ $t->modality ? ucfirst(mb_strtolower($t->modality->value)) : '' }}

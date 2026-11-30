@@ -87,6 +87,15 @@ final class BusinessServiceProvider extends ServiceProvider
         $this->app->bind(FacultyRepository::class, ConfigFacultyRepository::class);
         $this->app->bind(RoleAssignmentRepository::class, EloquentRoleAssignmentRepository::class);
         $this->app->bind(PasswordHasher::class, LaravelPasswordHasher::class);
+        $this->app->bind(\App\Business\Inicio\Contracts\DashboardRepository::class, \App\DataAccess\PostgreSQL\Inicio\Repositories\DbDashboardRepository::class);
+        $this->app->bind(\App\Business\Calendario\Contracts\ScheduleRepository::class, \App\DataAccess\PostgreSQL\Calendario\Repositories\DbScheduleRepository::class);
+        // (+) CU29–CU30 Horario académico y recomendaciones
+        $this->app->bind(\App\Business\Horarios\Contracts\AcademicScheduleRepository::class, \App\DataAccess\PostgreSQL\Horarios\Repositories\DbAcademicScheduleRepository::class);
+        $this->app->bind(\App\Business\Horarios\Contracts\TutoringSessionRepository::class, \App\DataAccess\PostgreSQL\Horarios\Repositories\DbTutoringSessionRepository::class);
+        $this->app->bind(\App\Business\Horarios\Contracts\EnrollmentSlipReader::class, \App\DataAccess\Pdf\SmalotEnrollmentSlipReader::class);
+        $this->app->bind(\App\Business\Certificados\Contracts\CertificateRepository::class, \App\DataAccess\PostgreSQL\Certificados\Repositories\DbCertificateRepository::class);
+        $this->app->bind(\App\Business\Usuarios\Contracts\PasswordResetRepository::class, \App\DataAccess\PostgreSQL\Users\Repositories\DbPasswordResetRepository::class);
+        $this->app->bind(\App\Business\Usuarios\Contracts\PasswordResetMailer::class, \App\DataAccess\Mail\LaravelPasswordResetMailer::class);
         $this->app->bind(SessionAuthenticator::class, LaravelSessionAuthenticator::class);
         $this->app->bind(
     SolicitudHabilitacionRepository::class,

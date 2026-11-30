@@ -82,6 +82,8 @@ Extra ya implementado: administración general de tutorías (listar, detalle, ca
 
 **Mejoras posteriores (+)**: portada de la tutoría (migración 100023), perfil público del tutor desde el catálogo y el detalle, teléfono/WhatsApp del tutor visible solo para estudiantes inscritos; logo institucional configurable por el administrador (migración 100024, tabla `configuracion`).
 
+**Fase 9 — Funcionalidades adicionales (+)**: 9.1 ✅ CU24 Recuperar contraseña por correo (migración 100025) · 9.2 ✅ CU25 Certificado de participación con verificación pública (100026) · 9.3 ✅ CU26 Calendario de sesiones y recordatorios automáticos (100027, cron `schedule:run`) · 9.4 ✅ CU27 Panel de inicio por rol · 9.5 ✅ CU28 Logo y fondo del login (100024) · 9.6 ✅ CU29 Horario académico manual o importado de la boleta PDF (100028, `smalot/pdfparser`) · 9.7 ✅ CU30 Recomendación de tutorías según el horario y aviso de choque al tutor.
+
 **Fase 8 — Cierre**: 8.1 ✅ pruebas funcionales/integración (46 pruebas en PostgreSQL aislado, ver `docs/PRUEBAS.md`) · 8.2 ✅ despliegue preparado para VPS Nginx + PHP-FPM (`deploy/`, guía en `docs/DESPLIEGUE.md`); falta ejecutarlo en el servidor definitivo.
 
 ## 4. Forma de trabajo

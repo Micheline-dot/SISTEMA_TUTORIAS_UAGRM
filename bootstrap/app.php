@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withCommands([
         App\Presentation\Console\Commands\CrearAdministrador::class,
+        App\Presentation\Console\Commands\EnviarRecordatoriosSesiones::class,
     ])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([

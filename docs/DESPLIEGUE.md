@@ -115,6 +115,25 @@ Los documentos de las solicitudes y las fotos de perfil se guardan en
 `storage/app/private` y solo se sirven a través de rutas autenticadas
 (no se necesita `storage:link`).
 
+## 5.1 Programador de tareas (recordatorios de sesiones, CU26)
+
+Los recordatorios se envían cada hora con `php artisan schedule:run`. Agregar al crontab
+del usuario de despliegue (`crontab -e`):
+
+```cron
+* * * * * cd /var/www/tutorias-uagrm && php artisan schedule:run >> /dev/null 2>&1
+```
+
+Verificar con `php artisan schedule:list` (debe aparecer `tutorias:recordatorios`).
+
+## 5.2 Correo (recuperar contraseña, CU24)
+
+Completar las variables `MAIL_*` del `.env` (ver `deploy/env.production.example`).
+Con Gmail se usa una **contraseña de aplicación** (Cuenta de Google → Seguridad →
+Contraseñas de aplicaciones), escrita directamente en el `.env` del servidor.
+Probar desde la pantalla "¿Olvidaste tu contraseña?" del login. Si el proveedor del VPS
+bloquea el puerto 25, el 587 (TLS) suele estar habilitado.
+
 ## 6. HTTPS
 
 ```bash

@@ -6,11 +6,12 @@ use App\Business\Categorias\UseCases\ManageCategories;
 use App\Business\Cursos\DTO\CourseCatalogFilters;
 use App\Business\Cursos\DTO\CourseModality;
 use App\Business\Cursos\UseCases\SearchPublishedCourses;
+use App\Business\Horarios\UseCases\RecommendCourses;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
-/** CU11 Realizar búsqueda · CU12 Filtrar resultados. */
+/** CU11 Realizar búsqueda · CU12 Filtrar resultados · (+) CU30 Recomendaciones por horario. */
 final class CatalogoTutorias extends Component
 {
     #[Url(as: 'q', except: '')]
@@ -34,19 +35,26 @@ final class CatalogoTutorias extends Component
     #[Url(except: 'RECIENTES')]
     public string $orden = 'RECIENTES';
 
+    /** (+) CU30: solo tutorías cuyas sesiones no chocan con el horario académico. */
+    #[Url(except: false)]
+    public bool $compatibles = false;
+
     protected SearchPublishedCourses $searchCourses;
 
     protected ManageCategories $categorias;
 
-    public function boot(SearchPublishedCourses $searchCourses, ManageCategories $categorias): void
+    protected RecommendCourses $recomendaciones;
+
+    public function boot(SearchPublishedCourses $searchCourses, ManageCategories $categorias, RecommendCourses $recomendaciones): void
     {
         $this->searchCourses = $searchCourses;
         $this->categorias = $categorias;
+        $this->recomendaciones = $recomendaciones;
     }
 
     public function limpiarFiltros(): void
     {
-        $this->reset(['search', 'categoria', 'modality', 'free', 'valoracion', 'conCupos', 'orden']);
+        $this->reset(['search', 'categoria', 'modality', 'free', 'valoracion', 'conCupos', 'orden', 'compatibles']);
     }
 
     public function render(): View
@@ -62,12 +70,38 @@ final class CatalogoTutorias extends Component
         );
 
         $hayFiltros = $this->search !== '' || $this->categoria !== '' || $this->modality !== ''
-            || $this->free !== '' || $this->valoracion !== '' || $this->conCupos;
+            || $this->free !== '' || $this->valoracion !== '' || $this->conCupos || $this->compatibles;
+
+        $tutorias = $this->searchCourses->execute($filters);
+
+        // (+) CU30 Recomendaciones según el horario académico
+        $userId = (string) auth()->id();
+        $tieneHorario = $this->recomendaciones->hasSchedule($userId);
+        $ajustes = $tieneHorario ? $this->recomendaciones->fits($userId) : [];
+        if ($this->compatibles && $tieneHorario) {
+            $tutorias = array_values(array_filter($tutorias, fn ($t) => isset($ajustes[$t->id]) && $ajustes[$t->id]->fitsCompletely()));
+        }
+
+        $recomendadas = [];
+        if ($tieneHorario && ! $hayFiltros) {
+            $porId = [];
+            foreach ($tutorias as $t) {
+                $porId[$t->id] = $t;
+            }
+            foreach ($this->recomendaciones->recommended($userId) as $fit) {
+                if (isset($porId[$fit->courseId])) {
+                    $recomendadas[] = $porId[$fit->courseId];
+                }
+            }
+        }
 
         return view('livewire.cursos.catalogo-tutorias', [
-            'tutorias' => $this->searchCourses->execute($filters),
+            'tutorias' => $tutorias,
             'categorias' => $this->categorias->list(),
             'hayFiltros' => $hayFiltros,
+            'tieneHorario' => $tieneHorario,
+            'ajustes' => $ajustes,
+            'recomendadas' => $recomendadas,
         ])->layout('layouts.student')->title('Buscar tutorías');
     }
 }

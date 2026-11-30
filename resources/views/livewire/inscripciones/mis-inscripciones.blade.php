@@ -22,6 +22,7 @@
         .mi .btn { padding: 9px 14px; border: 0; border-radius: 8px; background: #174ea6; color: white; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; text-align: center; text-decoration: none; }
         .mi .btn.ok-btn { background: #16804a; }
         .mi .btn.wa { background: #1fa855; }
+        .mi .btn.cert { background: #c9a227; color: #1c2b45; }
         .mi .tel { font-size: 13px; color: #52657e; text-align: center; }
         .mi .btn.sec { background: #e9eef5; color: #243047; }
         .mi .btn.peligro { background: #fdecea; color: #9b2c22; }
@@ -52,6 +53,7 @@
 
     @if (session()->has('success')) <div class="ok">{{ session('success') }}</div> @endif
     @error('general') <div class="err">{{ $message }}</div> @enderror
+    @if (session()->has('error')) <div class="err">{{ session('error') }}</div> @endif
 
     <div class="tabs">
         <button class="tab {{ $vista === 'activas' ? 'on' : '' }}" wire:click="$set('vista', 'activas')">Activas ({{ $totalActivas }})</button>
@@ -108,6 +110,9 @@
                             @else
                                 <span class="calificado" aria-label="Calificaste con {{ $i['calificacion'] }} de 5">{{ str_repeat('★', $i['calificacion']) }}{{ str_repeat('☆', 5 - $i['calificacion']) }}</span>
                             @endif
+                        @endif
+                        @if (in_array((string) $i['id_curso'], $conCertificado, true))
+                            <a class="btn cert" href="{{ route('estudiante.certificado', $i['id_curso']) }}" target="_blank" rel="noopener">🎓 Descargar certificado</a>
                         @endif
                         @if ($i['estado'] === 'INSCRITO' && $p === 'activa' && $cursoActivo)
                             <button class="btn peligro" wire:click="abrirCancelar('{{ $i['id_curso'] }}')">Cancelar inscripción</button>
