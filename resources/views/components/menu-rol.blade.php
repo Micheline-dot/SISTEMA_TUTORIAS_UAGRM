@@ -87,6 +87,7 @@
             ['admin.solicitudes-tutor', 'Solicitudes de tutor', 'admin.solicitudes-tutor*', 'documento', null],
             ['admin.tutorias', 'Gestionar tutorías', 'admin.tutorias', 'libro', null],
             ['admin.usuarios', 'Gestionar usuarios', 'admin.usuarios', 'usuarios', null],
+            ['admin.facultades', 'Facultades y carreras', 'admin.facultades', 'birrete', null],
             ['admin.categorias', 'Categorías', 'admin.categorias', 'etiqueta', null],
             ['admin.reportes', 'Reportes', 'admin.reportes', 'grafico', null],
             ['admin.logo', 'Logo y fondo', 'admin.logo', 'imagen', null],

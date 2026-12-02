@@ -121,6 +121,9 @@
                    Se usan como referencia al validar tu solicitud de tutor.</p>
                 <dl>
                     <dt>Facultad</dt><dd>{{ $profile->faculty }}</dd>
+                    @if ($profile->careerName)
+                        <dt>Carrera</dt><dd>{{ $profile->careerName }}</dd>
+                    @endif
                     <dt>Tipo de registro</dt><dd>{{ ucfirst(mb_strtolower($profile->registrationType)) }}</dd>
                     @if ($profile->studentRegistry)
                         <dt>Registro universitario</dt><dd>{{ $profile->studentRegistry }}</dd>
@@ -132,18 +135,45 @@
                         <dt>Código de docente</dt><dd>{{ $profile->teacherCode }}</dd>
                     @endif
                 </dl>
+
+                {{-- (+) CU31: registró su facultad antes de que hubiera carreras --}}
+                @if (! $profile->careerId && count($careers) > 0)
+                    <form wire:submit="guardarCarrera" style="margin-top: 14px;">
+                        <label for="career">Carrera <small style="color:#718096;font-weight:400">(se registra una sola vez)</small></label>
+                        <select id="career" wire:model="career">
+                            <option value="">Selecciona tu carrera</option>
+                            @foreach ($careers as $option)
+                                <option value="{{ $option->id }}">{{ $option->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('career') <div class="error">{{ $message }}</div> @enderror
+                        <button class="btn" type="submit" style="margin-top: 10px;">Guardar carrera</button>
+                    </form>
+                @endif
             @else
                 <div class="warn">Solo podrás registrar estos datos <strong>una vez</strong>. Verifica que sean correctos antes de guardar.</div>
 
                 <form wire:submit="guardarDatosAcademicos">
                     <label for="faculty">Facultad</label>
-                    <select id="faculty" wire:model="faculty">
+                    <select id="faculty" wire:model.live="faculty">
                         <option value="">Selecciona una facultad</option>
                         @foreach ($faculties as $option)
                             <option value="{{ $option->id }}">{{ $option->name }}</option>
                         @endforeach
                     </select>
                     @error('faculty') <div class="error">{{ $message }}</div> @enderror
+
+                    {{-- (+) CU31: carreras de la facultad elegida --}}
+                    @if (count($careers) > 0)
+                        <label for="career">Carrera</label>
+                        <select id="career" wire:model="career" wire:key="careers-{{ md5($faculty) }}">
+                            <option value="">Selecciona tu carrera</option>
+                            @foreach ($careers as $option)
+                                <option value="{{ $option->id }}">{{ $option->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('career') <div class="error">{{ $message }}</div> @enderror
+                    @endif
 
                     <label>¿Cuál es tu tipo de registro?</label>
                     <div class="tipos" role="radiogroup" aria-label="Tipo de registro">

@@ -33,12 +33,13 @@ CREATE DATABASE sistema_tutorias_uagrm_test;
 | `Flows/CalendarioFlowTest` | CU26 (+) | Horario y lugar con validaciones, calendario del estudiante y del tutor, recordatorio único y reiniciado al cambiar la fecha, comando |
 | `Flows/PanelInicioFlowTest` | CU27 (+) | Indicadores por rol (estudiante, tutor, administrador) y pantalla de inicio |
 | `Flows/HorarioRecomendacionFlowTest` | CU29, CU30 (+) | Bloques manuales y validaciones (cruces, domingo, horas), importación de una boleta PDF sintética (agrupa periodos, vista previa, conserva bloques manuales, reimportar), PDF inválido, compatibilidad y recomendaciones, catálogo y detalle, aviso de choque al tutor, pantalla Mi horario y acceso por rol |
+| `Flows/FacultadesCarrerasFlowTest` | CU31 (+) | Siembra de facultades, registro facultad → carrera, nombres únicos, facultad inactiva, carrera obligatoria y de la misma facultad, elección única de carrera para usuarios antiguos, renombrar facultad actualiza usuarios, pantalla del administrador y acceso por rol |
 | `Flows/AccesoPorRolTest` | Todos | Matriz de rutas por rol (invitado, estudiante, tutor, administrador), cuenta desactivada, menú por rol |
 
 ## Resultado de la última ejecución (19/11/2026)
 
-- Unitarias + Feature: **25/25** ✅ (los 85 de integración aparecen como *skipped* en esta suite, es lo esperado).
-- Integración: **85/85** ✅ (454 aserciones).
+- Unitarias + Feature: **25/25** ✅ (los 92 de integración aparecen como *skipped* en esta suite, es lo esperado).
+- Integración: **92/92** ✅ (477 aserciones).
 
 ## Pruebas manuales recomendadas antes de la defensa
 

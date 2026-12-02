@@ -23,7 +23,7 @@ use App\DataAccess\PostgreSQL\Administracion\Repositories\EloquentAdminCourseRep
 use App\DataAccess\PostgreSQL\Courses\Repositories\EloquentTutorEligibility;
 use App\DataAccess\PostgreSQL\Transactions\LaravelTransactionManager;
 use App\DataAccess\PostgreSQL\Users\Repositories\EloquentAcademicProfileRepository;
-use App\DataAccess\Catalogs\ConfigFacultyRepository;
+use App\DataAccess\PostgreSQL\CatalogoAcademico\Repositories\DbFacultyRepository;
 use App\DataAccess\PostgreSQL\Users\Repositories\EloquentRoleAssignmentRepository;
 use App\DataAccess\PostgreSQL\Users\Repositories\EloquentUserRepository;
 use App\DataAccess\PostgreSQL\Users\Security\LaravelPasswordHasher;
@@ -84,7 +84,9 @@ final class BusinessServiceProvider extends ServiceProvider
         $this->app->bind(\App\Business\Cursos\Contracts\CourseCoverStorage::class, \App\DataAccess\Storage\LocalCourseCoverStorage::class);
         $this->app->bind(\App\Business\Cursos\Contracts\CourseCoverRepository::class, \App\DataAccess\PostgreSQL\Courses\Repositories\DbCourseCoverRepository::class);
         $this->app->bind(AcademicProfileRepository::class, EloquentAcademicProfileRepository::class);
-        $this->app->bind(FacultyRepository::class, ConfigFacultyRepository::class);
+        $this->app->bind(FacultyRepository::class, DbFacultyRepository::class);
+        // (+) CU31 Facultades y carreras
+        $this->app->bind(\App\Business\CatalogoAcademico\Contracts\AcademicCatalogRepository::class, \App\DataAccess\PostgreSQL\CatalogoAcademico\Repositories\DbAcademicCatalogRepository::class);
         $this->app->bind(RoleAssignmentRepository::class, EloquentRoleAssignmentRepository::class);
         $this->app->bind(PasswordHasher::class, LaravelPasswordHasher::class);
         $this->app->bind(\App\Business\Inicio\Contracts\DashboardRepository::class, \App\DataAccess\PostgreSQL\Inicio\Repositories\DbDashboardRepository::class);

@@ -56,6 +56,16 @@ final class CompleteAcademicData
             throw new InvalidProfileData('The registration type is invalid.');
         }
 
+        // (+) CU31: si la facultad tiene carreras registradas, la carrera es obligatoria.
+        $careerId = $this->clean($input->careerId);
+        if ($this->faculties->careers($faculty) === []) {
+            $careerId = null;
+        } elseif ($careerId === null) {
+            throw new InvalidProfileData('The career is required.');
+        } elseif (! $this->faculties->careerBelongsTo($careerId, $faculty)) {
+            throw new CareerNotFound('The selected career does not belong to the faculty.');
+        }
+
         $student = $this->clean($input->studentRegistry);
         $assistant = $this->clean($input->assistantRegistry);
         $teacher = $this->clean($input->teacherCode);
@@ -80,7 +90,7 @@ final class CompleteAcademicData
         };
 
         $saved = $this->transactions->run(fn (): bool => $this->profiles->completeAcademicData(
-            $input->userId, $faculty, $type, $student, $assistant, $teacher,
+            $input->userId, $faculty, $type, $student, $assistant, $teacher, $careerId,
         ));
 
         if (! $saved) {

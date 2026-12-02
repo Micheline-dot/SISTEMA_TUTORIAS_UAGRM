@@ -17,6 +17,8 @@ final readonly class UserProfile
         public ?string $assistantRegistry,
         public ?string $teacherCode,
         public ?string $photoPath,
+        public ?string $careerId = null, // (+) CU31
+        public ?string $careerName = null,
     ) {
     }
 

@@ -16,6 +16,8 @@ Más administradores: `php artisan admin:crear`.
 
 ## 2. Diagrama entidad–relación
 
+Diseño conceptual (notación de Chen, editable): [DISENO_CONCEPTUAL_BD.excalidraw](DISENO_CONCEPTUAL_BD.excalidraw). Ábrelo en <https://excalidraw.com> (menú → Abrir) o con la extensión *Excalidraw* de VS Code.
+
 ```mermaid
 erDiagram
     usuario ||--o| estudiante : "es"
@@ -44,7 +46,7 @@ erDiagram
 
 | Tabla | Columnas |
 |---|---|
-| usuario | id_usuario PK identity, nombres v100, apellidos v100, correo v150 único, contrasena v255 (hash bcrypt), telefono v20, facultad v100, tipo_registro v30 (`ESTUDIANTE`/`DOCENTE`/`AUXILIAR`, `ADMINISTRADOR` solo admins), **activo (+)**; **(+)** foto_perfil v255, registro_auxiliar v30 único, codigo_docente v30 único. Teléfono, foto y nombres se editan en Mi perfil; facultad + tipo_registro + registros se registran una sola vez (facultad NOT NULL = completado) |
+| usuario | id_usuario PK identity, nombres v100, apellidos v100, correo v150 único, contrasena v255 (hash bcrypt), telefono v20, facultad v100, tipo_registro v30 (`ESTUDIANTE`/`DOCENTE`/`AUXILIAR`, `ADMINISTRADOR` solo admins), **activo (+)**; **(+)** foto_perfil v255, registro_auxiliar v30 único, codigo_docente v30 único, **id_carrera FK→carrera (CU31)**. Teléfono, foto y nombres se editan en Mi perfil; facultad + tipo_registro + registros se registran una sola vez (facultad NOT NULL = completado) |
 | estudiante | id_estudiante PK/FK→usuario (cascade), registro v30 único (**(+)** anulable: se completa en Mi perfil; NULL para docentes) |
 | tutor | id_tutor PK/FK→usuario (cascade), tipo_academico v30; **(+)** habilitado bool (false = rol retirado por el admin, conserva historial) |
 | administrador | id_administrador PK/FK→usuario (cascade), cargo v100 |
@@ -65,6 +67,8 @@ erDiagram
 | **certificado (+)** | id_certificado PK identity, codigo v20 único (`UAGRM-XXXX-XXXX`), fecha_emision, (id_inscripcion, id_curso) único FK→curso_inscripcion cascade. CU25 |
 | **configuracion (+)** | clave v60 PK, valor v500, actualizado_en. Configuración administrable; `logo` = ruta del logo institucional en `storage/app/private/sistema` |
 | **horario_academico (+)** | id_horario PK identity, id_usuario FK→usuario cascade, dia_semana smallint CHECK 1–6 (lunes–sábado), hora_inicio/hora_fin time CHECK fin > inicio, tipo v15 CHECK (CLASE, TRABAJO, LABORATORIO, OTRO), descripcion v100, origen v10 CHECK (MANUAL, BOLETA), creado_en; índice (id_usuario, dia_semana). CU29–CU30: horario semanal y recomendaciones. Los bloques de un usuario no se superponen (regla validada en `ManageAcademicSchedule`) |
+| **facultad (+)** | id_facultad PK identity, nombre v150 UNIQUE, sigla v15, activo bool (default true), creado_en. CU31: catálogo administrable; la migración siembra las 12 facultades de la UAGRM. `usuario.facultad` guarda el nombre y se actualiza al renombrar |
+| **carrera (+)** | id_carrera PK identity, id_facultad FK→facultad restrict, nombre v150, codigo v20, activo bool, creado_en; UNIQUE (id_facultad, nombre). CU31: una carrera siempre pertenece a una facultad |
 
 ## 4. Reglas de negocio reflejadas en datos
 

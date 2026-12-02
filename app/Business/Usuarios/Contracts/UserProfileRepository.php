@@ -25,5 +25,9 @@ interface UserProfileRepository
         ?string $studentRegistry,
         ?string $assistantRegistry,
         ?string $teacherCode,
+        ?string $careerId = null,
     ): bool;
+
+    /** (+) CU31: guarda la carrera solo si aún no tenía una. Devuelve false si ya la tenía. */
+    public function setCareerIfEmpty(string $userId, string $careerId): bool;
 }

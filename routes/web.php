@@ -16,6 +16,7 @@ use App\Presentation\Livewire\Usuarios\MiPerfil;
 use App\Presentation\Livewire\Administracion\GestionarTutorias;
 use App\Presentation\Livewire\Administracion\GestionarUsuarios;
 use App\Presentation\Livewire\Administracion\GestionarCategorias;
+use App\Presentation\Livewire\Administracion\GestionarFacultades;
 use App\Presentation\Livewire\Cursos\GestionarTutoria;
 use App\Presentation\Livewire\Cursos\DetalleTutoria;
 use App\Presentation\Livewire\Calificaciones\CalificarTutoria;
@@ -139,6 +140,9 @@ Route::middleware('auth')->group(function () {
             ->name('admin.usuarios');
         Route::get('/categorias', GestionarCategorias::class)
             ->name('admin.categorias');
+        // (+) CU31 Facultades y carreras
+        Route::get('/facultades', GestionarFacultades::class)
+            ->name('admin.facultades');
         Route::get('/logo', ConfigurarLogo::class)
             ->name('admin.logo');
         Route::get('/reportes', ReportesAdmin::class)

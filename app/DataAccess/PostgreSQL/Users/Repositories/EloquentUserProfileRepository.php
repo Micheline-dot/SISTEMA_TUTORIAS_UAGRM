@@ -8,6 +8,7 @@ use App\Business\Usuarios\Exceptions\DuplicateAcademicCode;
 use App\DataAccess\PostgreSQL\Users\Models\Student;
 use App\DataAccess\PostgreSQL\Users\Models\User;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
 
 final class EloquentUserProfileRepository implements UserProfileRepository
 {
@@ -33,6 +34,8 @@ final class EloquentUserProfileRepository implements UserProfileRepository
             $user->registro_auxiliar,
             $user->codigo_docente,
             $user->foto_perfil,
+            $user->id_carrera === null ? null : (string) $user->id_carrera,
+            $user->id_carrera === null ? null : DB::table('carrera')->where('id_carrera', $user->id_carrera)->value('nombre'),
         );
     }
 
@@ -61,6 +64,7 @@ final class EloquentUserProfileRepository implements UserProfileRepository
         ?string $studentRegistry,
         ?string $assistantRegistry,
         ?string $teacherCode,
+        ?string $careerId = null,
     ): bool {
         $id = PostgreSqlIntegerId::toInteger($userId);
 
@@ -75,6 +79,7 @@ final class EloquentUserProfileRepository implements UserProfileRepository
                     'tipo_registro' => $registrationType,
                     'registro_auxiliar' => $assistantRegistry,
                     'codigo_docente' => $teacherCode,
+                    'id_carrera' => $careerId === null ? null : (int) $careerId,
                 ]);
 
             if ($updated !== 1) {
@@ -100,5 +105,13 @@ final class EloquentUserProfileRepository implements UserProfileRepository
         }
 
         return true;
+    }
+
+    public function setCareerIfEmpty(string $userId, string $careerId): bool
+    {
+        return User::query()
+            ->whereKey(PostgreSqlIntegerId::toInteger($userId))
+            ->whereNull('id_carrera')
+            ->update(['id_carrera' => (int) $careerId]) === 1;
     }
 }

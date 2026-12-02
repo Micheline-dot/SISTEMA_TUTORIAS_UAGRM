@@ -7,6 +7,8 @@ use App\Business\Usuarios\DTO\UserProfile;
 use App\Business\Usuarios\Exceptions\AcademicDataAlreadyCompleted;
 use App\Business\Usuarios\Exceptions\DuplicateAcademicCode;
 use App\Business\Usuarios\Exceptions\InvalidProfileData;
+use App\Business\Usuarios\UseCases\CareerNotFound;
+use App\Business\Usuarios\UseCases\ChooseCareer;
 use App\Business\Usuarios\UseCases\CompleteAcademicData;
 use App\Business\Usuarios\UseCases\FacultyNotFound;
 use App\Business\Usuarios\UseCases\GetUserProfile;
@@ -38,6 +40,9 @@ final class MiPerfil extends Component
 
     public string $faculty = '';
 
+    /** (+) CU31 carrera de la facultad elegida */
+    public string $career = '';
+
     /** Estudiante por defecto: así el campo de registro universitario se ve desde el inicio. */
     public string $registrationType = 'ESTUDIANTE';
 
@@ -51,10 +56,19 @@ final class MiPerfil extends Component
 
     protected ListFaculties $listFaculties;
 
-    public function boot(GetUserProfile $getProfile, ListFaculties $listFaculties): void
+    protected ChooseCareer $chooseCareer;
+
+    public function boot(GetUserProfile $getProfile, ListFaculties $listFaculties, ChooseCareer $chooseCareer): void
     {
         $this->getProfile = $getProfile;
         $this->listFaculties = $listFaculties;
+        $this->chooseCareer = $chooseCareer;
+    }
+
+    /** Al cambiar de facultad se limpia la carrera elegida. */
+    public function updatedFaculty(): void
+    {
+        $this->career = '';
     }
 
     public function mount(): void
@@ -133,6 +147,7 @@ final class MiPerfil extends Component
             'teacherCode.regex' => 'Usa solo letras, números o guiones (3 a 30 caracteres).',
         ], [
             'faculty' => 'facultad',
+            'career' => 'carrera',
             'registrationType' => 'tipo de registro',
             'studentRegistry' => 'registro universitario',
             'assistantRegistry' => 'código de auxiliar',
@@ -147,9 +162,10 @@ final class MiPerfil extends Component
                 $this->studentRegistry,
                 $this->assistantRegistry,
                 $this->teacherCode,
+                $this->career,
             ));
 
-            $this->reset('faculty', 'registrationType', 'studentRegistry', 'assistantRegistry', 'teacherCode');
+            $this->reset('faculty', 'career', 'registrationType', 'studentRegistry', 'assistantRegistry', 'teacherCode');
             session()->flash('perfil_ok', 'Tus datos académicos se registraron.');
         } catch (DuplicateAcademicCode $e) {
             $this->addError($e->field, match ($e->field) {
@@ -157,6 +173,8 @@ final class MiPerfil extends Component
                 DuplicateAcademicCode::ASSISTANT_REGISTRY => 'Este código de auxiliar ya pertenece a otra cuenta.',
                 default => 'Este código de docente ya pertenece a otra cuenta.',
             });
+        } catch (CareerNotFound) {
+            $this->addError('career', 'La carrera seleccionada no pertenece a la facultad.');
         } catch (FacultyNotFound) {
             $this->addError('faculty', 'La facultad seleccionada no pertenece al catálogo.');
         } catch (AcademicDataAlreadyCompleted) {
@@ -173,6 +191,7 @@ final class MiPerfil extends Component
 
         return [
             'faculty' => ['required', 'string'],
+            'career' => $this->careersFor($this->faculty) === [] ? ['nullable'] : ['required', 'string'],
             'registrationType' => ['required', 'in:'.implode(',', CompleteAcademicData::TYPES)],
             'studentRegistry' => in_array($type, ['ESTUDIANTE', 'AUXILIAR'], true)
                 ? ['required', 'regex:/^[0-9]{6,15}$/'] : ['nullable'],
@@ -181,6 +200,28 @@ final class MiPerfil extends Component
             'teacherCode' => $type === 'DOCENTE'
                 ? ['required', 'regex:/^[A-Za-z0-9-]{3,30}$/'] : ['nullable'],
         ];
+    }
+
+    /** (+) CU31: quien ya registró su facultad elige su carrera una sola vez. */
+    public function guardarCarrera(): void
+    {
+        $this->validate(['career' => ['required', 'string']], [], ['career' => 'carrera']);
+
+        try {
+            $this->chooseCareer->execute($this->userId(), $this->career);
+            $this->reset('career');
+            session()->flash('perfil_ok', 'Tu carrera se registró.');
+        } catch (CareerNotFound) {
+            $this->addError('career', 'La carrera seleccionada no pertenece a tu facultad.');
+        } catch (AcademicDataAlreadyCompleted|InvalidProfileData) {
+            session()->flash('perfil_error', 'Tu carrera ya fue registrada y no puede modificarse.');
+        }
+    }
+
+    /** @return list<\App\Business\Usuarios\DTO\CareerOption> */
+    private function careersFor(string $faculty): array
+    {
+        return $faculty === '' ? [] : $this->listFaculties->careers($faculty);
     }
 
     private function userId(): string
@@ -196,6 +237,7 @@ final class MiPerfil extends Component
         return view('livewire.usuarios.mi-perfil', [
             'profile' => $profile,
             'faculties' => $profile->academicDataCompleted() ? [] : $this->listFaculties->execute(),
+            'careers' => $profile->academicDataCompleted() ? $this->chooseCareer->options($profile->userId) : $this->careersFor($this->faculty),
         ])->layout($profile->isAdministrator() ? 'layouts.admin' : 'layouts.student')
             ->title('Mi perfil');
     }

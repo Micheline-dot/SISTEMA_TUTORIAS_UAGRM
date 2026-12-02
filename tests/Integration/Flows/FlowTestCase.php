@@ -54,7 +54,8 @@ abstract class FlowTestCase extends TestCase
 
     protected function faculty(int $index = 0): string
     {
-        return config('catalogos.facultades')[$index];
+        // (+) CU31: las facultades viven en la tabla facultad (sembradas por la migración).
+        return (string) DB::table('facultad')->orderBy('id_facultad')->offset($index)->value('nombre');
     }
 
     protected function categoryId(int $index = 0): string

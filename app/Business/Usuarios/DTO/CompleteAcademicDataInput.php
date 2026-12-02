@@ -11,6 +11,7 @@ final readonly class CompleteAcademicDataInput
         public ?string $studentRegistry,
         public ?string $assistantRegistry,
         public ?string $teacherCode,
+        public ?string $careerId = null, // (+) CU31
     ) {
     }
 }
