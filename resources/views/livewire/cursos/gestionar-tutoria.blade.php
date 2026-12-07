@@ -40,6 +40,8 @@
         .gt .fila { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
         .gt .fila > * { flex: 1; min-width: 150px; }
         .gt .fila > .btn { flex: 0 0 auto; min-width: 0; }
+        .gt .bloques { display: grid; gap: 8px; }
+        .gt .bloque > * { min-width: 120px; }
         .gt .fondo { position: fixed; inset: 0; background: rgba(15, 30, 55, .45); display: grid; place-items: center; padding: 16px; z-index: 50; }
         .gt .modal { background: white; border-radius: 14px; padding: 24px; width: min(100%, 480px); }
         .gt .volver { color: #174ea6; text-decoration: none; font-weight: 600; font-size: 14px; }
@@ -241,10 +243,47 @@
         @endif
     </section>
 
+    {{-- (+) Horario de la tutoría --}}
+    <section class="panel" id="horario">
+        <h2>Horario de la tutoría</h2>
+        <p class="hint">Indica qué días y a qué hora se dicta. Cada fecha entre el inicio y el fin de la tutoría que caiga en esos días será una sesión:
+            aparece en el calendario de los inscritos, recibe recordatorios y se usa para recomendar la tutoría a quien tenga esas horas libres.</p>
+        @error('horario') <div class="err">{{ $message }}</div> @enderror
+
+        @if ($editableTemario)
+            <form wire:submit="guardarHorario">
+                <div class="bloques">
+                    @foreach ($bloques as $i => $b)
+                        <div class="fila bloque" wire:key="bloque-{{ $i }}">
+                            <div style="max-width: 170px;">
+                                <select wire:model="bloques.{{ $i }}.day" aria-label="Día">
+                                    @foreach ($dias as $n => $dia) <option value="{{ $n }}">{{ $dia }}</option> @endforeach
+                                </select>
+                            </div>
+                            <div style="max-width: 140px;"><input type="time" wire:model="bloques.{{ $i }}.start" aria-label="Hora de inicio"></div>
+                            <div style="max-width: 140px;"><input type="time" wire:model="bloques.{{ $i }}.end" aria-label="Hora de fin"></div>
+                            <button class="btn peligro mini" type="button" wire:click="quitarBloque({{ $i }})" aria-label="Quitar bloque">Quitar</button>
+                        </div>
+                    @endforeach
+                </div>
+                <button class="btn sec mini" type="button" wire:click="agregarBloque" style="margin-top: 8px;">+ Agregar día</button>
+
+                <label for="lugar">Lugar o enlace</label>
+                <input id="lugar" type="text" wire:model="lugar" maxlength="255" placeholder="Aula 236, Módulo 225 o https://meet.google.com/…">
+
+                <div class="acciones"><button class="btn" type="submit" wire:loading.attr="disabled">Guardar horario</button></div>
+            </form>
+        @else
+            @php $hc = collect($bloques)->filter(fn ($b) => $b['start'] !== ''); @endphp
+            <p>{{ $hc->isEmpty() ? 'Sin horario definido.' : $hc->map(fn ($b) => $dias[(int) $b['day']].' '.$b['start'].'–'.$b['end'])->implode(' · ') }}</p>
+            @if ($lugar) <p class="sub">📍 {{ $lugar }}</p> @endif
+        @endif
+    </section>
+
     {{-- Temario y recursos --}}
     <section class="panel">
         <h2>Temario</h2>
-        <p class="hint">Organiza los temas y comparte materiales mediante enlaces (Drive, YouTube, documentos…).</p>
+        <p class="hint">Organiza los temas (con la fecha en que se verán, opcional) y comparte materiales mediante enlaces (Drive, YouTube, documentos…). El horario se define arriba, para toda la tutoría.</p>
         @error('temario') <div class="err">{{ $message }}</div> @enderror
 
         @if ($editableTemario)
@@ -278,8 +317,6 @@
                             <div class="sub">
                                 {{ $tema->date ? \Illuminate\Support\Carbon::parse($tema->date)->format('d/m/Y') : 'Sin fecha' }}
                                 · {{ $tema->isCompleted() ? 'Completado' : 'Pendiente' }}
-                                @if ($tema->startTime) · 🕒 {{ $tema->startTime }}{{ $tema->endTime ? '–'.$tema->endTime : '' }} @endif
-                                @if ($tema->location) · 📍 @if ($tema->locationIsLink())<a href="{{ $tema->location }}" target="_blank" rel="noopener noreferrer">Enlace de la sesión</a>@else{{ $tema->location }}@endif @endif
                             </div>
                         </div>
                         @if ($editableTemario)
@@ -290,7 +327,7 @@
                                     </button>
                                 @endif
                                 <button class="btn sec mini" wire:click="editarTema('{{ $tema->id }}', @js($tema->name), @js($tema->date))">Editar</button>
-                                <button class="btn sec mini" wire:click="abrirHorario('{{ $tema->id }}', @js($tema->startTime), @js($tema->endTime), @js($tema->location))">🕒 Horario</button>
+
                                 <button class="btn sec mini" wire:click="abrirRecurso('{{ $tema->id }}')">+ Recurso</button>
                                 <button class="btn peligro mini" wire:click="eliminarTema('{{ $tema->id }}')"
                                         wire:confirm="¿Eliminar el tema y sus recursos?">Eliminar</button>
@@ -310,18 +347,6 @@
                             </li>
                         @endforeach
                     </ul>
-                @endif
-
-                @if ($horarioTemaId === $tema->id)
-                    <form class="fila" style="margin-top: 10px;" wire:submit="guardarHorario">
-                        <div style="max-width: 130px;"><input type="time" wire:model="horaInicio" aria-label="Hora de inicio"></div>
-                        <div style="max-width: 130px;"><input type="time" wire:model="horaFin" aria-label="Hora de fin"></div>
-                        <div><input type="text" wire:model="lugar" maxlength="255" placeholder="Aula 236 o enlace https://meet.google.com/…" aria-label="Lugar o enlace"></div>
-                        <button class="btn mini" type="submit">Guardar horario</button>
-                        <button class="btn sec mini" type="button" wire:click="cerrarHorario">Cancelar</button>
-                    </form>
-                    @error('horario') <div class="error">{{ $message }}</div> @enderror
-                    @if (! $tema->date) <div class="sub" style="margin-top:4px;">Este tema aún no tiene fecha: asígnala con «Editar» para que aparezca en el calendario.</div> @endif
                 @endif
 
                 @if ($recursoTemaId === $tema->id)

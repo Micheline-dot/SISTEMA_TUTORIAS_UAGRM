@@ -42,6 +42,13 @@
         @endif
     </div>
 
+    {{-- (+) CU33 asistencia, abandono y ocupación de cupos --}}
+    <div class="kpis">
+        <div class="kpi"><div class="valor">{{ $r['participacion']['asistencia'] === null ? '—' : $r['participacion']['asistencia'].'%' }}</div><div class="nombre">Tasa de asistencia</div><div class="extra">asistió o confirmó / inscripciones</div></div>
+        <div class="kpi"><div class="valor">{{ $r['participacion']['abandono'] === null ? '—' : $r['participacion']['abandono'].'%' }}</div><div class="nombre">Tasa de abandono</div><div class="extra">canceladas + retiradas / inscripciones</div></div>
+        <div class="kpi"><div class="valor">{{ $r['participacion']['ocupacion'] === null ? '—' : $r['participacion']['ocupacion'].'%' }}</div><div class="nombre">Ocupación de cupos</div><div class="extra">{{ $r['participacion']['cupos_libres'] }} cupos libres · {{ $r['participacion']['llenas'] }} llenas</div></div>
+    </div>
+
     <section class="panel">
         <h2>Detalle por tutoría</h2>
         @if ($r['tutorias'] === [])
@@ -50,7 +57,7 @@
             <div class="tabla">
                 <table>
                     <thead>
-                        <tr><th>Tutoría</th><th>Estado</th><th>Fechas</th><th class="num">Inscritos</th><th class="num">Ocupación</th><th class="num">Confirmados</th><th class="num">Cancel.</th><th class="num">Retirados</th><th class="num">Calificación</th></tr>
+                        <tr><th>Tutoría</th><th>Estado</th><th>Fechas</th><th class="num">Inscritos</th><th class="num">Ocupación</th><th class="num">Confirmados</th><th class="num">Cancel.</th><th class="num">Retirados</th><th class="num">Asistencia</th><th class="num">Abandono</th><th class="num">Calificación</th></tr>
                     </thead>
                     <tbody>
                         @foreach ($r['tutorias'] as $c)
@@ -63,6 +70,8 @@
                                 <td class="num">{{ $c['confirmados'] }}</td>
                                 <td class="num">{{ $c['cancelaciones'] }}</td>
                                 <td class="num">{{ $c['retirados'] }}</td>
+                                <td class="num">{{ $c['asistencia'] !== null ? $c['asistencia'].'%' : '—' }}</td>
+                                <td class="num">{{ $c['abandono'] !== null ? $c['abandono'].'%' : '—' }}</td>
                                 <td class="num">@if ($c['promedio'] !== null)<span class="estrellas">★</span> {{ $c['promedio'] }} ({{ $c['calificaciones'] }})@else — @endif</td>
                             </tr>
                         @endforeach
@@ -84,4 +93,10 @@
             @endforeach
         </section>
     @endif
+
+    <section class="panel">
+        <h2>Horarios con más inscritos</h2>
+        <p class="nota">Inscripciones vigentes según el día y la hora de inicio del horario de tus tutorías.</p>
+        @include('livewire.reportes._mapa-calor', ['mapa' => $r['horarios']])
+    </section>
 </div>

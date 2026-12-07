@@ -136,6 +136,7 @@ final class EloquentSolicitudHabilitacionRepository implements SolicitudHabilita
         $solicitud->estado = $nuevoEstado;
         $solicitud->id_administrador = $idAdministrador;
         $solicitud->comentario_rechazo = $observacion;
+        $solicitud->fecha_revision = now(); // (+) reporte: tiempo de respuesta
         $solicitud->save();
 
         return true;

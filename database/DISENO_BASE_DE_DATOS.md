@@ -59,7 +59,7 @@ erDiagram
 | curso_inscripcion | PK (id_inscripcion, id_curso), estado v20: `activa`, `asistio` (tutor registró asistencia), `confirmada` (estudiante confirmó), `cancelada`, `eliminada` (retirado por tutor) |
 | calificacion_resena | id_calificacion PK, puntuacion (1–5 **(+)**), fecha, comentario, único (id_inscripcion,id_curso) FK→curso_inscripcion |
 | formulario | id_formulario PK, titulo v150, preguntas text, id_calificacion FK cascade; **(+)** único por id_calificacion; preguntas guarda JSON [{clave, pregunta, tipo, respuesta}] |
-| solicitud_habilitacion | id_solicitud PK, estado v20 (`pendiente`/`aprobada`/`rechazada`), fecha, comentario_rechazo, id_administrador FK, id_estudiante FK; **(+)** tipo_academico, codigo; **(+)** índice único parcial (id_estudiante) WHERE estado = `pendiente` (una sola solicitud pendiente por estudiante) |
+| solicitud_habilitacion | id_solicitud PK, estado v20 (`pendiente`/`aprobada`/`rechazada`), fecha, comentario_rechazo, id_administrador FK, id_estudiante FK; **(+)** tipo_academico, codigo; **(+)** fecha_revision timestamp nullable (fecha de aprobación/rechazo, reporte "embudo de tutores"); **(+)** índice único parcial (id_estudiante) WHERE estado = `pendiente` (una sola solicitud pendiente por estudiante) |
 | documento_solicitud | id_documento PK, nombre v150 (tipo de documento), ruta v500 (PDF en `storage/app/private`), id_solicitud FK cascade |
 | notificacion | id_notificacion PK, mensaje v500, fecha, estado bool (false = no leída); **(+)** titulo v150, enlace v255 (ruta interna). Una notificación por destinatario; estado = leída |
 | notificacion_usuario | PK (id_usuario, id_notificacion), ambas FK cascade |
@@ -69,6 +69,10 @@ erDiagram
 | **horario_academico (+)** | id_horario PK identity, id_usuario FK→usuario cascade, dia_semana smallint CHECK 1–6 (lunes–sábado), hora_inicio/hora_fin time CHECK fin > inicio, tipo v15 CHECK (CLASE, TRABAJO, LABORATORIO, OTRO), descripcion v100, origen v10 CHECK (MANUAL, BOLETA), creado_en; índice (id_usuario, dia_semana). CU29–CU30: horario semanal y recomendaciones. Los bloques de un usuario no se superponen (regla validada en `ManageAcademicSchedule`) |
 | **facultad (+)** | id_facultad PK identity, nombre v150 UNIQUE, sigla v15, activo bool (default true), creado_en. CU31: catálogo administrable; la migración siembra las 12 facultades de la UAGRM. `usuario.facultad` guarda el nombre y se actualiza al renombrar |
 | **carrera (+)** | id_carrera PK identity, id_facultad FK→facultad restrict, nombre v150, codigo v20, activo bool, creado_en; UNIQUE (id_facultad, nombre). CU31: una carrera siempre pertenece a una facultad |
+| **horario_curso (+)** | id_horario_curso PK identity, id_curso FK→curso cascade, dia_semana smallint CHECK 1–7 (lunes–domingo), hora_inicio/hora_fin time CHECK fin > inicio; UNIQUE (id_curso, dia_semana, hora_inicio). Horario semanal de la tutoría (reemplaza el horario por tema). `curso.lugar` v255 (+): aula o enlace de todas las sesiones |
+| **sesion_curso (+, vista)** | Cada fecha entre `fecha_inicio` y `fecha_finalizacion` del curso cuyo día de la semana coincide con un bloque de `horario_curso` (`generate_series`). Alimenta el calendario, los recordatorios y las recomendaciones (CU26, CU30) |
+| **recordatorio_sesion (+)** | PK (id_curso FK→curso cascade, fecha), enviado_en. Sesiones ya recordadas (CU26). Las columnas antiguas `temario.hora_inicio`, `hora_fin`, `lugar` y `recordatorio_enviado` se conservan sin uso (datos migrados) |
+| **reporte_resena (+)** | id_reporte PK identity, id_calificacion FK→calificacion_resena cascade UNIQUE, id_tutor FK→usuario, motivo v300, estado v15 CHECK (PENDIENTE, ELIMINADO, DESESTIMADO), creado_en, revisado_por FK→usuario, revisado_en. CU32. `calificacion_resena.comentario_oculto` bool (+): comentario silenciado por el tutor |
 
 ## 4. Reglas de negocio reflejadas en datos
 

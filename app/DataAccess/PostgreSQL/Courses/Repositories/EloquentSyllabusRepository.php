@@ -32,9 +32,6 @@ final class EloquentSyllabusRepository implements SyllabusRepository
                 ->map(fn (object $r): SyllabusResource => new SyllabusResource((string) $r->id_recurso, $r->nombre, $r->enlace))
                 ->values()
                 ->all(),
-            $t->hora_inicio === null ? null : substr((string) $t->hora_inicio, 0, 5),
-            $t->hora_fin === null ? null : substr((string) $t->hora_fin, 0, 5),
-            $t->lugar ?? null,
         ))->all();
     }
 
@@ -70,17 +67,7 @@ final class EloquentSyllabusRepository implements SyllabusRepository
                 'nombre' => $name,
                 'fecha' => $date,
                 'estado' => $status,
-                // Si cambia la fecha, se vuelve a enviar el recordatorio (CU26).
-                'recordatorio_enviado' => DB::raw('CASE WHEN fecha IS DISTINCT FROM '.($date === null ? 'NULL' : DB::getPdo()->quote($date).'::date').' THEN false ELSE recordatorio_enviado END'),
             ]);
-    }
-
-    public function updateSchedule(string $courseId, string $topicId, ?string $startTime, ?string $endTime, ?string $location): void
-    {
-        DB::table('temario')
-            ->where('id_curso', (int) $courseId)
-            ->where('id_temario', (int) $topicId)
-            ->update(['hora_inicio' => $startTime, 'hora_fin' => $endTime, 'lugar' => $location, 'recordatorio_enviado' => false]);
     }
 
     public function deleteTopic(string $courseId, string $topicId): void

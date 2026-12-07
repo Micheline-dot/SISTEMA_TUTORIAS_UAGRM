@@ -59,6 +59,10 @@ final class BusinessServiceProvider extends ServiceProvider
             \App\Business\Reportes\Contracts\ReportRepository::class,
             \App\DataAccess\PostgreSQL\Reportes\Repositories\DbReportRepository::class
         );
+        $this->app->bind( // (+) CU33 reportes analíticos
+            \App\Business\Reportes\Contracts\AnalyticsRepository::class,
+            \App\DataAccess\PostgreSQL\Reportes\Repositories\DbAnalyticsRepository::class
+        );
         $this->app->bind(
             \App\Business\Cursos\Contracts\TutorRatingRepository::class,
             \App\DataAccess\PostgreSQL\Courses\Repositories\EloquentTutorRatingRepository::class
@@ -85,6 +89,10 @@ final class BusinessServiceProvider extends ServiceProvider
         $this->app->bind(\App\Business\Cursos\Contracts\CourseCoverRepository::class, \App\DataAccess\PostgreSQL\Courses\Repositories\DbCourseCoverRepository::class);
         $this->app->bind(AcademicProfileRepository::class, EloquentAcademicProfileRepository::class);
         $this->app->bind(FacultyRepository::class, DbFacultyRepository::class);
+        // (+) Horario de la tutoría a nivel de curso
+        $this->app->bind(\App\Business\Cursos\Contracts\CourseScheduleRepository::class, \App\DataAccess\PostgreSQL\Courses\Repositories\DbCourseScheduleRepository::class);
+        // (+) CU32 Moderar comentarios de reseñas
+        $this->app->bind(\App\Business\Calificaciones\Contracts\ReviewModerationRepository::class, \App\DataAccess\PostgreSQL\Calificaciones\Repositories\DbReviewModerationRepository::class);
         // (+) CU31 Facultades y carreras
         $this->app->bind(\App\Business\CatalogoAcademico\Contracts\AcademicCatalogRepository::class, \App\DataAccess\PostgreSQL\CatalogoAcademico\Repositories\DbAcademicCatalogRepository::class);
         $this->app->bind(RoleAssignmentRepository::class, EloquentRoleAssignmentRepository::class);

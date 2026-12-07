@@ -4,6 +4,7 @@ namespace App\Business\Reportes\UseCases;
 
 use App\Business\Cursos\Contracts\TutorEligibility;
 use App\Business\Cursos\UseCases\TutorNotEnabled;
+use App\Business\Reportes\Contracts\AnalyticsRepository;
 use App\Business\Reportes\Contracts\ReportRepository;
 use App\Business\Reportes\DTO\ReportPeriod;
 
@@ -16,6 +17,7 @@ final class GetTutorReport
     public function __construct(
         private readonly ReportRepository $reports,
         private readonly TutorEligibility $tutors,
+        private readonly AnalyticsRepository $analytics,
     ) {
     }
 
@@ -44,6 +46,15 @@ final class GetTutorReport
             return $c;
         }, $this->reports->tutorCourseStats($tutorId, $period));
 
+        // (+) CU33 asistencia y abandono por tutoría
+        $participacion = GetAdminAnalytics::conTasas($this->analytics->participationByCourse($period, $tutorId));
+        $tasas = array_column($participacion, null, 'id');
+        foreach ($tutorias as &$c) {
+            $c['asistencia'] = $tasas[$c['id']]['asistencia'] ?? null;
+            $c['abandono'] = $tasas[$c['id']]['abandono'] ?? null;
+        }
+        unset($c);
+
         $porEstado = fn (string $estado) => count(array_filter($tutorias, fn ($c) => $c['estado'] === $estado));
 
         // El promedio de inscritos considera tutorías que llegaron a dictarse o están vigentes.
@@ -70,6 +81,8 @@ final class GetTutorReport
             ],
             'mejor_tutoria' => $this->best($tutorias),
             'tutorias' => $tutorias,
+            'participacion' => GetAdminAnalytics::resumenTasas($participacion),
+            'horarios' => GetAdminAnalytics::mapaCalor($this->analytics->scheduleDemand($period, $tutorId)),
         ];
     }
 

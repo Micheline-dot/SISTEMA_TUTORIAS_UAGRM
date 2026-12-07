@@ -63,14 +63,17 @@ final class ReportesTutor extends Component
             ['Participaciones confirmadas', $s['confirmados']],
             ['Cancelaciones', $s['cancelaciones']],
             ['Calificación promedio', $s['promedio_calificacion']],
+            ['Tasa de asistencia (%)', $r['participacion']['asistencia']],
+            ['Tasa de abandono (%)', $r['participacion']['abandono']],
+            ['Ocupación de cupos (%)', $r['participacion']['ocupacion']],
             ['Mejor tutoría', $r['mejor_tutoria']['tutoria']['titulo'] ?? '—'],
             [],
-            ['Tutoría', 'Estado', 'Categoría', 'Inicio', 'Fin', 'Cupos', 'Inscritos', 'Ocupación (%)', 'Confirmados', 'Cancelaciones', 'Retirados', 'Promedio', 'Calificaciones'],
+            ['Tutoría', 'Estado', 'Categoría', 'Inicio', 'Fin', 'Cupos', 'Inscritos', 'Ocupación (%)', 'Confirmados', 'Cancelaciones', 'Retirados', 'Asistencia (%)', 'Abandono (%)', 'Promedio', 'Calificaciones'],
         ];
         foreach ($r['tutorias'] as $c) {
             $rows[] = [
                 $c['titulo'], self::ESTADOS[$c['estado']] ?? $c['estado'], $c['categoria'], $c['fecha_inicio'], $c['fecha_finalizacion'],
-                $c['cupos'], $c['inscritos'], $c['ocupacion'], $c['confirmados'], $c['cancelaciones'], $c['retirados'], $c['promedio'], $c['calificaciones'],
+                $c['cupos'], $c['inscritos'], $c['ocupacion'], $c['confirmados'], $c['cancelaciones'], $c['retirados'], $c['asistencia'], $c['abandono'], $c['promedio'], $c['calificaciones'],
             ];
         }
 

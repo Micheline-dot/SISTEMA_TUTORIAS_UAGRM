@@ -11,19 +11,17 @@ final class DbTutoringSessionRepository implements TutoringSessionRepository
 
     public function upcomingScheduled(string $fromDate): array
     {
-        return DB::table('temario as t')
-            ->join('curso as c', 'c.id_curso', '=', 't.id_curso')
+        // (+) Sesiones generadas del horario de la tutoría (vista sesion_curso).
+        return DB::table('sesion_curso as s')
+            ->join('curso as c', 'c.id_curso', '=', 's.id_curso')
             ->where('c.estado', 'PUBLICADO')
-            ->where('t.fecha', '>=', $fromDate)
-            ->whereNotNull('t.hora_inicio')
-            ->whereNotNull('t.hora_fin')
-            ->where('t.estado', '<>', 'COMPLETADO')
-            ->orderBy('t.fecha')->orderBy('t.hora_inicio')
-            ->get(['t.id_curso', 'c.titulo', 't.nombre', 't.fecha', 't.hora_inicio', 't.hora_fin'])
+            ->where('s.fecha', '>=', $fromDate)
+            ->orderBy('s.fecha')->orderBy('s.hora_inicio')
+            ->get(['s.id_curso', 'c.titulo', 's.fecha', 's.hora_inicio', 's.hora_fin'])
             ->map(fn (object $r): array => [
                 'courseId' => (string) $r->id_curso,
                 'courseTitle' => (string) $r->titulo,
-                'topic' => (string) $r->nombre,
+                'topic' => 'Sesión',
                 'date' => substr((string) $r->fecha, 0, 10),
                 'startTime' => substr((string) $r->hora_inicio, 0, 5),
                 'endTime' => substr((string) $r->hora_fin, 0, 5),

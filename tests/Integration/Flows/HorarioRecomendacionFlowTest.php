@@ -2,7 +2,7 @@
 
 namespace Tests\Integration\Flows;
 
-use App\Business\Cursos\UseCases\ManageSyllabus;
+use App\Business\Cursos\UseCases\ManageCourseSchedule;
 use App\Business\Horarios\DTO\AcademicBlock;
 use App\Business\Horarios\Exceptions\InvalidAcademicSchedule;
 use App\Business\Horarios\UseCases\ManageAcademicSchedule;
@@ -121,7 +121,7 @@ final class HorarioRecomendacionFlowTest extends FlowTestCase
         $this->assertTrue($fits[$encaja]->fitsCompletely());
         $this->assertArrayNotHasKey($sinHorario, $fits);
         $this->assertSame([$encaja], array_map(fn ($f) => $f->courseId, $recommend->recommended($student)));
-        $this->assertSame($encaja, $recommend->suggestedThisWeek($student)[0]['courseId']);
+        $this->assertSame($encaja, $recommend->suggestedThisWeek($student, $this->date(1))[0]['courseId']);
 
         // Ya inscrito → deja de recomendarse.
         app(EnrollStudent::class)->execute($student, $encaja);
@@ -134,7 +134,7 @@ final class HorarioRecomendacionFlowTest extends FlowTestCase
         $user = $this->user($student);
 
         Livewire::actingAs($user)->test(CatalogoTutorias::class)
-            ->assertSee('Recomendadas para tu horario')->assertSee('Encaja en tu horario')->assertSee('0 de 1 sesiones encajan')
+            ->assertSee('Recomendadas para tu horario')->assertSee('Encaja en tu horario')->assertSee('0 de '.$this->lunesDelPeriodo().' sesiones encajan')
             ->set('compatibles', true)->assertSee('Álgebra')->assertDontSee('Física I');
 
         $this->actingAs($user)->get(route('estudiante.tutoria', $choca))->assertOk()->assertSee('Chocan')->assertSee('Cálculo II');
@@ -147,13 +147,10 @@ final class HorarioRecomendacionFlowTest extends FlowTestCase
     {
         $tutor = $this->tutor();
         $course = $this->publishedCourse($tutor, 'Estadística');
-        $topic = (string) DB::table('temario')->where('id_curso', (int) $course)->value('id_temario');
-        app(ManageSyllabus::class)->updateTopic($tutor, $course, $topic, 'Introducción', $this->lunes(), 'PENDIENTE');
         app(ManageAcademicSchedule::class)->add($tutor, new AcademicBlock(null, 1, '08:00', '10:00', 'CLASE', 'Clase de posgrado'));
 
         Livewire::actingAs($this->user($tutor))->test(GestionarTutoria::class, ['courseId' => $course])
-            ->call('abrirHorario', $topic, null, null, null)
-            ->set('horaInicio', '09:00')->set('horaFin', '11:00')->set('lugar', 'Aula 1')
+            ->set('bloques', [['day' => '1', 'start' => '09:00', 'end' => '11:00']])->set('lugar', 'Aula 1')
             ->call('guardarHorario')->assertHasNoErrors()
             ->assertSee('choca con tu horario académico')->assertSee('Clase de posgrado');
     }
@@ -189,13 +186,12 @@ final class HorarioRecomendacionFlowTest extends FlowTestCase
     private function escenario(): array
     {
         $tutor = $this->tutor();
-        $syllabus = app(ManageSyllabus::class);
-        $make = function (string $title, ?string $start, ?string $end) use ($tutor, $syllabus): string {
+        $schedule = app(ManageCourseSchedule::class);
+        $make = function (string $title, ?string $start, ?string $end) use ($tutor, $schedule): string {
             $course = $this->publishedCourse($tutor, $title);
-            $topic = (string) DB::table('temario')->where('id_curso', (int) $course)->value('id_temario');
-            $syllabus->updateTopic($tutor, $course, $topic, 'Sesión 1', $this->lunes(), 'PENDIENTE');
             if ($start !== null) {
-                $syllabus->setSchedule($tutor, $course, $topic, $start, $end, 'Aula 10');
+                // (+) Horario de la tutoría: todos los lunes del periodo.
+                $schedule->save($tutor, $course, [['day' => 1, 'start' => $start, 'end' => $end]], 'Aula 10');
             }
 
             return $course;
@@ -211,9 +207,15 @@ final class HorarioRecomendacionFlowTest extends FlowTestCase
         return [$student, $choca, $encaja, $sinHorario];
     }
 
-    private function lunes(): string
+    /** Lunes entre el inicio (mañana) y el fin (+30 días) de las tutorías de prueba. */
+    private function lunesDelPeriodo(): int
     {
-        return date('Y-m-d', strtotime('next monday'));
+        $n = 0;
+        for ($d = 1; $d <= 30; $d++) {
+            $n += date('N', strtotime("{$d} days")) === '1' ? 1 : 0;
+        }
+
+        return $n;
     }
 
     /**

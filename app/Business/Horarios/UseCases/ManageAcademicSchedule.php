@@ -165,6 +165,18 @@ final class ManageAcademicSchedule
         return null;
     }
 
+    /** (+) Bloque académico que choca con un horario semanal (día 1–7, HH:MM). */
+    public function conflictForDay(string $userId, int $day, string $startTime, string $endTime): ?AcademicBlock
+    {
+        foreach ($this->schedule->forUser($userId) as $block) {
+            if ($block->overlaps($day, $startTime, $endTime)) {
+                return $block;
+            }
+        }
+
+        return null;
+    }
+
     /** 1 = lunes … 6 = sábado; null para domingo o fecha inválida. */
     public static function dayOfWeek(string $date): ?int
     {

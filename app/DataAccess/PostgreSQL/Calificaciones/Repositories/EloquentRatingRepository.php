@@ -15,6 +15,7 @@ final class EloquentRatingRepository implements RatingRepository
     {
         $row = DB::table('calificacion_resena as cr')
             ->leftJoin('formulario as f', 'f.id_calificacion', '=', 'cr.id_calificacion')
+            ->leftJoin('reporte_resena as rr', 'rr.id_calificacion', '=', 'cr.id_calificacion')
             ->where('cr.id_inscripcion', $enrollmentId)
             ->where('cr.id_curso', (int) $courseId)
             ->first(['cr.id_calificacion', 'cr.puntuacion', 'cr.comentario', 'f.id_formulario']);
@@ -75,10 +76,11 @@ final class EloquentRatingRepository implements RatingRepository
 
     public function latestReviewsForTutor(string $tutorId, int $limit): array
     {
+        // Vista pública: sin el texto de los comentarios silenciados (CU32).
         return $this->query($tutorId)
             ->limit($limit)
             ->get()
-            ->map(fn (object $r): Review => $this->toReview($r, withAnswers: false))
+            ->map(fn (object $r): Review => $this->toReview($r, withAnswers: false, public: true))
             ->all();
     }
 
@@ -89,14 +91,15 @@ final class EloquentRatingRepository implements RatingRepository
             ->join('inscripcion as i', 'i.id_inscripcion', '=', 'cr.id_inscripcion')
             ->join('usuario as u', 'u.id_usuario', '=', 'i.id_usuario')
             ->leftJoin('formulario as f', 'f.id_calificacion', '=', 'cr.id_calificacion')
+            ->leftJoin('reporte_resena as rr', 'rr.id_calificacion', '=', 'cr.id_calificacion')
             ->where('c.id_tutor', (int) $tutorId)
             ->orderByDesc('cr.id_calificacion')
             ->select(['cr.id_calificacion', 'cr.puntuacion', 'cr.comentario', 'cr.fecha', 'c.id_curso', 'c.titulo',
-                'u.nombres', 'u.apellidos', 'f.preguntas']);
+                'u.nombres', 'u.apellidos', 'f.preguntas', 'cr.comentario_oculto', 'rr.estado as reporte']);
     }
 
     /** Nombre corto para mostrar: "Ana P." */
-    private function toReview(object $r, bool $withAnswers = true): Review
+    private function toReview(object $r, bool $withAnswers = true, bool $public = false): Review
     {
         $answers = null;
         if ($withAnswers && $r->preguntas !== null) {
@@ -114,10 +117,12 @@ final class EloquentRatingRepository implements RatingRepository
             (string) $r->id_curso,
             $r->titulo ?? 'Tutoría',
             (int) $r->puntuacion,
-            $r->comentario,
+            $public && $r->comentario_oculto ? null : $r->comentario,
             date('d/m/Y', strtotime((string) $r->fecha)),
             trim($first.' '.($initial !== '' ? $initial.'.' : '')),
             $answers,
+            (bool) $r->comentario_oculto,
+            $r->reporte,
         );
     }
 }

@@ -38,6 +38,7 @@
         'grafico' => '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
         'imagen' => '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>',
         'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+        'bandera' => '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
         'estrella' => '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
         'estudiante' => '<path d="M2 9l10-5 10 5-10 5z"/><path d="M22 9v6"/>',
         'tutor' => '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
@@ -45,40 +46,39 @@
     ];
 
     // [título, ícono, [[ruta, etiqueta, patrones activos, ícono, insignia]]]
+    // Estructura: Menú principal · Área estudiantil · Área tutor · Administración · Reportes
     $secciones = [[
         'Menú principal', 'menu', [
             ['home', 'Inicio', 'home', 'inicio', null],
-            ['perfil', 'Mi perfil', 'perfil', 'perfil', null],
+            ['perfil', 'Perfil', 'perfil', 'perfil', null],
             ['notificaciones', 'Notificaciones', 'notificaciones', 'campana', $noLeidas],
         ],
     ]];
 
-    // (+) CU26: calendario para quien asiste o dicta tutorías
+    // Área estudiantil: calendario y horario (CU26, CU29) también los usa quien dicta tutorías.
     if ($esEstudiante || $esTutor) {
-        $secciones[0][2][] = ['calendario', 'Mi calendario', 'calendario', 'calendario', null];
-        // (+) CU29: horario académico
-        $secciones[0][2][] = ['horario', 'Mi horario académico', 'horario', 'reloj', null];
-    }
-
-    if ($esEstudiante) {
         $items = [
-            ['estudiante.catalogo', 'Buscar tutorías', ['estudiante.catalogo', 'estudiante.tutoria', 'estudiante.tutor'], 'buscar', null],
-            ['estudiante.inscripciones', 'Mis inscripciones', 'estudiante.inscripciones', 'lista', null],
+            ['calendario', 'Mi calendario', 'calendario', 'calendario', null],
+            ['horario', 'Mi horario', 'horario', 'reloj', null],
         ];
 
-        if (! $esTutor) {
-            $items[] = ['habilitacion.solicitar', 'Quiero ser tutor', 'habilitacion.*', 'mas', null];
+        if ($esEstudiante) {
+            $items[] = ['estudiante.catalogo', 'Buscar tutorías', ['estudiante.catalogo', 'estudiante.tutoria', 'estudiante.tutor'], 'buscar', null];
+            $items[] = ['estudiante.inscripciones', 'Mis inscripciones', 'estudiante.inscripciones', 'lista', null];
+
+            if (! $esTutor) {
+                $items[] = ['habilitacion.solicitar', 'Quiero ser tutor', 'habilitacion.*', 'mas', null];
+            }
         }
 
-        $secciones[] = ['Área de estudiante', 'estudiante', $items];
+        $secciones[] = ['Área estudiantil', 'estudiante', $items];
     }
 
     if ($esTutor) {
-        $secciones[] = ['Área de tutor', 'tutor', [
-            ['tutor.tutorias', 'Mis tutorías', ['tutor.tutorias', 'tutor.tutoria', 'tutor.asistencia'], 'calendario', null],
+        $secciones[] = ['Área tutor', 'tutor', [
             ['tutor.perfil-academico', 'Perfil académico', 'tutor.perfil-academico', 'birrete', null],
+            ['tutor.tutorias', 'Mis tutorías', ['tutor.tutorias', 'tutor.tutoria', 'tutor.asistencia'], 'libro', null],
             ['tutor.resenas', 'Reseñas y encuestas', 'tutor.resenas', 'estrella', null],
-            ['tutor.reportes', 'Mis reportes', 'tutor.reportes', 'grafico', null],
         ]];
     }
 
@@ -89,11 +89,22 @@
             ['admin.usuarios', 'Gestionar usuarios', 'admin.usuarios', 'usuarios', null],
             ['admin.facultades', 'Facultades y carreras', 'admin.facultades', 'birrete', null],
             ['admin.categorias', 'Categorías', 'admin.categorias', 'etiqueta', null],
-            ['admin.reportes', 'Reportes', 'admin.reportes', 'grafico', null],
+            ['admin.comentarios', 'Comentarios reportados', 'admin.comentarios', 'bandera', null],
             ['admin.logo', 'Logo y fondo', 'admin.logo', 'imagen', null],
         ]];
     }
 
+    // Reportes: los del tutor y los generales del administrador.
+    $reportes = [];
+    if ($esTutor) {
+        $reportes[] = ['tutor.reportes', 'Mis reportes', 'tutor.reportes', 'grafico', null];
+    }
+    if ($esAdministrador) {
+        $reportes[] = ['admin.reportes', 'Reportes generales', 'admin.reportes', 'grafico', null];
+    }
+    if ($reportes !== []) {
+        $secciones[] = ['Reportes', 'grafico', $reportes];
+    }
     // ¿Qué sección contiene la pantalla actual?
     $activa = null;
     foreach ($secciones as $i => [, , $items]) {

@@ -87,9 +87,9 @@ final class AccesoPorRolTest extends FlowTestCase
     public function test_menu_muestra_solo_las_secciones_del_rol(): void
     {
         $this->actingAs($this->user($this->student()))->get('/inicio')
-            ->assertSee('Área de estudiante')->assertDontSee('Área de tutor')->assertDontSee('Administración');
+            ->assertSee('Área estudiantil')->assertDontSee('Área tutor')->assertDontSee('Administración');
         $this->actingAs($this->user($this->adminId))->get('/inicio')
-            ->assertSee('Administración')->assertDontSee('Área de estudiante');
+            ->assertSee('Administración')->assertSee('Reportes')->assertDontSee('Área estudiantil');
     }
 
     /**

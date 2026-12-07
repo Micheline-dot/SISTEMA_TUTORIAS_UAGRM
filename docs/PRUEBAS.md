@@ -25,7 +25,7 @@ CREATE DATABASE sistema_tutorias_uagrm_test;
 | `Flows/TutoriasFlowTest` | CU06–CU10, CU19, CU21 | Perfil académico obligatorio, requisitos para publicar, catálogo, cupos ≥ inscritos, cancelar con aviso, finalizar solo iniciadas, tutorías ajenas (404), cancelación del admin con motivo, categorías sin duplicados ni borrado en uso, notificaciones leídas, crear borrador desde la pantalla |
 | `Flows/InscripcionesFlowTest` | CU11–CU15 | Búsqueda por texto/tutor/categoría, cupo lleno, inscripción duplicada, tutor en su propia tutoría, cancelar con motivo y liberar cupo, asistencia + confirmación, retiro sin reinscripción, pantallas |
 | `Flows/CalificacionesFlowTest` | CU16–CU18 | Solo con participación confirmada, una calificación, validaciones, encuesta, promedio/distribución/% recomienda, pantalla Calificar |
-| `Flows/ReportesFlowTest` | CU22, CU23 | Totales, mejor tutor, categoría y facultad más solicitadas, mejor tutoría, promedio de inscritos, ocupación, periodo, exportación CSV |
+| `Flows/ReportesFlowTest` | CU22, CU23, CU33 | Totales, mejor tutor, categoría y facultad más solicitadas, mejor tutoría, promedio de inscritos, ocupación, periodo, exportación CSV; **(+) CU33**: asistencia/abandono/ocupación (admin y tutor), demanda por carrera y demanda sin oferta, evolución mensual, mapa de calor día × hora, encuesta por pregunta/tutor, moderación, embudo de tutores, compatibilidad con el horario académico, pestañas |
 | `Flows/PortadaPerfilContactoFlowTest` | CU07, CU13, CU14 (+) | Subir/cambiar/quitar portada, formatos y dueño, visibilidad por estado, crear con portada, perfil público del tutor, teléfono solo para inscritos, enlace de WhatsApp |
 | `Flows/LogoSistemaFlowTest` | (+) | Texto por defecto, subir/reemplazar/quitar logo, solo admin, sin SVG, login/registro/menú |
 | `Flows/RecuperarClaveFlowTest` | CU24 (+) | Enlace por correo, token con hash y de un solo uso, vencimiento de 60 min, correo inexistente sin envío, 1 solicitud por minuto, validaciones |
@@ -34,12 +34,13 @@ CREATE DATABASE sistema_tutorias_uagrm_test;
 | `Flows/PanelInicioFlowTest` | CU27 (+) | Indicadores por rol (estudiante, tutor, administrador) y pantalla de inicio |
 | `Flows/HorarioRecomendacionFlowTest` | CU29, CU30 (+) | Bloques manuales y validaciones (cruces, domingo, horas), importación de una boleta PDF sintética (agrupa periodos, vista previa, conserva bloques manuales, reimportar), PDF inválido, compatibilidad y recomendaciones, catálogo y detalle, aviso de choque al tutor, pantalla Mi horario y acceso por rol |
 | `Flows/FacultadesCarrerasFlowTest` | CU31 (+) | Siembra de facultades, registro facultad → carrera, nombres únicos, facultad inactiva, carrera obligatoria y de la misma facultad, elección única de carrera para usuarios antiguos, renombrar facultad actualiza usuarios, pantalla del administrador y acceso por rol |
+| `Flows/ModeracionResenasFlowTest` | CU32 (+) | Silenciar oculta el comentario en público sin afectar el promedio, solo el tutor dueño modera, reporte con motivo (silencia y avisa a los administradores), un solo reporte por comentario, retiro por el administrador (avisa al estudiante, no se puede volver a mostrar), desestimar, pantallas y acceso por rol |
 | `Flows/AccesoPorRolTest` | Todos | Matriz de rutas por rol (invitado, estudiante, tutor, administrador), cuenta desactivada, menú por rol |
 
 ## Resultado de la última ejecución (19/11/2026)
 
-- Unitarias + Feature: **25/25** ✅ (los 92 de integración aparecen como *skipped* en esta suite, es lo esperado).
-- Integración: **92/92** ✅ (477 aserciones).
+- Unitarias + Feature: **25/25** ✅ (los 101 de integración aparecen como *skipped* en esta suite, es lo esperado).
+- Integración: **101/101** ✅ (549 aserciones).
 
 ## Pruebas manuales recomendadas antes de la defensa
 

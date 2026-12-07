@@ -38,6 +38,29 @@
     .rp .chip.FINALIZADO { background: #e7f6ec; color: #1e6b3a; }
     .rp .chip.CANCELADO { background: #fdecea; color: #9b2c22; }
     .rp .vacio-txt { color: #718096; text-align: center; padding: 18px; font-size: 14px; }
+    /* (+) CU33 reportes analíticos */
+    .rp .pestanas { display: flex; gap: 6px; flex-wrap: wrap; background: white; border-radius: 12px; padding: 6px; box-shadow: 0 3px 14px rgba(25, 45, 75, .06); }
+    .rp .pestanas button { border: 0; background: transparent; padding: 9px 14px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 700; color: #52657e; cursor: pointer; }
+    .rp .pestanas button.activa { background: #174ea6; color: white; }
+    .rp .nota { color: #718096; font-size: 12.5px; margin: -4px 0 10px; }
+    .rp .chip.alerta { background: #fdecea; color: #9b2c22; }
+    .rp .chip.ok { background: #e7f6ec; color: #1e6b3a; }
+    .rp .chip.medio { background: #fff3c4; color: #6b4e00; }
+    .rp .alertas { display: grid; gap: 8px; }
+    .rp .alerta-item { display: flex; gap: 10px; align-items: baseline; background: #fff7f5; border-left: 4px solid #d9534f; border-radius: 8px; padding: 10px 12px; font-size: 13.5px; color: #4a2a26; }
+    .rp .mapa { overflow-x: auto; }
+    .rp .mapa table { border-collapse: separate; border-spacing: 3px; width: auto; }
+    .rp .mapa th { border: 0; padding: 4px 6px; text-transform: none; font-size: 11.5px; text-align: center; }
+    .rp .mapa td { border: 0; width: 46px; height: 30px; padding: 0; text-align: center; font-size: 12px; font-weight: 700; border-radius: 5px; background: #f1f4f8; color: #8a97ab; }
+    .rp .leyenda { display: flex; gap: 6px; align-items: center; font-size: 12px; color: #65738a; margin-top: 8px; }
+    .rp .leyenda span.c { width: 18px; height: 12px; border-radius: 3px; display: inline-block; }
+    .rp .linea svg { width: 100%; height: auto; display: block; }
+    .rp .linea .ejes line { stroke: #e3e9f1; }
+    .rp .linea text { font-size: 11px; fill: #65738a; }
+    .rp .series { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: #3a4a60; margin-top: 6px; }
+    .rp .series i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+    .rp .embudo .paso { display: grid; grid-template-columns: 180px 1fr 60px; gap: 10px; align-items: center; margin-top: 8px; font-size: 13.5px; }
+    .rp .embudo .barra-e { height: 22px; border-radius: 5px; background: #2b6cc4; min-width: 2px; }
     @media (max-width: 820px) { .rp .grid2 { grid-template-columns: 1fr; } .rp .barra .acciones { margin-left: 0; } }
     @media print {
         body * { visibility: hidden; }

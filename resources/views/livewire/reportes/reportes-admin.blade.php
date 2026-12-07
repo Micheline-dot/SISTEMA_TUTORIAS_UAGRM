@@ -12,6 +12,16 @@
     @include('livewire.reportes._periodo')
     <div class="periodo">Periodo: <strong>{{ $periodo }}</strong>. El periodo filtra inscripciones y calificaciones; las tutorías y usuarios muestran el estado actual.</div>
 
+    <nav class="pestanas no-print" aria-label="Secciones del reporte">
+        @foreach ($vistas as $clave => $nombre)
+            <button type="button" wire:click="verVista('{{ $clave }}')" @class(['activa' => $vistaActual === $clave]) @if ($vistaActual === $clave) aria-current="page" @endif>{{ $nombre }}</button>
+        @endforeach
+    </nav>
+
+    @if ($vistaActual !== 'general')
+        @include('livewire.reportes._admin-'.$vistaActual)
+    @else
+
     <div class="kpis">
         <div class="kpi"><div class="valor">{{ $t['usuarios_activos'] }}</div><div class="nombre">Usuarios activos</div><div class="extra">{{ $t['estudiantes'] }} estudiantes · {{ $t['tutores'] }} tutores</div></div>
         <div class="kpi"><div class="valor">{{ $t['cursos']['PUBLICADO'] }}</div><div class="nombre">Tutorías publicadas</div><div class="extra">{{ $t['cursos']['BORRADOR'] }} en borrador</div></div>
@@ -91,4 +101,5 @@
             @endforelse
         </section>
     </div>
+    @endif
 </div>

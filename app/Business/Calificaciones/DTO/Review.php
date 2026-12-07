@@ -15,6 +15,16 @@ final readonly class Review
         public string $date,
         public string $studentName,
         public ?array $answers = null,
+        /** (+) CU32: el tutor silenció el comentario (no se muestra en público). */
+        public bool $hidden = false,
+        /** (+) CU32: estado del reporte (PENDIENTE, ELIMINADO, DESESTIMADO) o null. */
+        public ?string $reportStatus = null,
     ) {
+    }
+
+    /** (+) CU32: el administrador retiró el comentario; el tutor ya no puede volver a mostrarlo. */
+    public function removedByAdmin(): bool
+    {
+        return $this->reportStatus === 'ELIMINADO';
     }
 }

@@ -14,6 +14,7 @@
         .dt .desc { color: #3a4a60; line-height: 1.65; white-space: pre-line; margin: 0; }
         .dt .datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
         .dt .dato { background: #f4f7fb; border-radius: 10px; padding: 12px; }
+        .dt .horario-curso { margin-top: 12px; background: #f4f7fb; border-radius: 10px; padding: 12px; font-size: 14.5px; line-height: 1.7; color: #243047; }
         .dt .dato span { display: block; font-size: 12px; color: #65738a; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
         .dt .dato strong { color: #172b4d; }
         .dt .tema { border-left: 3px solid #c5d1e0; padding: 8px 0 8px 14px; margin-bottom: 8px; }
@@ -87,6 +88,23 @@
                     <div class="dato"><span>Inicio</span><strong>{{ $fmt($c->startDate) }}</strong></div>
                     <div class="dato"><span>Finalización</span><strong>{{ $fmt($c->endDate) }}</strong></div>
                 </div>
+                {{-- (+) Horario de la tutoría --}}
+                <div class="horario-curso">
+                    <strong>🕒 Horario:</strong>
+                    @if ($horario->isDefined())
+                        {{ $horario->summary() }}
+                    @else
+                        por definir
+                    @endif
+                    @if ($horario->location)
+                        <div>📍
+                            @if (! $horario->locationIsLink()) {{ $horario->location }}
+                            @elseif ($d->canSeeResourceLinks()) <a href="{{ $horario->location }}" target="_blank" rel="noopener noreferrer" style="color:#174ea6;">Enlace de la sesión en línea</a>
+                            @else Sesión en línea (enlace disponible al inscribirte)
+                            @endif
+                        </div>
+                    @endif
+                </div>
                 @unless ($c->isFree)
                     <div class="info">Tutoría de pago: el pago se coordina directamente con el tutor, fuera del sistema.</div>
                 @endunless
@@ -97,13 +115,13 @@
                 {{-- (+) CU30 compatibilidad con el horario académico --}}
                 @if ($ajuste)
                     @if ($ajuste->fitsCompletely())
-                        <div style="background:#fff8db;border:1px solid #f5e1a0;color:#5c4500;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:8px;">⭐ Las {{ $ajuste->totalSessions }} sesión(es) con horario encajan en tus horas libres.</div>
+                        <div style="background:#fff8db;border:1px solid #f5e1a0;color:#5c4500;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:8px;">⭐ Las {{ $ajuste->totalSessions }} sesión(es) próximas encajan en tus horas libres.</div>
                     @else
                         <div style="background:#fdecea;color:#7a271a;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:8px;">
                             ⚠ {{ $ajuste->freeSessions }} de {{ $ajuste->totalSessions }} sesiones encajan en tu horario. Chocan:
                             <ul style="margin:6px 0 0;padding-left:18px;">
                                 @foreach ($ajuste->conflicts as $choque)
-                                    <li>{{ $fmt($choque['date']) }} {{ $choque['startTime'] }}–{{ $choque['endTime'] }} ({{ $choque['topic'] }}) con {{ $choque['block'] }}</li>
+                                    <li>{{ $fmt($choque['date']) }} {{ $choque['startTime'] }}–{{ $choque['endTime'] }} con {{ $choque['block'] }}</li>
                                 @endforeach
                             </ul>
                         </div>
@@ -112,15 +130,7 @@
                 @foreach ($d->topics as $n => $tema)
                     <div class="tema {{ $tema->isCompleted() ? 'hecho' : '' }}" wire:key="tema-{{ $tema->id }}">
                         <div class="tema-nombre">{{ $n + 1 }}. {{ $tema->name }}</div>
-                        <div class="sub">{{ $tema->date ? $fmt($tema->date) : 'Fecha por definir' }}{{ $tema->startTime ? ' · '.$tema->startTime.($tema->endTime ? '–'.$tema->endTime : '') : '' }}{{ $tema->isCompleted() ? ' · Completado' : '' }}</div>
-                        @if ($tema->location)
-                            <div class="sub">📍
-                                @if (! $tema->locationIsLink()) {{ $tema->location }}
-                                @elseif ($d->canSeeResourceLinks()) <a href="{{ $tema->location }}" target="_blank" rel="noopener noreferrer" style="color:#174ea6;">Enlace de la sesión en línea</a>
-                                @else Sesión en línea (enlace disponible al inscribirte)
-                                @endif
-                            </div>
-                        @endif
+                        <div class="sub">{{ $tema->date ? $fmt($tema->date) : 'Fecha por definir' }}{{ $tema->isCompleted() ? ' · Completado' : '' }}</div>
                         @if (count($tema->resources) > 0)
                             @if ($d->canSeeResourceLinks())
                                 <ul class="recursos">

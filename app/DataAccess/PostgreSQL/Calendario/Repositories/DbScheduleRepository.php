@@ -33,26 +33,33 @@ final class DbScheduleRepository implements ScheduleRepository
             ->all();
     }
 
+    /**
+     * (+) Las sesiones salen del horario de la tutoría (vista sesion_curso).
+     * topicId = fecha de la sesión (una sesión por curso y fecha).
+     */
     public function pendingReminders(string $fromDate, string $toDate): array
     {
-        return DB::table('temario as t')
-            ->join('curso as c', 'c.id_curso', '=', 't.id_curso')
+        return DB::table('sesion_curso as s')
+            ->join('curso as c', 'c.id_curso', '=', 's.id_curso')
             ->where('c.estado', 'PUBLICADO')
-            ->where('t.recordatorio_enviado', false)
-            ->where('t.estado', '<>', 'COMPLETADO')
-            ->whereBetween('t.fecha', [$fromDate, $toDate])
-            ->orderBy('t.fecha')
-            ->get(['t.id_curso', 't.id_temario', 'c.titulo', 't.nombre', 't.fecha', 't.hora_inicio', 't.lugar', 'c.id_tutor'])
+            ->whereBetween('s.fecha', [$fromDate, $toDate])
+            ->whereNotExists(fn ($q) => $q->select(DB::raw(1))->from('recordatorio_sesion as r')
+                ->whereColumn('r.id_curso', 's.id_curso')->whereColumn('r.fecha', 's.fecha'))
+            ->orderBy('s.fecha')->orderBy('s.hora_inicio')
+            ->select(['s.id_curso', 'c.titulo', 's.fecha', 's.hora_inicio', 'c.lugar', 'c.id_tutor', DB::raw(self::TEMAS.' AS temas')])
+            ->get()
+            ->unique(fn (object $r) => $r->id_curso.'|'.$r->fecha) // dos bloques el mismo día: un solo aviso
             ->map(fn (object $r): array => [
                 'courseId' => (string) $r->id_curso,
-                'topicId' => (string) $r->id_temario,
+                'topicId' => substr((string) $r->fecha, 0, 10),
                 'courseTitle' => (string) $r->titulo,
-                'topicName' => $r->nombre,
+                'topicName' => $r->temas ?? 'Sesión de tutoría',
                 'date' => substr((string) $r->fecha, 0, 10),
-                'startTime' => $r->hora_inicio === null ? null : substr((string) $r->hora_inicio, 0, 5),
+                'startTime' => substr((string) $r->hora_inicio, 0, 5),
                 'location' => $r->lugar,
                 'tutorId' => (string) $r->id_tutor,
             ])
+            ->values()
             ->all();
     }
 
@@ -72,20 +79,26 @@ final class DbScheduleRepository implements ScheduleRepository
             ->all();
     }
 
+    /** $topicId es la fecha de la sesión (YYYY-MM-DD). */
     public function markReminded(string $courseId, string $topicId): void
     {
-        DB::table('temario')->where('id_curso', (int) $courseId)->where('id_temario', (int) $topicId)->update(['recordatorio_enviado' => true]);
+        DB::table('recordatorio_sesion')->insertOrIgnore(['id_curso' => (int) $courseId, 'fecha' => $topicId]);
     }
+
+    /** Temas del temario programados para la fecha de la sesión (si los hay). */
+    private const TEMAS = "(SELECT string_agg(t.nombre, ' · ' ORDER BY t.id_temario) FROM temario t WHERE t.id_curso = s.id_curso AND t.fecha = s.fecha)";
 
     private function base(string $fromDate, string $toDate): Builder
     {
-        return DB::table('temario as t')
-            ->join('curso as c', 'c.id_curso', '=', 't.id_curso')
+        return DB::table('sesion_curso as s')
+            ->join('curso as c', 'c.id_curso', '=', 's.id_curso')
             ->join('usuario as tu', 'tu.id_usuario', '=', 'c.id_tutor')
             ->whereIn('c.estado', ['PUBLICADO', 'FINALIZADO'])
-            ->whereBetween('t.fecha', [$fromDate, $toDate])
+            ->whereBetween('s.fecha', [$fromDate, $toDate])
             ->select([
-                't.id_curso', 't.id_temario', 'c.titulo', 't.nombre', 't.fecha', 't.hora_inicio', 't.hora_fin', 't.lugar', 't.estado',
+                's.id_curso', 'c.titulo', 's.fecha', 's.hora_inicio', 's.hora_fin', 'c.lugar',
+                DB::raw(self::TEMAS.' AS temas'),
+                DB::raw("EXISTS (SELECT 1 FROM temario t WHERE t.id_curso = s.id_curso AND t.fecha = s.fecha AND t.estado = 'COMPLETADO') AS completado"),
                 'tu.nombres as t_nombres', 'tu.apellidos as t_apellidos',
             ]);
     }
@@ -95,14 +108,14 @@ final class DbScheduleRepository implements ScheduleRepository
         return new Session(
             courseId: (string) $r->id_curso,
             courseTitle: (string) $r->titulo,
-            topicId: (string) $r->id_temario,
-            topicName: $r->nombre,
+            topicId: substr((string) $r->fecha, 0, 10),
+            topicName: $r->temas ?? 'Sesión de tutoría',
             date: substr((string) $r->fecha, 0, 10),
-            startTime: $r->hora_inicio === null ? null : substr((string) $r->hora_inicio, 0, 5),
-            endTime: $r->hora_fin === null ? null : substr((string) $r->hora_fin, 0, 5),
+            startTime: substr((string) $r->hora_inicio, 0, 5),
+            endTime: substr((string) $r->hora_fin, 0, 5),
             location: $r->lugar,
             role: $role,
-            completed: $r->estado === 'COMPLETADO',
+            completed: (bool) $r->completado,
             counterpart: $counterpart,
         );
     }
