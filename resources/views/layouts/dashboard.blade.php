@@ -125,5 +125,6 @@
     </main>
 
     @livewireScripts
+    @include('partials.avisos-notificacion')
 </body>
 </html>

@@ -3,6 +3,7 @@
 namespace App\Business\Notificaciones\UseCases;
 
 use App\Business\Notificaciones\Contracts\NotificacionRepository;
+use App\Business\Shared\Contracts\DeferredTasks;
 use InvalidArgumentException;
 
 /**
@@ -11,8 +12,11 @@ use InvalidArgumentException;
  */
 final class EnviarNotificacion
 {
-    public function __construct(private readonly NotificacionRepository $notificaciones)
-    {
+    public function __construct(
+        private readonly NotificacionRepository $notificaciones,
+        private readonly GestionarAvisosPush $push,
+        private readonly DeferredTasks $diferidas,
+    ) {
     }
 
     /** @param list<string|int> $idsUsuario */
@@ -45,6 +49,9 @@ final class EnviarNotificacion
             mb_substr($mensaje, 0, 500),
             $enlace,
         );
+
+        // (+) Aviso push a sus dispositivos, después de responder al usuario.
+        $this->diferidas->later(fn () => $this->push->avisar($ids));
     }
 
     public function aUsuario(string|int $idUsuario, string $titulo, string $mensaje, ?string $enlace = null): void

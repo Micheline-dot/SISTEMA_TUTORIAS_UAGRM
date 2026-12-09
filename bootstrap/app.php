@@ -15,11 +15,14 @@ return Application::configure(basePath: dirname(__DIR__))
         App\Presentation\Console\Commands\CrearAdministrador::class,
         App\Presentation\Console\Commands\EnviarRecordatoriosSesiones::class,
         App\Presentation\Console\Commands\IndexarTutorias::class,
+        App\Presentation\Console\Commands\GenerarClavesVapid::class,
     ])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'rol' => App\Presentation\Http\Middleware\EnsureUserHasRole::class,
         ]);
+        // (+) El service worker no tiene token CSRF; esta ruta solo lee y se valida con la clave del dispositivo.
+        $middleware->preventRequestForgery(except: ['avisos-push/ultima']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

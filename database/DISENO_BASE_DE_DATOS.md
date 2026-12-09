@@ -87,6 +87,12 @@ erDiagram
 |---|---|
 | **curso_embedding (+)** | id_curso PK FK→curso cascade, modelo v100, huella char(64) (SHA-256 de modelo + texto indexado), dimension smallint, vector jsonb (arreglo de floats), actualizado_en. Dato derivado: lo llena `php artisan tutorias:indexar` con Ollama y se puede regenerar. No requiere pgvector; la similitud coseno se calcula en PHP (suficiente para cientos o pocos miles de tutorías). |
 
+**(+) Avisos push (100035)**:
+
+| Tabla | Columnas |
+|---|---|
+| **suscripcion_push (+)** | id_suscripcion PK identity, id_usuario FK→usuario cascade (índice), endpoint v1000 UNIQUE (URL del servicio push del navegador; solo FCM, Mozilla, Windows o Apple), p256dh v255 y auth v100 (claves del navegador para cifrar; `auth` también identifica al dispositivo cuando el service worker pide la última notificación), agente v255, creado_en, ultimo_envio. Se borra sola cuando el servicio push la da por vencida. |
+
 ## 4. Reglas de negocio reflejadas en datos
 
 - Un usuario puede ser estudiante y tutor; el administrador es independiente.

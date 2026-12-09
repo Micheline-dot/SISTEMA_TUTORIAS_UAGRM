@@ -104,6 +104,9 @@ final class BusinessServiceProvider extends ServiceProvider
         $this->app->bind(\App\Business\Horarios\Contracts\TutoringSessionRepository::class, \App\DataAccess\PostgreSQL\Horarios\Repositories\DbTutoringSessionRepository::class);
         $this->app->bind(\App\Business\Horarios\Contracts\EnrollmentSlipReader::class, \App\DataAccess\Pdf\SmalotEnrollmentSlipReader::class);
         // (+) CU34–CU35 Recomendaciones (filtrado colaborativo + híbrido)
+        $this->app->bind(\App\Business\Shared\Contracts\DeferredTasks::class, \App\DataAccess\Laravel\LaravelDeferredTasks::class);
+        $this->app->bind(\App\Business\Notificaciones\Contracts\SuscripcionPushRepository::class, \App\DataAccess\PostgreSQL\Notificaciones\Repositories\DbSuscripcionPushRepository::class);
+        $this->app->bind(\App\Business\Notificaciones\Contracts\EmisorPush::class, \App\DataAccess\WebPush\MinishlinkEmisorPush::class);
         $this->app->bind(\App\Business\Busqueda\Contracts\TextEmbedder::class, \App\DataAccess\Ollama\OllamaEmbedder::class);
         $this->app->bind(\App\Business\Busqueda\Contracts\CourseEmbeddingRepository::class, \App\DataAccess\PostgreSQL\Busqueda\Repositories\DbCourseEmbeddingRepository::class);
         $this->app->bind(\App\Business\Recomendaciones\Contracts\RecommendationSignals::class, \App\DataAccess\PostgreSQL\Recomendaciones\Repositories\DbRecommendationSignals::class);

@@ -23,6 +23,12 @@ final class GestionarMisNotificaciones
         return $this->notificaciones->listarDeUsuario($idUsuario, $soloNoLeidas, self::LIMITE);
     }
 
+    /** (+) La notificación sin leer más reciente (para el aviso con sonido y el aviso push). */
+    public function ultimaNoLeida(string $idUsuario): ?Notificacion
+    {
+        return $this->notificaciones->listarDeUsuario($idUsuario, true, 1)[0] ?? null;
+    }
+
     public function contarNoLeidas(string $idUsuario): int
     {
         return $this->notificaciones->contarNoLeidas($idUsuario);

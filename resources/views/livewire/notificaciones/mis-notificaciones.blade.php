@@ -16,7 +16,37 @@
         .notifs .mensaje { color: #4a5a70; margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
         .notifs .meta { color: #8492a6; font-size: 13px; margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
         .notifs .vacio { background: white; border-radius: 12px; padding: 28px; text-align: center; color: #718096; }
+        .notifs .avisos { background: white; border-radius: 12px; padding: 14px 18px; box-shadow: 0 3px 14px rgba(25, 45, 75, .06); margin-bottom: 16px; display: grid; gap: 10px; }
+        .notifs .avisos h3 { margin: 0; font-size: 15px; }
+        .notifs .avisos .fila { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px; color: #243047; }
+        .notifs .avisos .btn { padding: 7px 14px; border-radius: 8px; border: 1px solid #174ea6; background: #174ea6; color: white; font: inherit; font-size: 14px; cursor: pointer; }
+        .notifs .avisos .btn.sec { background: white; color: #174ea6; }
+        .notifs .avisos .btn:disabled { opacity: .6; cursor: wait; }
+        .notifs .avisos .nota { color: #718096; font-size: 13px; margin: 0; }
     </style>
+
+    {{-- (+) Avisos en este dispositivo: sonido, aviso del sistema y avisos push --}}
+    <section class="avisos" wire:ignore x-data="avisosPanel()" x-init="cargar()">
+        <h3>🔔 Avisos en este dispositivo</h3>
+        <div class="fila">
+            <label><input type="checkbox" x-model="e.sonido" @change="cambiarSonido()"> Sonido al llegar una notificación</label>
+            <button type="button" class="btn sec" @click="probar()">Probar sonido</button>
+        </div>
+        <div class="fila">
+            <template x-if="e.permiso === 'no-soportado'"><span>Este navegador no permite avisos del sistema.</span></template>
+            <template x-if="e.permiso !== 'no-soportado' && !e.sistema">
+                <button type="button" class="btn" :disabled="ocupado" @click="activar()">Activar avisos del sistema</button>
+            </template>
+            <template x-if="e.sistema">
+                <span>✅ Activados <span x-text="e.push ? '(también con la pestaña cerrada)' : '(con el sistema abierto)'"></span></span>
+            </template>
+            <template x-if="e.sistema">
+                <button type="button" class="btn sec" :disabled="ocupado" @click="desactivar()">Desactivar</button>
+            </template>
+        </div>
+        <p class="nota" x-show="mensaje" x-text="mensaje"></p>
+        <p class="nota" x-show="!e.pushDisponible && e.permiso !== 'no-soportado'">Con la pestaña cerrada solo llegan si el servidor tiene configurados los avisos push (HTTPS).</p>
+    </section>
 
     <div class="barra">
         <div class="filtros">

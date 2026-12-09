@@ -1,4 +1,6 @@
-<a href="{{ route('notificaciones') }}" wire:poll.60s class="campana" title="Notificaciones"
+<a href="{{ route('notificaciones') }}" wire:poll.30s class="campana" title="Notificaciones"
+   data-ultima-id="{{ $ultima?->id }}" data-ultima-titulo="{{ $ultima?->titulo }}" data-ultima-mensaje="{{ $ultima?->mensaje }}"
+   data-ultima-url="{{ $ultima ? route('notificaciones.abrir', $ultima->id, false) : '' }}"
    aria-label="Notificaciones{{ $noLeidas > 0 ? ': '.$noLeidas.' sin leer' : '' }}"
    style="position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #e7f2fb; color: #21618e; text-decoration: none; font-size: 19px;">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

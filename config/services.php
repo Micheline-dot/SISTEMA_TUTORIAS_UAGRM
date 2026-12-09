@@ -46,4 +46,12 @@ return [
         'index_timeout' => (float) env('OLLAMA_INDEX_TIMEOUT', 120),
     ],
 
+    // (+) CU19 Avisos push (Web Push). Claves generadas con `php artisan tutorias:vapid`.
+    'webpush' => [
+        'public_key' => env('VAPID_PUBLIC_KEY', ''),
+        'private_key' => env('VAPID_PRIVATE_KEY', ''),
+        // mailto: o URL de contacto que exigen los servicios push.
+        'subject' => env('VAPID_SUBJECT'),
+    ],
+
 ];

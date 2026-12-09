@@ -1,5 +1,6 @@
 <?php
 
+use App\Presentation\Http\Controllers\AvisosNotificacionController;
 use App\Presentation\Http\Controllers\DocumentoSolicitudHabilitacionController;
 use App\Presentation\Http\Controllers\FotoPerfilController;
 use App\Presentation\Http\Controllers\LogoutController;
@@ -64,6 +65,9 @@ Route::middleware('guest')->group(function () {
         ->name('password.reset');
 });
 
+// (+) Avisos push: el service worker pide la última notificación (se identifica con su dispositivo).
+Route::post('/avisos-push/ultima', [AvisosNotificacionController::class, 'ultima'])->middleware('throttle:60,1')->name('avisos-push.ultima');
+
 // Usuarios autenticados
 Route::middleware('auth')->group(function () {
 
@@ -72,6 +76,10 @@ Route::middleware('auth')->group(function () {
 
     // Notificaciones — CU19 (todos los roles)
     Route::get('/notificaciones', MisNotificaciones::class)->name('notificaciones');
+    // (+) Avisos del sistema con sonido y avisos push (Web Push)
+    Route::get('/notificaciones/{id}/abrir', [AvisosNotificacionController::class, 'abrir'])->whereNumber('id')->name('notificaciones.abrir');
+    Route::post('/notificaciones/push', [AvisosNotificacionController::class, 'suscribir'])->middleware('throttle:20,1')->name('notificaciones.push.suscribir');
+    Route::delete('/notificaciones/push', [AvisosNotificacionController::class, 'desuscribir'])->middleware('throttle:20,1')->name('notificaciones.push.desuscribir');
 
     // (+) CU26 Calendario de sesiones (estudiantes y tutores)
     Route::get('/calendario', MiCalendario::class)->middleware('rol:ESTUDIANTE,TUTOR')->name('calendario');

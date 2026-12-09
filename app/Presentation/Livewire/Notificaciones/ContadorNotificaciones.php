@@ -25,8 +25,12 @@ final class ContadorNotificaciones extends Component
 
     public function render(): View
     {
+        $id = (string) auth()->id();
+
         return view('livewire.notificaciones.contador', [
-            'noLeidas' => $this->notificaciones->contarNoLeidas((string) auth()->id()),
+            'noLeidas' => $this->notificaciones->contarNoLeidas($id),
+            // (+) Para el aviso con sonido / aviso del sistema al llegar una nueva.
+            'ultima' => $this->notificaciones->ultimaNoLeida($id),
         ]);
     }
 }
