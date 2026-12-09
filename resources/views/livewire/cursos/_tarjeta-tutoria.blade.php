@@ -25,8 +25,12 @@
             @if ($ajuste->fitsCompletely())
                 <span class="tt-ajuste si" title="Ninguna sesión choca con tu horario académico">⭐ Encaja en tu horario</span>
             @else
-                <span class="tt-ajuste parcial" title="Algunas sesiones chocan con tu horario académico">⚠ {{ $ajuste->freeSessions }} de {{ $ajuste->totalSessions }} sesiones encajan</span>
+                <span class="tt-ajuste parcial" title="Algunas sesiones chocan con tu horario académico">⚠ {{ $ajuste->freeSessions }} de {{ $ajuste->totalSessions }} {{ $ajuste->weekly ? 'bloques semanales' : 'sesiones' }} encajan</span>
             @endif
+        @endif
+        @if (! empty($motivo))
+            {{-- (+) CU34–CU35 Por qué se recomienda --}}
+            <span class="tt-motivo">💡 {{ $motivo }}</span>
         @endif
         <p class="tt-desc">{{ $t->description }}</p>
         <div class="tt-meta">

@@ -134,13 +134,13 @@ final class HorarioRecomendacionFlowTest extends FlowTestCase
         $user = $this->user($student);
 
         Livewire::actingAs($user)->test(CatalogoTutorias::class)
-            ->assertSee('Recomendadas para tu horario')->assertSee('Encaja en tu horario')->assertSee('0 de '.$this->lunesDelPeriodo().' sesiones encajan')
+            ->assertSee('Recomendadas para ti')->assertSee('Encaja en tu horario')->assertSee('0 de '.$this->lunesDelPeriodo().' sesiones encajan')
             ->set('compatibles', true)->assertSee('Álgebra')->assertDontSee('Física I');
 
         $this->actingAs($user)->get(route('estudiante.tutoria', $choca))->assertOk()->assertSee('Chocan')->assertSee('Cálculo II');
 
         Livewire::actingAs($this->user($this->student()))->test(CatalogoTutorias::class)
-            ->assertSee('Subir mi horario')->assertDontSee('Recomendadas para tu horario');
+            ->assertSee('Subir mi horario');
     }
 
     public function test_tutor_es_avisado_si_la_sesion_choca_con_sus_clases(): void
@@ -183,6 +183,43 @@ final class HorarioRecomendacionFlowTest extends FlowTestCase
      *
      * @return array{0: string, 1: string, 2: string, 3: string}
      */
+    public function test_tutoria_sin_sesiones_futuras_se_evalua_por_su_horario_semanal(): void
+    {
+        // Tutoría que termina hoy y cuyo día de clase no es hoy: ya no le quedan sesiones.
+        $tutor = $this->tutor();
+        $dia = ((int) date('N') % 6) + 1; // un día de lunes a sábado distinto de hoy
+        $make = function (string $title, string $start, string $end) use ($tutor, $dia): string {
+            $draft = app(\App\Business\Cursos\UseCases\CreateCourseDraft::class)->execute(new \App\Business\Cursos\DTO\CreateCourseDraftInput($tutor, new \App\Business\Cursos\DTO\CourseDraftData(
+                $title, 'Descripción de la tutoría', \App\Business\Cursos\DTO\CourseModality::VIRTUAL, 10, true,
+                $this->categoryId(), $this->date(0), $this->date(0),
+            )));
+            app(\App\Business\Cursos\UseCases\ManageSyllabus::class)->addTopic($tutor, $draft->id, 'Introducción', null);
+            app(\App\Business\Cursos\UseCases\PublishCourseDraft::class)->execute($draft->id, $tutor);
+            app(ManageCourseSchedule::class)->save($tutor, $draft->id, [['day' => $dia, 'start' => $start, 'end' => $end]], 'Aula 10');
+
+            return $draft->id;
+        };
+        $encaja = $make('Base de Datos 1', '16:00', '17:00');
+        $choca = $make('Redes', '07:30', '08:00');
+
+        $student = $this->student();
+        app(ManageAcademicSchedule::class)->add($student, new AcademicBlock(null, $dia, '07:00', '08:30', 'CLASE', 'Cálculo II'));
+
+        $fits = app(RecommendCourses::class)->fits($student);
+        $this->assertTrue($fits[$encaja]->weekly);
+        $this->assertTrue($fits[$encaja]->fitsCompletely());
+        $this->assertFalse($fits[$choca]->fitsCompletely());
+        $this->assertSame([], app(RecommendCourses::class)->recommended($student), 'Sin sesiones por delante no se recomienda.');
+
+        // Primero se escribe la búsqueda y luego se marca "Solo compatibles con mi horario".
+        Livewire::actingAs($this->user($student))->test(CatalogoTutorias::class)
+            ->set('search', 'base datos')->set('compatibles', true)
+            ->assertSee('1 tutoría(s) encontrada(s)')->assertSee('Base de Datos 1')
+            ->set('search', 'redes')->assertSee('0 tutoría(s) encontrada(s)')
+            ->assertSee('coinciden con «redes», pero no cumplen los filtros')->assertDontSee('¿Quisiste decir')
+            ->call('quitarFiltros')->assertSet('search', 'redes')->assertSee('1 tutoría(s) encontrada(s)');
+    }
+
     private function escenario(): array
     {
         $tutor = $this->tutor();

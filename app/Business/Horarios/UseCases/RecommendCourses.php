@@ -54,6 +54,18 @@ final class RecommendCourses
             $fits[(string) $courseId] = $this->evaluate((string) $courseId, $list, $blocks);
         }
 
+        // (+) Tutorías con horario semanal pero sin sesiones futuras (p. ej. termina
+        // hoy y su próximo día de clase cae después): se comparan sus bloques semanales.
+        $weekly = [];
+        foreach ($this->sessions->weeklySlots() as $slot) {
+            if (! isset($fits[$slot['courseId']]) && ! isset($excluded[$slot['courseId']])) {
+                $weekly[$slot['courseId']][] = [...$slot, 'date' => null, 'topic' => 'Horario semanal'];
+            }
+        }
+        foreach ($weekly as $courseId => $list) {
+            $fits[(string) $courseId] = $this->evaluate((string) $courseId, $list, $blocks, true);
+        }
+
         return $fits;
     }
 
@@ -64,7 +76,8 @@ final class RecommendCourses
      */
     public function recommended(string $userId, int $limit = 6, ?string $today = null): array
     {
-        $fits = array_values(array_filter($this->fits($userId, $today), fn (CourseFit $f) => $f->fitsCompletely()));
+        // Solo las que aún tienen sesiones por delante.
+        $fits = array_values(array_filter($this->fits($userId, $today), fn (CourseFit $f) => $f->fitsCompletely() && ! $f->weekly));
         usort($fits, fn (CourseFit $a, CourseFit $b) => [$a->nextSessionDate, $b->totalSessions] <=> [$b->nextSessionDate, $a->totalSessions]);
 
         return array_slice($fits, 0, $limit);
@@ -94,17 +107,20 @@ final class RecommendCourses
     }
 
     /**
-     * @param  list<array{courseId: string, courseTitle: string, topic: string, date: string, startTime: string, endTime: string}>  $sessions
+     * @param  list<array{date: ?string, day?: int, topic: string, startTime: string, endTime: string}>  $sessions
+     *   sesiones con fecha o, si $weekly, bloques semanales con día (1–7)
      * @param  list<AcademicBlock>  $blocks
      */
-    private function evaluate(string $courseId, array $sessions, array $blocks): CourseFit
+    private function evaluate(string $courseId, array $sessions, array $blocks, bool $weekly = false): CourseFit
     {
         $free = 0;
         $conflicts = [];
         $next = null;
         foreach ($sessions as $s) {
-            $next = $next === null || $s['date'] < $next ? $s['date'] : $next;
-            $day = ManageAcademicSchedule::dayOfWeek($s['date']);
+            if ($s['date'] !== null) {
+                $next = $next === null || $s['date'] < $next ? $s['date'] : $next;
+            }
+            $day = $s['date'] !== null ? ManageAcademicSchedule::dayOfWeek($s['date']) : ($s['day'] ?? null);
             $clash = null;
             foreach ($day === null ? [] : $blocks as $b) {
                 if ($b->overlaps($day, $s['startTime'], $s['endTime'])) {
@@ -117,12 +133,12 @@ final class RecommendCourses
                 $free++;
             } else {
                 $conflicts[] = [
-                    'date' => $s['date'], 'startTime' => $s['startTime'], 'endTime' => $s['endTime'],
+                    'date' => $s['date'], 'day' => $day, 'startTime' => $s['startTime'], 'endTime' => $s['endTime'],
                     'topic' => $s['topic'], 'block' => $clash->label().' ('.$clash->startTime.'–'.$clash->endTime.')',
                 ];
             }
         }
 
-        return new CourseFit($courseId, count($sessions), $free, $conflicts, $next);
+        return new CourseFit($courseId, count($sessions), $free, $conflicts, $next, $weekly);
     }
 }

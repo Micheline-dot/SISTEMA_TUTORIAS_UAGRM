@@ -50,6 +50,10 @@
         .dt .link-perfil { display: inline-block; margin-top: 12px; color: #174ea6; font-weight: 700; font-size: 14px; text-decoration: none; }
         .dt .link-perfil:hover { text-decoration: underline; }
         .dt .tutor-cab a { color: #172b4d; text-decoration: none; }
+        .dt .rel-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+        .dt .rel { display: grid; gap: 4px; padding: 12px; border: 1px solid #e3e9f2; border-radius: 10px; text-decoration: none; color: #172b4d; transition: border-color .15s; }
+        .dt .rel:hover { border-color: #174ea6; }
+        .dt .rel-motivo { font-size: 12.5px; color: #1f3d6e; }
         @media (max-width: 860px) { .dt .layout { grid-template-columns: 1fr; } .dt .datos { grid-template-columns: 1fr 1fr; } }
     </style>
 
@@ -115,13 +119,14 @@
                 {{-- (+) CU30 compatibilidad con el horario académico --}}
                 @if ($ajuste)
                     @if ($ajuste->fitsCompletely())
-                        <div style="background:#fff8db;border:1px solid #f5e1a0;color:#5c4500;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:8px;">⭐ Las {{ $ajuste->totalSessions }} sesión(es) próximas encajan en tus horas libres.</div>
+                        <div style="background:#fff8db;border:1px solid #f5e1a0;color:#5c4500;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:8px;">
+                            ⭐ {{ $ajuste->weekly ? 'Su horario semanal encaja' : 'Las '.$ajuste->totalSessions.' sesión(es) próximas encajan' }} en tus horas libres.</div>
                     @else
                         <div style="background:#fdecea;color:#7a271a;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:8px;">
-                            ⚠ {{ $ajuste->freeSessions }} de {{ $ajuste->totalSessions }} sesiones encajan en tu horario. Chocan:
+                            ⚠ {{ $ajuste->freeSessions }} de {{ $ajuste->totalSessions }} {{ $ajuste->weekly ? 'bloques semanales' : 'sesiones' }} encajan en tu horario. Chocan:
                             <ul style="margin:6px 0 0;padding-left:18px;">
                                 @foreach ($ajuste->conflicts as $choque)
-                                    <li>{{ $fmt($choque['date']) }} {{ $choque['startTime'] }}–{{ $choque['endTime'] }} con {{ $choque['block'] }}</li>
+                                    <li>{{ $choque['date'] ? $fmt($choque['date']) : (\App\Business\Cursos\DTO\CourseScheduleSlot::DAYS[$choque['day']] ?? '') }} {{ $choque['startTime'] }}–{{ $choque['endTime'] }} con {{ $choque['block'] }}</li>
                                 @endforeach
                             </ul>
                         </div>
@@ -145,6 +150,22 @@
                     </div>
                 @endforeach
             </section>
+
+            {{-- (+) CU34 Tutorías relacionadas: filtrado colaborativo ítem-ítem o, sin datos, por contenido --}}
+            @if (count($relacionadas) > 0)
+                <section class="panel">
+                    <h3>{{ $relacionadas[0]->source === \App\Business\Recomendaciones\DTO\RecommendationSource::COLABORATIVO ? 'Quienes tomaron esta tutoría también tomaron' : 'Tutorías relacionadas' }}</h3>
+                    <div class="rel-lista">
+                        @foreach ($relacionadas as $r)
+                            <a class="rel" href="{{ route('estudiante.tutoria', $r->course->id) }}" wire:navigate wire:key="rel-{{ $r->course->id }}">
+                                <strong>{{ $r->course->title ?: 'Tutoría' }}</strong>
+                                <span class="sub">{{ $r->course->categoryName ?? 'Sin categoría' }} · {{ $r->course->tutorName }}</span>
+                                <span class="rel-motivo">💡 {{ $r->reason }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
         </div>
 
         <div style="display: grid; gap: 18px;">
@@ -174,6 +195,12 @@
                     <div class="info">Ya participaste en esta tutoría.</div>
                 @elseif ($c->status->value !== 'PUBLICADO')
                     <div class="info">Esta tutoría ya no recibe inscripciones.</div>
+                @elseif (count($perfilPendiente) > 0)
+                    {{-- (+) Perfil incompleto: no puede inscribirse --}}
+                    <div class="info" style="background:#fff8db;color:#5c4500;">
+                        Para inscribirte completa tu perfil: falta tu <strong>{{ implode(' y ', $perfilPendiente) }}</strong>.
+                    </div>
+                    <a class="btn sec" href="{{ route('perfil') }}" wire:navigate>Completar mi perfil</a>
                 @else
                     <button class="btn" wire:click="inscribirme" @disabled($libres === 0)
                             wire:confirm="¿Deseas inscribirte en esta tutoría?" wire:loading.attr="disabled">

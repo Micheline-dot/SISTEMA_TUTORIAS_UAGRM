@@ -82,5 +82,24 @@
                 <p class="pi-vacio">No tienes sesiones programadas en los próximos 14 días.</p>
             @endforelse
         </section>
+
+        {{-- (+) CU35 Recomendaciones personalizadas --}}
+        @if ($e)
+            @php $paraTi = app(\App\Business\Recomendaciones\UseCases\RecommendForStudent::class)->execute((string) auth()->id(), 3); @endphp
+            @if (count($paraTi) > 0)
+                <section class="pi-panel">
+                    <h3>Recomendadas para ti <a href="{{ route('estudiante.catalogo') }}">Ver catálogo →</a></h3>
+                    @foreach ($paraTi as $r)
+                        <div class="pi-ses" style="grid-template-columns: 1fr">
+                            <div>
+                                <a href="{{ route('estudiante.tutoria', $r->course->id) }}"><strong>{{ $r->course->title ?: 'Tutoría' }}</strong></a>
+                                <span style="color:#52657e"> · {{ $r->course->categoryName ?? 'Sin categoría' }} · {{ $r->course->tutorName }}</span><br>
+                                <small style="color:#1f3d6e">💡 {{ $r->reason }}</small>
+                            </div>
+                        </div>
+                    @endforeach
+                </section>
+            @endif
+        @endif
     @endif
 </div>

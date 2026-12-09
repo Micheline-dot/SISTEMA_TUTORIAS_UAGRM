@@ -36,4 +36,7 @@ interface CourseRepository
     public function searchPublished(
         CourseCatalogFilters $filters,
     ): array;
+
+    /** (+) CU11 "¿Quisiste decir…?": título, categoría o tema publicado más parecido al texto. */
+    public function suggestSearchTerm(string $search): ?string;
 }

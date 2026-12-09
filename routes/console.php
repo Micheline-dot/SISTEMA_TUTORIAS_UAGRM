@@ -10,3 +10,6 @@ Artisan::command('inspire', function () {
 
 // (+) CU26: recordatorios de sesiones (requiere el cron de schedule:run en el servidor).
 Schedule::command('tutorias:recordatorios')->hourly()->withoutOverlapping();
+
+// (+) Búsqueda semántica: vectores de significado de las tutorías nuevas o modificadas.
+Schedule::command('tutorias:indexar')->everyTenMinutes()->withoutOverlapping();

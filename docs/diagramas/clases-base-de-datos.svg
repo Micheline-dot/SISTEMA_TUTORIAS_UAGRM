@@ -1,0 +1,426 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2330" height="1219" viewBox="0 0 2330 1219" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#5a6b85" stroke-width="1.4"/></marker></defs>
+<style>
+ .clase{fill:#fff;stroke:#2f5d9e;stroke-width:1.5}.cab{fill:#dce9fb;stroke:#2f5d9e;stroke-width:1.5}
+ .vista{fill:#fff;stroke:#7a5aa8;stroke-width:1.5;stroke-dasharray:6 3}.cabv{fill:#ece3f7;stroke:#7a5aa8;stroke-width:1.5}
+ .nom{font-size:15px;font-weight:700;fill:#13294b;text-anchor:middle}
+ .ster{font-size:11px;font-style:italic;fill:#5a4a7a;text-anchor:middle}
+ .atr{font-family:Consolas, 'Courier New', monospace;font-size:12px;fill:#26354d}.pk{font-weight:700;fill:#0f3d82}
+ .tag{font-family:Consolas, monospace;font-size:11px;fill:#8a5a00;text-anchor:end}
+ .as{stroke:#5a6b85;stroke-width:1.3;fill:none}.comp{stroke:#5a6b85;stroke-width:1.3}
+ .rombo{fill:#3a4a63;stroke:#3a4a63}.gen{stroke:#1b2a41;stroke-width:1.5}.tri{fill:#fff;stroke:#1b2a41;stroke-width:1.5}
+ .dep{fill:none;stroke:#7a5aa8;stroke-width:1.3;stroke-dasharray:6 4}
+ .mul{font-size:12px;font-weight:700;fill:#a0331f}.rol{font-size:12px;font-style:italic;fill:#3a4a63}
+ .ley{fill:#fbfcfe;stroke:#b8c4d6}
+</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<line x1="190" y1="247" x2="190" y2="201" class="as"/>
+<text x="198" y="241" class="mul" text-anchor="start">0..*</text>
+<text x="198" y="217" class="mul" text-anchor="start">1</text>
+<line x1="430" y1="292" x2="340" y2="292" class="as"/>
+<text x="422" y="286" class="mul" text-anchor="end">0..*</text>
+<text x="348" y="286" class="mul" text-anchor="start">0..1</text>
+<line x1="1600" y1="851" x2="1510" y2="536" class="comp"/>
+<polygon points="1510,536 1507.2527887210263,548.2250901914333 1516.0438648137424,557.1535268480981 1518.7910760927161,544.9284366566649" class="rombo"/>
+<text x="1592" y="845" class="mul" text-anchor="end">0..*</text>
+<text x="1518" y="550" class="mul" text-anchor="start">1</text>
+<line x1="1600" y1="1028" x2="1510" y2="554" class="comp"/>
+<polygon points="1510,554 1506.15726328962,565.9261634474251 1514.1038935741922,575.6138394907454 1517.9466302845722,563.6876760433204" class="rombo"/>
+<text x="1592" y="1022" class="mul" text-anchor="end">0..*</text>
+<text x="1518" y="568" class="mul" text-anchor="start">1</text>
+<line x1="1990" y1="152.5" x2="1900" y2="152.5" class="comp"/>
+<polygon points="1900,152.5 1911,158.5 1922,152.5 1911,146.5" class="rombo"/>
+<text x="1982" y="146.5" class="mul" text-anchor="end">0..1</text>
+<text x="1908" y="166.5" class="mul" text-anchor="start">1</text>
+<line x1="580" y1="383" x2="580" y2="353" class="gen"/>
+<polygon points="580,337 571,353 589,353" class="tri"/>
+<line x1="820" y1="284.5" x2="746" y2="284.5" class="gen"/>
+<polygon points="730,284.5 746,293.5 746,275.5" class="tri"/>
+<line x1="820" y1="110" x2="746" y2="110" class="gen"/>
+<polygon points="730,110 746,119 746,101" class="tri"/>
+<line x1="1210" y1="189" x2="1120" y2="258" class="comp"/>
+<polygon points="1120,258 1132.3802592361537,256.068891187523 1137.4593399484222,244.61450603954302 1125.0790807122683,246.54561485202" class="rombo"/>
+<text x="1202" y="183" class="mul" text-anchor="end">0..1</text>
+<text x="1128" y="272" class="mul" text-anchor="start">1</text>
+<line x1="1510" y1="321" x2="1600" y2="321" class="as"/>
+<text x="1518" y="315" class="mul" text-anchor="start">0..*</text>
+<text x="1592" y="315" class="mul" text-anchor="end">0..1</text>
+<line x1="1210" y1="290" x2="1120" y2="290" class="as"/>
+<text x="1202" y="284" class="mul" text-anchor="end">0..*</text>
+<text x="1128" y="284" class="mul" text-anchor="start">1</text>
+<line x1="1120" y1="698.5" x2="1210" y2="698.5" class="comp"/>
+<polygon points="1210,698.5 1199,692.5 1188,698.5 1199,704.5" class="rombo"/>
+<text x="1128" y="692.5" class="mul" text-anchor="start">0..1</text>
+<text x="1202" y="712.5" class="mul" text-anchor="end">1</text>
+<line x1="340" y1="813" x2="430" y2="325" class="comp"/>
+<polygon points="430,325 422.1044642731583,334.7293635755977 426.0099130323771,346.6351382244442 433.90544875921876,336.9057746488465" class="rombo"/>
+<text x="348" y="807" class="mul" text-anchor="start">0..*</text>
+<text x="422" y="339" class="mul" text-anchor="end">1</text>
+<line x1="1600" y1="477.5" x2="1510" y2="477.5" class="comp"/>
+<polygon points="1510,477.5 1521,483.5 1532,477.5 1521,471.5" class="rombo"/>
+<text x="1592" y="471.5" class="mul" text-anchor="end">0..*</text>
+<text x="1518" y="491.5" class="mul" text-anchor="start">1</text>
+<line x1="1750" y1="652" x2="1750" y2="606" class="comp"/>
+<polygon points="1750,606 1744,617 1750,628 1756,617" class="rombo"/>
+<text x="1758" y="646" class="mul" text-anchor="start">0..*</text>
+<text x="1758" y="622" class="mul" text-anchor="start">1</text>
+<line x1="820" y1="521" x2="730" y2="325" class="as"/>
+<text x="812" y="515" class="mul" text-anchor="end">0..*</text>
+<text x="738" y="319" class="mul" text-anchor="start">1</text>
+<line x1="1210" y1="646" x2="1120" y2="618" class="comp"/>
+<polygon points="1120,618 1128.7210252238212,626.9968727369834 1141.0068490792773,624.5354641579974 1132.285823855456,615.5385914210141" class="rombo"/>
+<text x="1202" y="640" class="mul" text-anchor="end">0..*</text>
+<text x="1128" y="632" class="mul" text-anchor="start">1</text>
+<line x1="1360" y1="624" x2="1360" y2="548" class="as"/>
+<text x="1368" y="618" class="mul" text-anchor="start">0..*</text>
+<text x="1368" y="564" class="mul" text-anchor="start">1</text>
+<line x1="340" y1="463" x2="430" y2="343" class="comp"/>
+<polygon points="430,343 418.59999999999997,348.2 416.8,360.6 428.2,355.40000000000003" class="rombo"/>
+<text x="348" y="457" class="mul" text-anchor="start">0..*</text>
+<text x="422" y="357" class="mul" text-anchor="end">1</text>
+<line x1="190" y1="521" x2="190" y2="567" class="comp"/>
+<polygon points="190,567 196,556 190,545 184,556" class="rombo"/>
+<text x="198" y="537" class="mul" text-anchor="start">0..*</text>
+<text x="198" y="561" class="mul" text-anchor="start">1</text>
+<line x1="1600" y1="223" x2="1510" y2="646" class="as"/>
+<text x="1592" y="217" class="mul" text-anchor="end">0..1</text>
+<text x="1518" y="640" class="mul" text-anchor="start">1</text>
+<line x1="1990" y1="320" x2="1900" y2="223" class="comp"/>
+<polygon points="1900,223 1903.0833973280714,235.14465565247704 1914.9635458568168,239.12737720123584 1911.8801485287454,226.9827215487588" class="rombo"/>
+<text x="1982" y="314" class="mul" text-anchor="end">0..1</text>
+<text x="1908" y="237" class="mul" text-anchor="start">1</text>
+<line x1="730" y1="571" x2="820" y2="138" class="as"/>
+<text x="738" y="565" class="mul" text-anchor="start">0..*</text>
+<text x="812" y="132" class="mul" text-anchor="end">0..1</text>
+<line x1="580" y1="549" x2="580" y2="463" class="as"/>
+<text x="588" y="543" class="mul" text-anchor="start">0..*</text>
+<text x="588" y="479" class="mul" text-anchor="start">1</text>
+<line x1="580" y1="794" x2="580" y2="748" class="comp"/>
+<polygon points="580,748 574,759 580,770 586,759" class="rombo"/>
+<text x="588" y="788" class="mul" text-anchor="start">0..*</text>
+<text x="588" y="764" class="mul" text-anchor="start">1</text>
+<polyline points="2100,70 2100,18 620,18 620,70" class="as"/>
+<text x="2106" y="64" class="mul">0..*</text><text x="626" y="64" class="mul">1</text>
+<text x="1360" y="14" class="rol" text-anchor="middle">id_tutor</text>
+<polyline points="2180,70 2180,36 690,36 690,70" class="as"/>
+<text x="2186" y="64" class="mul">0..*</text><text x="696" y="64" class="mul">0..1</text>
+<text x="1435" y="32" class="rol" text-anchor="middle">revisado_por</text>
+<path d="M 1990 523.5 L 1904 894.5" class="dep" marker-end="url(#open)"/>
+<text x="1982" y="515.5" class="rol" text-anchor="end">«use»</text>
+<g><rect x="40" y="70" width="300" height="131" class="clase"/>
+<rect x="40" y="70" width="300" height="34" class="cab"/>
+<text x="190" y="92" class="nom">facultad</text>
+<text x="50" y="119" class="atr pk"># id_facultad : integer</text>
+<text x="330" y="119" class="tag">«PK»</text>
+<text x="50" y="136" class="atr">+ nombre : varchar(150)</text>
+<text x="50" y="153" class="atr">+ sigla? : varchar(15)</text>
+<text x="50" y="170" class="atr">+ activo : boolean</text>
+<text x="50" y="187" class="atr">+ creado_en : timestamp</text>
+</g>
+<g><rect x="40" y="247" width="300" height="148" class="clase"/>
+<rect x="40" y="247" width="300" height="34" class="cab"/>
+<text x="190" y="269" class="nom">carrera</text>
+<text x="50" y="296" class="atr pk"># id_carrera : integer</text>
+<text x="330" y="296" class="tag">«PK»</text>
+<text x="50" y="313" class="atr">+ id_facultad : integer</text>
+<text x="330" y="313" class="tag">«FK»</text>
+<text x="50" y="330" class="atr">+ nombre : varchar(150)</text>
+<text x="50" y="347" class="atr">+ codigo? : varchar(20)</text>
+<text x="50" y="364" class="atr">+ activo : boolean</text>
+<text x="50" y="381" class="atr">+ creado_en : timestamp</text>
+</g>
+<g><rect x="40" y="441" width="300" height="80" class="clase"/>
+<rect x="40" y="441" width="300" height="34" class="cab"/>
+<text x="190" y="463" class="nom">notificacion_usuario</text>
+<text x="50" y="490" class="atr pk"># id_usuario : integer</text>
+<text x="330" y="490" class="tag">«PK,FK»</text>
+<text x="50" y="507" class="atr pk"># id_notificacion : integer</text>
+<text x="330" y="507" class="tag">«PK,FK»</text>
+</g>
+<g><rect x="40" y="567" width="300" height="148" class="clase"/>
+<rect x="40" y="567" width="300" height="34" class="cab"/>
+<text x="190" y="589" class="nom">notificacion</text>
+<text x="50" y="616" class="atr pk"># id_notificacion : integer</text>
+<text x="330" y="616" class="tag">«PK»</text>
+<text x="50" y="633" class="atr">+ mensaje : varchar(500)</text>
+<text x="50" y="650" class="atr">+ fecha : date</text>
+<text x="50" y="667" class="atr">+ estado : boolean</text>
+<text x="50" y="684" class="atr">+ titulo? : varchar(150)</text>
+<text x="50" y="701" class="atr">+ enlace? : varchar(255)</text>
+</g>
+<g><rect x="40" y="791" width="300" height="199" class="clase"/>
+<rect x="40" y="791" width="300" height="34" class="cab"/>
+<text x="190" y="813" class="nom">horario_academico</text>
+<text x="50" y="840" class="atr pk"># id_horario : integer</text>
+<text x="330" y="840" class="tag">«PK»</text>
+<text x="50" y="857" class="atr">+ id_usuario : integer</text>
+<text x="330" y="857" class="tag">«FK»</text>
+<text x="50" y="874" class="atr">+ dia_semana : smallint</text>
+<text x="50" y="891" class="atr">+ hora_inicio : time</text>
+<text x="50" y="908" class="atr">+ hora_fin : time</text>
+<text x="50" y="925" class="atr">+ tipo : varchar(15)</text>
+<text x="50" y="942" class="atr">+ descripcion? : varchar(100)</text>
+<text x="50" y="959" class="atr">+ origen : varchar(10)</text>
+<text x="50" y="976" class="atr">+ creado_en : timestamp</text>
+</g>
+<g><rect x="430" y="70" width="300" height="267" class="clase"/>
+<rect x="430" y="70" width="300" height="34" class="cab"/>
+<text x="580" y="92" class="nom">usuario</text>
+<text x="440" y="119" class="atr pk"># id_usuario : integer</text>
+<text x="720" y="119" class="tag">«PK»</text>
+<text x="440" y="136" class="atr">+ nombres : varchar(100)</text>
+<text x="440" y="153" class="atr">+ apellidos : varchar(100)</text>
+<text x="440" y="170" class="atr">+ correo : varchar(150)</text>
+<text x="440" y="187" class="atr">+ contrasena : varchar(255)</text>
+<text x="440" y="204" class="atr">+ telefono? : varchar(20)</text>
+<text x="440" y="221" class="atr">+ facultad? : varchar(100)</text>
+<text x="440" y="238" class="atr">+ tipo_registro : varchar(30)</text>
+<text x="440" y="255" class="atr">+ activo : boolean</text>
+<text x="440" y="272" class="atr">+ foto_perfil? : varchar(255)</text>
+<text x="440" y="289" class="atr">+ registro_auxiliar? : varchar(30)</text>
+<text x="440" y="306" class="atr">+ codigo_docente? : varchar(30)</text>
+<text x="440" y="323" class="atr">+ id_carrera? : integer</text>
+<text x="720" y="323" class="tag">«FK»</text>
+</g>
+<g><rect x="430" y="383" width="300" height="80" class="clase"/>
+<rect x="430" y="383" width="300" height="34" class="cab"/>
+<text x="580" y="405" class="nom">estudiante</text>
+<text x="440" y="432" class="atr pk"># id_estudiante : integer</text>
+<text x="720" y="432" class="tag">«PK,FK»</text>
+<text x="440" y="449" class="atr">+ registro? : varchar(30)</text>
+</g>
+<g><rect x="430" y="549" width="300" height="199" class="clase"/>
+<rect x="430" y="549" width="300" height="34" class="cab"/>
+<text x="580" y="571" class="nom">solicitud_habilitacion</text>
+<text x="440" y="598" class="atr pk"># id_solicitud : integer</text>
+<text x="720" y="598" class="tag">«PK»</text>
+<text x="440" y="615" class="atr">+ estado : varchar(20)</text>
+<text x="440" y="632" class="atr">+ fecha : date</text>
+<text x="440" y="649" class="atr">+ comentario_rechazo? : text</text>
+<text x="440" y="666" class="atr">+ id_administrador? : integer</text>
+<text x="720" y="666" class="tag">«FK»</text>
+<text x="440" y="683" class="atr">+ id_estudiante : integer</text>
+<text x="720" y="683" class="tag">«FK»</text>
+<text x="440" y="700" class="atr">+ tipo_academico : varchar(30)</text>
+<text x="440" y="717" class="atr">+ codigo? : varchar(50)</text>
+<text x="440" y="734" class="atr">+ fecha_revision? : timestamp</text>
+</g>
+<g><rect x="430" y="794" width="300" height="114" class="clase"/>
+<rect x="430" y="794" width="300" height="34" class="cab"/>
+<text x="580" y="816" class="nom">documento_solicitud</text>
+<text x="440" y="843" class="atr pk"># id_documento : integer</text>
+<text x="720" y="843" class="tag">«PK»</text>
+<text x="440" y="860" class="atr">+ nombre : varchar(150)</text>
+<text x="440" y="877" class="atr">+ ruta? : varchar(500)</text>
+<text x="440" y="894" class="atr">+ id_solicitud : integer</text>
+<text x="720" y="894" class="tag">«FK»</text>
+</g>
+<g><rect x="820" y="70" width="300" height="80" class="clase"/>
+<rect x="820" y="70" width="300" height="34" class="cab"/>
+<text x="970" y="92" class="nom">administrador</text>
+<text x="830" y="119" class="atr pk"># id_administrador : integer</text>
+<text x="1110" y="119" class="tag">«PK,FK»</text>
+<text x="830" y="136" class="atr">+ cargo : varchar(100)</text>
+</g>
+<g><rect x="820" y="236" width="300" height="97" class="clase"/>
+<rect x="820" y="236" width="300" height="34" class="cab"/>
+<text x="970" y="258" class="nom">tutor</text>
+<text x="830" y="285" class="atr pk"># id_tutor : integer</text>
+<text x="1110" y="285" class="tag">«PK,FK»</text>
+<text x="830" y="302" class="atr">+ tipo_academico : varchar(30)</text>
+<text x="830" y="319" class="atr">+ habilitado : boolean</text>
+</g>
+<g><rect x="820" y="499" width="300" height="131" class="clase"/>
+<rect x="820" y="499" width="300" height="34" class="cab"/>
+<text x="970" y="521" class="nom">inscripcion</text>
+<text x="830" y="548" class="atr pk"># id_inscripcion : integer</text>
+<text x="1110" y="548" class="tag">«PK»</text>
+<text x="830" y="565" class="atr">+ fecha : date</text>
+<text x="830" y="582" class="atr">+ estado : boolean</text>
+<text x="830" y="599" class="atr">+ motivo_cancelacion? : varchar(500)</text>
+<text x="830" y="616" class="atr">+ id_usuario : integer</text>
+<text x="1110" y="616" class="tag">«FK»</text>
+</g>
+<g><rect x="820" y="676" width="300" height="131" class="clase"/>
+<rect x="820" y="676" width="300" height="34" class="cab"/>
+<text x="970" y="698" class="nom">certificado</text>
+<text x="830" y="725" class="atr pk"># id_certificado : integer</text>
+<text x="1110" y="725" class="tag">«PK»</text>
+<text x="830" y="742" class="atr">+ codigo : varchar(20)</text>
+<text x="830" y="759" class="atr">+ fecha_emision : timestamp</text>
+<text x="830" y="776" class="atr">+ id_inscripcion : integer</text>
+<text x="1110" y="776" class="tag">«FK»</text>
+<text x="830" y="793" class="atr">+ id_curso : integer</text>
+<text x="1110" y="793" class="tag">«FK»</text>
+</g>
+<g><rect x="1210" y="70" width="300" height="131" class="clase"/>
+<rect x="1210" y="70" width="300" height="34" class="cab"/>
+<text x="1360" y="92" class="nom">perfil_academico</text>
+<text x="1220" y="119" class="atr pk"># id_perfil_academico : integer</text>
+<text x="1500" y="119" class="tag">«PK»</text>
+<text x="1220" y="136" class="atr">+ biografia? : text</text>
+<text x="1220" y="153" class="atr">+ enlaces? : text</text>
+<text x="1220" y="170" class="atr">+ conocimiento? : text</text>
+<text x="1220" y="187" class="atr">+ id_tutor : integer</text>
+<text x="1500" y="187" class="tag">«FK»</text>
+</g>
+<g><rect x="1210" y="247" width="300" height="301" class="clase"/>
+<rect x="1210" y="247" width="300" height="34" class="cab"/>
+<text x="1360" y="269" class="nom">curso</text>
+<text x="1220" y="296" class="atr pk"># id_curso : integer</text>
+<text x="1500" y="296" class="tag">«PK»</text>
+<text x="1220" y="313" class="atr">+ titulo? : varchar(150)</text>
+<text x="1220" y="330" class="atr">+ descripcion? : text</text>
+<text x="1220" y="347" class="atr">+ modalidad? : varchar(20)</text>
+<text x="1220" y="364" class="atr">+ cupos? : integer</text>
+<text x="1220" y="381" class="atr">+ es_gratuito? : boolean</text>
+<text x="1220" y="398" class="atr">+ id_categoria? : integer</text>
+<text x="1500" y="398" class="tag">«FK»</text>
+<text x="1220" y="415" class="atr">+ id_tutor : integer</text>
+<text x="1500" y="415" class="tag">«FK»</text>
+<text x="1220" y="432" class="atr">+ fecha_inicio? : date</text>
+<text x="1220" y="449" class="atr">+ fecha_finalizacion? : date</text>
+<text x="1220" y="466" class="atr">+ estado : varchar(20)</text>
+<text x="1220" y="483" class="atr">+ motivo_cancelacion? : text</text>
+<text x="1220" y="500" class="atr">+ fecha_cancelacion? : timestamp</text>
+<text x="1220" y="517" class="atr">+ portada? : varchar(255)</text>
+<text x="1220" y="534" class="atr">+ lugar? : varchar(255)</text>
+</g>
+<g><rect x="1210" y="624" width="300" height="97" class="clase"/>
+<rect x="1210" y="624" width="300" height="34" class="cab"/>
+<text x="1360" y="646" class="nom">curso_inscripcion</text>
+<text x="1220" y="673" class="atr pk"># id_inscripcion : integer</text>
+<text x="1500" y="673" class="tag">«PK,FK»</text>
+<text x="1220" y="690" class="atr pk"># id_curso : integer</text>
+<text x="1500" y="690" class="tag">«PK,FK»</text>
+<text x="1220" y="707" class="atr">+ estado : varchar(20)</text>
+</g>
+<g><rect x="1600" y="70" width="300" height="165" class="clase"/>
+<rect x="1600" y="70" width="300" height="34" class="cab"/>
+<text x="1750" y="92" class="nom">calificacion_resena</text>
+<text x="1610" y="119" class="atr pk"># id_calificacion : integer</text>
+<text x="1890" y="119" class="tag">«PK»</text>
+<text x="1610" y="136" class="atr">+ puntuacion : integer</text>
+<text x="1610" y="153" class="atr">+ fecha : date</text>
+<text x="1610" y="170" class="atr">+ comentario? : text</text>
+<text x="1610" y="187" class="atr">+ id_inscripcion : integer</text>
+<text x="1890" y="187" class="tag">«FK»</text>
+<text x="1610" y="204" class="atr">+ id_curso : integer</text>
+<text x="1890" y="204" class="tag">«FK»</text>
+<text x="1610" y="221" class="atr">+ comentario_oculto : boolean</text>
+</g>
+<g><rect x="1600" y="281" width="300" height="80" class="clase"/>
+<rect x="1600" y="281" width="300" height="34" class="cab"/>
+<text x="1750" y="303" class="nom">categoria</text>
+<text x="1610" y="330" class="atr pk"># id_categoria : integer</text>
+<text x="1890" y="330" class="tag">«PK»</text>
+<text x="1610" y="347" class="atr">+ nombre : varchar(100)</text>
+</g>
+<g><rect x="1600" y="407" width="300" height="199" class="clase"/>
+<rect x="1600" y="407" width="300" height="34" class="cab"/>
+<text x="1750" y="429" class="nom">temario</text>
+<text x="1610" y="456" class="atr pk"># id_curso : integer</text>
+<text x="1890" y="456" class="tag">«PK,FK»</text>
+<text x="1610" y="473" class="atr pk"># id_temario : integer</text>
+<text x="1890" y="473" class="tag">«PK»</text>
+<text x="1610" y="490" class="atr">+ nombre : varchar(150)</text>
+<text x="1610" y="507" class="atr">+ fecha? : date</text>
+<text x="1610" y="524" class="atr">+ estado? : varchar(20)</text>
+<text x="1610" y="541" class="atr">+ hora_inicio? : time</text>
+<text x="1610" y="558" class="atr">+ hora_fin? : time</text>
+<text x="1610" y="575" class="atr">+ lugar? : varchar(255)</text>
+<text x="1610" y="592" class="atr">+ recordatorio_enviado : boolean</text>
+</g>
+<g><rect x="1600" y="652" width="300" height="131" class="clase"/>
+<rect x="1600" y="652" width="300" height="34" class="cab"/>
+<text x="1750" y="674" class="nom">recurso</text>
+<text x="1610" y="701" class="atr pk"># id_recurso : integer</text>
+<text x="1890" y="701" class="tag">«PK»</text>
+<text x="1610" y="718" class="atr pk"># id_temario : integer</text>
+<text x="1890" y="718" class="tag">«PK,FK»</text>
+<text x="1610" y="735" class="atr pk"># id_curso : integer</text>
+<text x="1890" y="735" class="tag">«PK,FK»</text>
+<text x="1610" y="752" class="atr">+ nombre : varchar(150)</text>
+<text x="1610" y="769" class="atr">+ enlace? : varchar(255)</text>
+</g>
+<g><rect x="1600" y="829" width="300" height="131" class="clase"/>
+<rect x="1600" y="829" width="300" height="34" class="cab"/>
+<text x="1750" y="851" class="nom">horario_curso</text>
+<text x="1610" y="878" class="atr pk"># id_horario_curso : integer</text>
+<text x="1890" y="878" class="tag">«PK»</text>
+<text x="1610" y="895" class="atr">+ id_curso : integer</text>
+<text x="1890" y="895" class="tag">«FK»</text>
+<text x="1610" y="912" class="atr">+ dia_semana : smallint</text>
+<text x="1610" y="929" class="atr">+ hora_inicio : time</text>
+<text x="1610" y="946" class="atr">+ hora_fin : time</text>
+</g>
+<g><rect x="1600" y="1006" width="300" height="97" class="clase"/>
+<rect x="1600" y="1006" width="300" height="34" class="cab"/>
+<text x="1750" y="1028" class="nom">recordatorio_sesion</text>
+<text x="1610" y="1055" class="atr pk"># id_curso : integer</text>
+<text x="1890" y="1055" class="tag">«PK,FK»</text>
+<text x="1610" y="1072" class="atr pk"># fecha : date</text>
+<text x="1890" y="1072" class="tag">«PK»</text>
+<text x="1610" y="1089" class="atr">+ enviado_en : timestamp</text>
+</g>
+<g><rect x="1990" y="70" width="300" height="182" class="clase"/>
+<rect x="1990" y="70" width="300" height="34" class="cab"/>
+<text x="2140" y="92" class="nom">reporte_resena</text>
+<text x="2000" y="119" class="atr pk"># id_reporte : integer</text>
+<text x="2280" y="119" class="tag">«PK»</text>
+<text x="2000" y="136" class="atr">+ id_calificacion : integer</text>
+<text x="2280" y="136" class="tag">«FK»</text>
+<text x="2000" y="153" class="atr">+ id_tutor : integer</text>
+<text x="2280" y="153" class="tag">«FK»</text>
+<text x="2000" y="170" class="atr">+ motivo : varchar(300)</text>
+<text x="2000" y="187" class="atr">+ estado : varchar(15)</text>
+<text x="2000" y="204" class="atr">+ creado_en : timestamp</text>
+<text x="2000" y="221" class="atr">+ revisado_por? : integer</text>
+<text x="2280" y="221" class="tag">«FK»</text>
+<text x="2000" y="238" class="atr">+ revisado_en? : timestamp</text>
+</g>
+<g><rect x="1990" y="298" width="300" height="114" class="clase"/>
+<rect x="1990" y="298" width="300" height="34" class="cab"/>
+<text x="2140" y="320" class="nom">formulario</text>
+<text x="2000" y="347" class="atr pk"># id_formulario : integer</text>
+<text x="2280" y="347" class="tag">«PK»</text>
+<text x="2000" y="364" class="atr">+ titulo : varchar(150)</text>
+<text x="2000" y="381" class="atr">+ preguntas? : text</text>
+<text x="2000" y="398" class="atr">+ id_calificacion : integer</text>
+<text x="2280" y="398" class="tag">«FK»</text>
+</g>
+<g><rect x="1990" y="458" width="300" height="131" class="vista"/>
+<rect x="1990" y="458" width="300" height="34" class="cabv"/>
+<text x="2140" y="471" class="ster">«view»</text>
+<text x="2140" y="486" class="nom">sesion_curso</text>
+<text x="2000" y="507" class="atr">+ id_curso? : integer</text>
+<text x="2000" y="524" class="atr">+ fecha? : date</text>
+<text x="2000" y="541" class="atr">+ dia_semana? : smallint</text>
+<text x="2000" y="558" class="atr">+ hora_inicio? : time</text>
+<text x="2000" y="575" class="atr">+ hora_fin? : time</text>
+</g>
+<g><rect x="1990" y="635" width="300" height="97" class="clase"/>
+<rect x="1990" y="635" width="300" height="34" class="cab"/>
+<text x="2140" y="657" class="nom">restablecimiento_clave</text>
+<text x="2000" y="684" class="atr pk"># correo : varchar(150)</text>
+<text x="2280" y="684" class="tag">«PK»</text>
+<text x="2000" y="701" class="atr">+ token_hash : varchar(64)</text>
+<text x="2000" y="718" class="atr">+ creado_en : timestamp</text>
+</g>
+<g><rect x="1990" y="778" width="300" height="97" class="clase"/>
+<rect x="1990" y="778" width="300" height="34" class="cab"/>
+<text x="2140" y="800" class="nom">configuracion</text>
+<text x="2000" y="827" class="atr pk"># clave : varchar(60)</text>
+<text x="2280" y="827" class="tag">«PK»</text>
+<text x="2000" y="844" class="atr">+ valor? : varchar(500)</text>
+<text x="2000" y="861" class="atr">+ actualizado_en : timestamp</text>
+</g>
+<g transform="translate(40,1040)"><rect width="680" height="118" rx="6" class="ley"/>
+<text x="14" y="22" class="nom" style="text-anchor:start">Leyenda</text>
+<text x="14" y="44" class="atr"># PK clave primaria · «FK» clave foránea · campo? admite NULL</text>
+<line x1="14" y1="64" x2="74" y2="64" class="as"/><text x="84" y="68" class="atr">asociación (FK)</text>
+<line x1="250" y1="64" x2="310" y2="64" class="comp"/><polygon points="310,64 321,58 332,64 321,70" class="rombo"/><text x="342" y="68" class="atr">composición (ON DELETE CASCADE)</text>
+<line x1="14" y1="90" x2="58" y2="90" class="gen"/><polygon points="74,90 58,84 58,96" class="tri"/><text x="84" y="94" class="atr">generalización (subtipo: PK = FK a usuario)</text>
+<text x="14" y="110" class="atr">PostgreSQL 17 · 26 tablas y 1 vista</text></g>
+<text x="2290" y="1199" text-anchor="end" font-size="20" font-weight="700" fill="#13294b">Sistema de Tutorías UAGRM — Diagrama de clases de la base de datos</text>
+</svg>

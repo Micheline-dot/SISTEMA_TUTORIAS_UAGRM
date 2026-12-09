@@ -4,7 +4,9 @@ namespace App\Business\Horarios\DTO;
 
 /**
  * (+) CU30: qué tan bien encaja una tutoría en el horario académico del usuario.
- * Solo cuenta las sesiones futuras que tienen hora de inicio y fin.
+ * Cuenta las sesiones futuras con hora de inicio y fin. Si a la tutoría ya no le
+ * quedan sesiones futuras pero tiene horario semanal, se evalúan sus bloques
+ * semanales ($weekly = true; totalSessions = número de bloques).
  */
 final readonly class CourseFit
 {
@@ -12,9 +14,10 @@ final readonly class CourseFit
         public string $courseId,
         public int $totalSessions,
         public int $freeSessions,
-        /** @var list<array{date: string, startTime: string, endTime: string, topic: string, block: string}> */
+        /** @var list<array{date: ?string, day: ?int, startTime: string, endTime: string, topic: string, block: string}> */
         public array $conflicts = [],
         public ?string $nextSessionDate = null,
+        public bool $weekly = false,
     ) {
     }
 

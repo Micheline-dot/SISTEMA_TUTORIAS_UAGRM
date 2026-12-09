@@ -27,4 +27,5 @@
     .tt-card .tt-ajuste { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
     .tt-card .tt-ajuste.si { background: #fff3c4; color: #6b4e00; }
     .tt-card .tt-ajuste.parcial { background: #fdecea; color: #9b2c22; }
+    .tt-card .tt-motivo { align-self: flex-start; padding: 4px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; background: #eef4ff; color: #1f3d6e; }
 </style>

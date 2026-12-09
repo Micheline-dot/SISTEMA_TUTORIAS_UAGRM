@@ -32,6 +32,8 @@ CREATE DATABASE sistema_tutorias_uagrm_test;
 | `Flows/CertificadoFlowTest` | CU25 (+) | Requisitos (confirmada + finalizada), emisión única, código, verificación pública, botón en Mis inscripciones |
 | `Flows/CalendarioFlowTest` | CU26 (+) | Horario y lugar con validaciones, calendario del estudiante y del tutor, recordatorio único y reiniciado al cambiar la fecha, comando |
 | `Flows/PanelInicioFlowTest` | CU27 (+) | Indicadores por rol (estudiante, tutor, administrador) y pantalla de inicio |
+| `Flows/BusquedaRecomendacionFlowTest` | CU11, CU34, CU35 (+) | Búsqueda sin tildes, por raíz y en el temario, con errores de escritura, por tutor, orden por relevancia, caracteres especiales; "¿Quisiste decir…?"; colaborativo ítem-ítem (detalle y estudiante, con motivo); arranque en frío carrera → facultad → nuevas; excluye llenas, inscritas y propias; catálogo, detalle e inicio |
+| `Flows/BusquedaSemanticaFlowTest` | CU11, CU34 (+) | Etapa 2 con un embedder de prueba: indexa solo lo nuevo o modificado (`tutorias:indexar`, `--todo`); encuentra por significado ("aprender a programar" → Python); fusión RRF con la búsqueda por texto; filtros y otros órdenes aplicados a lo hallado por significado; etiqueta en el catálogo; tutorías relacionadas "Tema parecido"; sin Ollama (desactivado o caído) sigue la búsqueda por texto; fórmulas coseno y RRF |
 | `Flows/HorarioRecomendacionFlowTest` | CU29, CU30 (+) | Bloques manuales y validaciones (cruces, domingo, horas), importación de una boleta PDF sintética (agrupa periodos, vista previa, conserva bloques manuales, reimportar), PDF inválido, compatibilidad y recomendaciones, catálogo y detalle, aviso de choque al tutor, pantalla Mi horario y acceso por rol |
 | `Flows/FacultadesCarrerasFlowTest` | CU31 (+) | Siembra de facultades, registro facultad → carrera, nombres únicos, facultad inactiva, carrera obligatoria y de la misma facultad, elección única de carrera para usuarios antiguos, renombrar facultad actualiza usuarios, pantalla del administrador y acceso por rol |
 | `Flows/ModeracionResenasFlowTest` | CU32 (+) | Silenciar oculta el comentario en público sin afectar el promedio, solo el tutor dueño modera, reporte con motivo (silencia y avisa a los administradores), un solo reporte por comentario, retiro por el administrador (avisa al estudiante, no se puede volver a mostrar), desestimar, pantallas y acceso por rol |
@@ -39,8 +41,8 @@ CREATE DATABASE sistema_tutorias_uagrm_test;
 
 ## Resultado de la última ejecución (19/11/2026)
 
-- Unitarias + Feature: **25/25** ✅ (los 101 de integración aparecen como *skipped* en esta suite, es lo esperado).
-- Integración: **101/101** ✅ (549 aserciones).
+- Unitarias + Feature: **25/25** ✅ (los 113 de integración aparecen como *skipped* en esta suite, es lo esperado).
+- Integración: **113/113** ✅ (636 aserciones).
 
 ## Pruebas manuales recomendadas antes de la defensa
 

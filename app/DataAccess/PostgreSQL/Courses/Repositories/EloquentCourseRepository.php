@@ -12,6 +12,7 @@ use App\Business\Cursos\DTO\CourseModality;
 use App\Business\Cursos\DTO\CourseStatus;
 use App\Business\Cursos\DTO\CourseSummary;
 use App\DataAccess\PostgreSQL\Courses\Models\Course;
+use App\DataAccess\PostgreSQL\Courses\TextSearch;
 use App\DataAccess\PostgreSQL\Users\Repositories\PostgreSqlIntegerId;
 use Illuminate\Support\Facades\DB;
 
@@ -191,9 +192,15 @@ final class EloquentCourseRepository implements CourseRepository
                 'c.portada', 'u.foto_perfil',
             ]);
 
-        // CU11: título, descripción, nombre del tutor o categoría.
-        if ($filters->search !== null && trim($filters->search) !== '') {
-            $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], trim($filters->search)).'%';
+        // CU11: título, temario, categoría, descripción o nombre del tutor.
+        $term = trim((string) $filters->search);
+        $byRelevance = false;
+        if ($term !== '' && TextSearch::available()) {
+            $this->applyTextSearch($query, $term);
+            $byRelevance = true;
+        } elseif ($term !== '') {
+            // Respaldo sin unaccent/pg_trgm: coincidencia literal.
+            $like = '%'.TextSearch::likeEscape($term).'%';
 
             $query->where(function ($q) use ($like): void {
                 $q->where('c.titulo', 'ILIKE', $like)
@@ -220,6 +227,10 @@ final class EloquentCourseRepository implements CourseRepository
             $query->where('c.id_tutor', (int) $filters->tutorId);
         }
 
+        if ($filters->courseIds !== null) {
+            $query->whereIn('c.id_curso', array_map('intval', array_filter($filters->courseIds, static fn ($id): bool => ctype_digit((string) $id))));
+        }
+
         if ($filters->minRating !== null) {
             $query->where('val.promedio', '>=', $filters->minRating);
         }
@@ -231,7 +242,10 @@ final class EloquentCourseRepository implements CourseRepository
         match ($filters->sort) {
             'PROXIMOS' => $query->orderByRaw('c.fecha_inicio IS NULL, c.fecha_inicio')->orderByDesc('c.id_curso'),
             'VALORACION' => $query->orderByRaw('val.promedio DESC NULLS LAST')->orderByDesc('c.id_curso'),
-            default => $query->orderByDesc('c.id_curso'),
+            'RECIENTES' => $query->orderByDesc('c.id_curso'),
+            default => $byRelevance
+                ? $query->orderByDesc('relevancia')->orderByDesc('c.id_curso')
+                : $query->orderByDesc('c.id_curso'),
         };
 
         return $query->get()
@@ -255,6 +269,77 @@ final class EloquentCourseRepository implements CourseRepository
             ))
             ->all();
     }
+
+    /**
+     * (+) CU11 Búsqueda por texto mejorada. Una tutoría coincide si se cumple alguna:
+     *   1. texto completo en español sin tildes: título (peso A), categoría y temas del
+     *      temario (B), descripción (C); cada palabra cuenta también como prefijo;
+     *   2. el texto aparece literal (sin tildes ni mayúsculas) en título, categoría,
+     *      descripción o nombre del tutor;
+     *   3. error de escritura: word_similarity ≥ UMBRAL_ERRATA con el título, la
+     *      categoría o el nombre del tutor.
+     *
+     *   relevancia = 2·ts_rank + 1·(literal en el título) + 0.8·(literal en el tutor)
+     *                + similitud con el título + 0.5·similitud con el tutor
+     */
+    private function applyTextSearch(\Illuminate\Database\Query\Builder $query, string $term): void
+    {
+        $temas = DB::table('temario')->groupBy('id_curso')
+            ->select('id_curso', DB::raw("string_agg(nombre, ' ') AS temas"));
+        $query->leftJoinSub($temas, 'tem', 'tem.id_curso', '=', 'c.id_curso');
+
+        $doc = "(setweight(to_tsvector('es_unaccent', coalesce(c.titulo, '')), 'A')"
+            ." || setweight(to_tsvector('es_unaccent', coalesce(cat.nombre, '') || ' ' || coalesce(tem.temas, '')), 'B')"
+            ." || setweight(to_tsvector('es_unaccent', coalesce(c.descripcion, '')), 'C'))";
+        $tsq = TextSearch::tsQuery($term);
+        $q = TextSearch::norm('?::text');
+        $title = TextSearch::norm('c.titulo');
+        $tutor = TextSearch::norm("u.nombres || ' ' || u.apellidos");
+        $titleCategory = TextSearch::norm("c.titulo || ' ' || coalesce(cat.nombre, '')");
+        $like = "'%' || ".TextSearch::norm('?::text')." || '%'";
+        $escaped = TextSearch::likeEscape($term);
+
+        $rank = $tsq === null ? '0' : "ts_rank({$doc}, to_tsquery('es_unaccent', ?))";
+        $query->selectRaw(
+            "(2 * {$rank}"
+            ." + CASE WHEN {$title} LIKE {$like} THEN 1 ELSE 0 END"
+            ." + CASE WHEN {$tutor} LIKE {$like} THEN 0.8 ELSE 0 END"
+            ." + word_similarity({$q}, {$title}) + 0.5 * word_similarity({$q}, {$tutor})) AS relevancia",
+            [...($tsq === null ? [] : [$tsq]), $escaped, $escaped, $term, $term],
+        );
+
+        $query->where(function ($w) use ($doc, $tsq, $q, $like, $escaped, $term, $title, $tutor, $titleCategory): void {
+            if ($tsq !== null) {
+                $w->orWhereRaw("{$doc} @@ to_tsquery('es_unaccent', ?)", [$tsq]);
+            }
+            foreach ([$title, TextSearch::norm('cat.nombre'), TextSearch::norm('c.descripcion'), $tutor] as $field) {
+                $w->orWhereRaw("{$field} LIKE {$like}", [$escaped]);
+            }
+            $w->orWhereRaw("word_similarity({$q}, {$titleCategory}) >= ?", [$term, TextSearch::UMBRAL_ERRATA])
+                ->orWhereRaw("word_similarity({$q}, {$tutor}) >= ?", [$term, TextSearch::UMBRAL_ERRATA]);
+        });
+    }
+
+    public function suggestSearchTerm(string $search): ?string
+    {
+        if (! TextSearch::available() || trim($search) === '') {
+            return null;
+        }
+
+        $q = TextSearch::norm('?::text');
+        $published = "SELECT id_curso FROM curso WHERE estado = '".CourseStatus::PUBLICADO->value."'";
+        $row = DB::selectOne(
+            "SELECT texto, word_similarity({$q}, ".TextSearch::norm('texto').") AS s FROM (
+                SELECT titulo AS texto FROM curso WHERE id_curso IN ({$published})
+                UNION SELECT cat.nombre FROM categoria cat JOIN curso c ON c.id_categoria = cat.id_categoria AND c.id_curso IN ({$published})
+                UNION SELECT nombre FROM temario WHERE id_curso IN ({$published})
+            ) x WHERE texto IS NOT NULL ORDER BY s DESC, length(texto) LIMIT 1",
+            [trim($search)],
+        );
+
+        return $row !== null && (float) $row->s >= TextSearch::UMBRAL_SUGERENCIA ? $row->texto : null;
+    }
+
     private function toDetails(Course $course): CourseDetails
     {
         return new CourseDetails(

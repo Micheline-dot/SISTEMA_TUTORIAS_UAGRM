@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    // (+) Búsqueda semántica con un modelo local de Ollama (127.0.0.1, nada sale del servidor).
+    'ollama' => [
+        'enabled' => (bool) env('OLLAMA_ENABLED', false),
+        'url' => env('OLLAMA_URL', 'http://127.0.0.1:11434'),
+        'model' => env('OLLAMA_EMBED_MODEL', 'bge-m3'),
+        'min_similarity' => (float) env('OLLAMA_MIN_SIMILARITY', 0.55),
+        'keep_alive' => env('OLLAMA_KEEP_ALIVE', '30m'),
+        'query_timeout' => (float) env('OLLAMA_QUERY_TIMEOUT', 4),
+        'index_timeout' => (float) env('OLLAMA_INDEX_TIMEOUT', 120),
+    ],
+
 ];

@@ -12,6 +12,14 @@ interface TutoringSessionRepository
      */
     public function upcomingScheduled(string $fromDate): array;
 
+    /**
+     * (+) Bloques semanales (horario_curso) de las tutorías PUBLICADAS.
+     * day: 1 = lunes … 7 = domingo.
+     *
+     * @return list<array{courseId: string, day: int, startTime: string, endTime: string}>
+     */
+    public function weeklySlots(): array;
+
     /** @return list<string> tutorías donde el usuario ya está inscrito (vigente) o que dicta */
     public function coursesToExclude(string $userId): array;
 }

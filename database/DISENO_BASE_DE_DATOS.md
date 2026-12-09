@@ -74,6 +74,19 @@ erDiagram
 | **recordatorio_sesion (+)** | PK (id_curso FK→curso cascade, fecha), enviado_en. Sesiones ya recordadas (CU26). Las columnas antiguas `temario.hora_inicio`, `hora_fin`, `lugar` y `recordatorio_enviado` se conservan sin uso (datos migrados) |
 | **reporte_resena (+)** | id_reporte PK identity, id_calificacion FK→calificacion_resena cascade UNIQUE, id_tutor FK→usuario, motivo v300, estado v15 CHECK (PENDIENTE, ELIMINADO, DESESTIMADO), creado_en, revisado_por FK→usuario, revisado_en. CU32. `calificacion_resena.comentario_oculto` bool (+): comentario silenciado por el tutor |
 
+**(+) Búsqueda y recomendación (100033)** — sin tablas nuevas:
+
+- Extensiones `unaccent` y `pg_trgm` (vienen con PostgreSQL; "trusted", no requieren superusuario). Si el servidor no las permite, la migración no falla y el buscador vuelve a `ILIKE`.
+- Función `f_unaccent(text)` IMMUTABLE (envoltorio de `unaccent`) y configuración de texto completo `es_unaccent` (español + sin tildes).
+- El documento de búsqueda se calcula en la consulta: título (peso A), categoría + temas del temario (B), descripción (C). Con decenas de miles de tutorías convendría una columna `tsvector` con índice GIN.
+- Las similitudes del filtrado colaborativo se calculan en el momento sobre `curso_inscripcion` (estado `activa`/`asistio`/`confirmada`); con mucho volumen pasarían a una vista materializada.
+
+**(+) Búsqueda semántica (100034)**:
+
+| Tabla | Columnas |
+|---|---|
+| **curso_embedding (+)** | id_curso PK FK→curso cascade, modelo v100, huella char(64) (SHA-256 de modelo + texto indexado), dimension smallint, vector jsonb (arreglo de floats), actualizado_en. Dato derivado: lo llena `php artisan tutorias:indexar` con Ollama y se puede regenerar. No requiere pgvector; la similitud coseno se calcula en PHP (suficiente para cientos o pocos miles de tutorías). |
+
 ## 4. Reglas de negocio reflejadas en datos
 
 - Un usuario puede ser estudiante y tutor; el administrador es independiente.

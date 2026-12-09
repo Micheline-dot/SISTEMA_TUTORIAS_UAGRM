@@ -10,6 +10,7 @@ use App\Business\Inscripciones\Exceptions\CannotEnrollOwnCourse;
 use App\Business\Inscripciones\Exceptions\EnrollmentRuleViolation;
 use App\Business\Inscripciones\Exceptions\CourseFull;
 use App\Business\Inscripciones\Exceptions\CourseNotAvailable;
+use App\Business\Inscripciones\Exceptions\ProfileIncompleteForEnrollment;
 use App\Business\Inscripciones\Exceptions\StudentNotEligible;
 use App\Business\Shared\Contracts\TransactionManager;
 
@@ -25,6 +26,12 @@ final class EnrollStudent
     {
         if (! $this->studentEligibility->isEnabledStudent($studentId)) {
             throw new StudentNotEligible();
+        }
+
+        // (+) Perfil completo: facultad y, si la facultad tiene carreras, la carrera.
+        $missing = $this->pendingProfileData($studentId);
+        if ($missing !== []) {
+            throw new ProfileIncompleteForEnrollment($missing);
         }
 
         return $this->transactions->run(function () use ($studentId, $courseId): int {
@@ -62,5 +69,15 @@ final class EnrollStudent
 
             return $this->inscripciones->crear($studentId, $courseId);
         });
+    }
+
+    /**
+     * (+) Datos del perfil que faltan para poder inscribirse (vacío si está completo).
+     *
+     * @return list<string>
+     */
+    public function pendingProfileData(string $studentId): array
+    {
+        return $this->studentEligibility->missingProfileData($studentId);
     }
 }

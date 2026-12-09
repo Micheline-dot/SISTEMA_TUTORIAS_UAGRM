@@ -4,7 +4,7 @@ namespace App\Business\Cursos\DTO;
 
 /**
  * CU11/CU12: búsqueda y filtros del catálogo.
- * sort: RECIENTES | PROXIMOS | VALORACION
+ * sort: RELEVANCIA (por defecto: relevancia si hay texto, si no recientes) | RECIENTES | PROXIMOS | VALORACION
  */
 final readonly class CourseCatalogFilters
 {
@@ -15,9 +15,11 @@ final readonly class CourseCatalogFilters
         public ?string $categoryId = null,
         public ?int $minRating = null,
         public bool $onlyAvailable = false,
-        public string $sort = 'RECIENTES',
+        public string $sort = 'RELEVANCIA',
         /** Solo tutorías de este tutor (perfil público del tutor). */
         public ?string $tutorId = null,
+        /** (+) Restringe a estas tutorías (resultados de la búsqueda semántica). */
+        public ?array $courseIds = null,
     ) {
     }
 }

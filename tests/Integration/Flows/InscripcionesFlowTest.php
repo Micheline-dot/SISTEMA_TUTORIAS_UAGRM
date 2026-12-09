@@ -35,6 +35,34 @@ final class InscripcionesFlowTest extends FlowTestCase
         $this->assertSame(['Programación Web'], array_map(fn ($c) => $c->title, $byCategory));
     }
 
+    public function test_inscribirse_exige_perfil_completo_facultad_y_carrera(): void
+    {
+        $course = $this->publishedCourse($this->tutor());
+        $student = $this->student();
+        $enroll = app(EnrollStudent::class);
+
+        // La facultad del estudiante pasa a tener carreras y él aún no eligió la suya.
+        $facultad = (string) \Illuminate\Support\Facades\DB::table('facultad')->where('nombre', $this->faculty())->value('id_facultad');
+        $carrera = app(\App\Business\CatalogoAcademico\UseCases\ManageAcademicCatalog::class)->createCareer($facultad, 'Ingeniería Informática', null);
+        $this->assertSame(['carrera'], $enroll->pendingProfileData($student));
+
+        try {
+            $enroll->execute($student, $course);
+            $this->fail('Se inscribió sin carrera.');
+        } catch (\App\Business\Inscripciones\Exceptions\ProfileIncompleteForEnrollment $e) {
+            $this->assertStringContainsString('Mi perfil', $e->getMessage());
+        }
+        $this->actingAs($this->user($student))->get(route('estudiante.tutoria', $course))
+            ->assertOk()->assertSee('Completar mi perfil')->assertDontSee('Inscribirme');
+
+        // Sin facultad tampoco (cuenta registrada sin datos académicos).
+        $this->assertSame(['facultad', 'carrera'], $enroll->pendingProfileData($this->register()));
+
+        \Illuminate\Support\Facades\DB::table('usuario')->where('id_usuario', (int) $student)->update(['id_carrera' => (int) $carrera]);
+        $this->assertSame([], $enroll->pendingProfileData($student));
+        $this->assertGreaterThan(0, $enroll->execute($student, $course));
+    }
+
     public function test_inscripcion_y_reglas_de_cupo(): void
     {
         $tutor = $this->tutor();

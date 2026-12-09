@@ -546,6 +546,11 @@ public function searchPublished(
     return [];
 }
 
+public function suggestSearchTerm(string $search): ?string
+{
+    return null;
+}
+
     public function currentCourse(): ?CourseDetails
     {
         return $this->persistedCourse ?? $this->found;

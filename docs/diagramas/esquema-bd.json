@@ -1,0 +1,1337 @@
+{
+    "cols": [
+        {
+            "t": "administrador",
+            "c": "id_administrador",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "administrador",
+            "c": "cargo",
+            "d": "character varying",
+            "l": 100,
+            "n": "NO"
+        },
+        {
+            "t": "calificacion_resena",
+            "c": "id_calificacion",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "calificacion_resena",
+            "c": "puntuacion",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "calificacion_resena",
+            "c": "fecha",
+            "d": "date",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "calificacion_resena",
+            "c": "comentario",
+            "d": "text",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "calificacion_resena",
+            "c": "id_inscripcion",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "calificacion_resena",
+            "c": "id_curso",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "calificacion_resena",
+            "c": "comentario_oculto",
+            "d": "boolean",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "carrera",
+            "c": "id_carrera",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "carrera",
+            "c": "id_facultad",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "carrera",
+            "c": "nombre",
+            "d": "character varying",
+            "l": 150,
+            "n": "NO"
+        },
+        {
+            "t": "carrera",
+            "c": "codigo",
+            "d": "character varying",
+            "l": 20,
+            "n": "YES"
+        },
+        {
+            "t": "carrera",
+            "c": "activo",
+            "d": "boolean",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "carrera",
+            "c": "creado_en",
+            "d": "timestamp without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "categoria",
+            "c": "id_categoria",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "categoria",
+            "c": "nombre",
+            "d": "character varying",
+            "l": 100,
+            "n": "NO"
+        },
+        {
+            "t": "certificado",
+            "c": "id_certificado",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "certificado",
+            "c": "codigo",
+            "d": "character varying",
+            "l": 20,
+            "n": "NO"
+        },
+        {
+            "t": "certificado",
+            "c": "fecha_emision",
+            "d": "timestamp without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "certificado",
+            "c": "id_inscripcion",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "certificado",
+            "c": "id_curso",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "configuracion",
+            "c": "clave",
+            "d": "character varying",
+            "l": 60,
+            "n": "NO"
+        },
+        {
+            "t": "configuracion",
+            "c": "valor",
+            "d": "character varying",
+            "l": 500,
+            "n": "YES"
+        },
+        {
+            "t": "configuracion",
+            "c": "actualizado_en",
+            "d": "timestamp without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "curso",
+            "c": "id_curso",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "curso",
+            "c": "titulo",
+            "d": "character varying",
+            "l": 150,
+            "n": "YES"
+        },
+        {
+            "t": "curso",
+            "c": "descripcion",
+            "d": "text",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "curso",
+            "c": "modalidad",
+            "d": "character varying",
+            "l": 20,
+            "n": "YES"
+        },
+        {
+            "t": "curso",
+            "c": "cupos",
+            "d": "integer",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "curso",
+            "c": "es_gratuito",
+            "d": "boolean",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "curso",
+            "c": "id_categoria",
+            "d": "integer",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "curso",
+            "c": "id_tutor",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "curso",
+            "c": "fecha_inicio",
+            "d": "date",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "curso",
+            "c": "fecha_finalizacion",
+            "d": "date",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "curso",
+            "c": "estado",
+            "d": "character varying",
+            "l": 20,
+            "n": "NO"
+        },
+        {
+            "t": "curso",
+            "c": "motivo_cancelacion",
+            "d": "text",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "curso",
+            "c": "fecha_cancelacion",
+            "d": "timestamp without time zone",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "curso",
+            "c": "portada",
+            "d": "character varying",
+            "l": 255,
+            "n": "YES"
+        },
+        {
+            "t": "curso",
+            "c": "lugar",
+            "d": "character varying",
+            "l": 255,
+            "n": "YES"
+        },
+        {
+            "t": "curso_inscripcion",
+            "c": "id_inscripcion",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "curso_inscripcion",
+            "c": "id_curso",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "curso_inscripcion",
+            "c": "estado",
+            "d": "character varying",
+            "l": 20,
+            "n": "NO"
+        },
+        {
+            "t": "documento_solicitud",
+            "c": "id_documento",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "documento_solicitud",
+            "c": "nombre",
+            "d": "character varying",
+            "l": 150,
+            "n": "NO"
+        },
+        {
+            "t": "documento_solicitud",
+            "c": "ruta",
+            "d": "character varying",
+            "l": 500,
+            "n": "YES"
+        },
+        {
+            "t": "documento_solicitud",
+            "c": "id_solicitud",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "estudiante",
+            "c": "id_estudiante",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "estudiante",
+            "c": "registro",
+            "d": "character varying",
+            "l": 30,
+            "n": "YES"
+        },
+        {
+            "t": "facultad",
+            "c": "id_facultad",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "facultad",
+            "c": "nombre",
+            "d": "character varying",
+            "l": 150,
+            "n": "NO"
+        },
+        {
+            "t": "facultad",
+            "c": "sigla",
+            "d": "character varying",
+            "l": 15,
+            "n": "YES"
+        },
+        {
+            "t": "facultad",
+            "c": "activo",
+            "d": "boolean",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "facultad",
+            "c": "creado_en",
+            "d": "timestamp without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "formulario",
+            "c": "id_formulario",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "formulario",
+            "c": "titulo",
+            "d": "character varying",
+            "l": 150,
+            "n": "NO"
+        },
+        {
+            "t": "formulario",
+            "c": "preguntas",
+            "d": "text",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "formulario",
+            "c": "id_calificacion",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "horario_academico",
+            "c": "id_horario",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "horario_academico",
+            "c": "id_usuario",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "horario_academico",
+            "c": "dia_semana",
+            "d": "smallint",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "horario_academico",
+            "c": "hora_inicio",
+            "d": "time without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "horario_academico",
+            "c": "hora_fin",
+            "d": "time without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "horario_academico",
+            "c": "tipo",
+            "d": "character varying",
+            "l": 15,
+            "n": "NO"
+        },
+        {
+            "t": "horario_academico",
+            "c": "descripcion",
+            "d": "character varying",
+            "l": 100,
+            "n": "YES"
+        },
+        {
+            "t": "horario_academico",
+            "c": "origen",
+            "d": "character varying",
+            "l": 10,
+            "n": "NO"
+        },
+        {
+            "t": "horario_academico",
+            "c": "creado_en",
+            "d": "timestamp without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "horario_curso",
+            "c": "id_horario_curso",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "horario_curso",
+            "c": "id_curso",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "horario_curso",
+            "c": "dia_semana",
+            "d": "smallint",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "horario_curso",
+            "c": "hora_inicio",
+            "d": "time without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "horario_curso",
+            "c": "hora_fin",
+            "d": "time without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "inscripcion",
+            "c": "id_inscripcion",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "inscripcion",
+            "c": "fecha",
+            "d": "date",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "inscripcion",
+            "c": "estado",
+            "d": "boolean",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "inscripcion",
+            "c": "motivo_cancelacion",
+            "d": "character varying",
+            "l": 500,
+            "n": "YES"
+        },
+        {
+            "t": "inscripcion",
+            "c": "id_usuario",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "migrations",
+            "c": "id",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "migrations",
+            "c": "migration",
+            "d": "character varying",
+            "l": 255,
+            "n": "NO"
+        },
+        {
+            "t": "migrations",
+            "c": "batch",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "notificacion",
+            "c": "id_notificacion",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "notificacion",
+            "c": "mensaje",
+            "d": "character varying",
+            "l": 500,
+            "n": "NO"
+        },
+        {
+            "t": "notificacion",
+            "c": "fecha",
+            "d": "date",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "notificacion",
+            "c": "estado",
+            "d": "boolean",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "notificacion",
+            "c": "titulo",
+            "d": "character varying",
+            "l": 150,
+            "n": "YES"
+        },
+        {
+            "t": "notificacion",
+            "c": "enlace",
+            "d": "character varying",
+            "l": 255,
+            "n": "YES"
+        },
+        {
+            "t": "notificacion_usuario",
+            "c": "id_usuario",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "notificacion_usuario",
+            "c": "id_notificacion",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "perfil_academico",
+            "c": "id_perfil_academico",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "perfil_academico",
+            "c": "biografia",
+            "d": "text",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "perfil_academico",
+            "c": "enlaces",
+            "d": "text",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "perfil_academico",
+            "c": "conocimiento",
+            "d": "text",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "perfil_academico",
+            "c": "id_tutor",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "recordatorio_sesion",
+            "c": "id_curso",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "recordatorio_sesion",
+            "c": "fecha",
+            "d": "date",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "recordatorio_sesion",
+            "c": "enviado_en",
+            "d": "timestamp without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "recurso",
+            "c": "id_recurso",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "recurso",
+            "c": "id_temario",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "recurso",
+            "c": "id_curso",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "recurso",
+            "c": "nombre",
+            "d": "character varying",
+            "l": 150,
+            "n": "NO"
+        },
+        {
+            "t": "recurso",
+            "c": "enlace",
+            "d": "character varying",
+            "l": 255,
+            "n": "YES"
+        },
+        {
+            "t": "reporte_resena",
+            "c": "id_reporte",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "reporte_resena",
+            "c": "id_calificacion",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "reporte_resena",
+            "c": "id_tutor",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "reporte_resena",
+            "c": "motivo",
+            "d": "character varying",
+            "l": 300,
+            "n": "NO"
+        },
+        {
+            "t": "reporte_resena",
+            "c": "estado",
+            "d": "character varying",
+            "l": 15,
+            "n": "NO"
+        },
+        {
+            "t": "reporte_resena",
+            "c": "creado_en",
+            "d": "timestamp without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "reporte_resena",
+            "c": "revisado_por",
+            "d": "integer",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "reporte_resena",
+            "c": "revisado_en",
+            "d": "timestamp without time zone",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "restablecimiento_clave",
+            "c": "correo",
+            "d": "character varying",
+            "l": 150,
+            "n": "NO"
+        },
+        {
+            "t": "restablecimiento_clave",
+            "c": "token_hash",
+            "d": "character varying",
+            "l": 64,
+            "n": "NO"
+        },
+        {
+            "t": "restablecimiento_clave",
+            "c": "creado_en",
+            "d": "timestamp without time zone",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "sesion_curso",
+            "c": "id_curso",
+            "d": "integer",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "sesion_curso",
+            "c": "fecha",
+            "d": "date",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "sesion_curso",
+            "c": "dia_semana",
+            "d": "smallint",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "sesion_curso",
+            "c": "hora_inicio",
+            "d": "time without time zone",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "sesion_curso",
+            "c": "hora_fin",
+            "d": "time without time zone",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "c": "id_solicitud",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "c": "estado",
+            "d": "character varying",
+            "l": 20,
+            "n": "NO"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "c": "fecha",
+            "d": "date",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "c": "comentario_rechazo",
+            "d": "text",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "c": "id_administrador",
+            "d": "integer",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "c": "id_estudiante",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "c": "tipo_academico",
+            "d": "character varying",
+            "l": 30,
+            "n": "NO"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "c": "codigo",
+            "d": "character varying",
+            "l": 50,
+            "n": "YES"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "c": "fecha_revision",
+            "d": "timestamp without time zone",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "temario",
+            "c": "id_curso",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "temario",
+            "c": "id_temario",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "temario",
+            "c": "nombre",
+            "d": "character varying",
+            "l": 150,
+            "n": "NO"
+        },
+        {
+            "t": "temario",
+            "c": "fecha",
+            "d": "date",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "temario",
+            "c": "estado",
+            "d": "character varying",
+            "l": 20,
+            "n": "YES"
+        },
+        {
+            "t": "temario",
+            "c": "hora_inicio",
+            "d": "time without time zone",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "temario",
+            "c": "hora_fin",
+            "d": "time without time zone",
+            "l": null,
+            "n": "YES"
+        },
+        {
+            "t": "temario",
+            "c": "lugar",
+            "d": "character varying",
+            "l": 255,
+            "n": "YES"
+        },
+        {
+            "t": "temario",
+            "c": "recordatorio_enviado",
+            "d": "boolean",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "tutor",
+            "c": "id_tutor",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "tutor",
+            "c": "tipo_academico",
+            "d": "character varying",
+            "l": 30,
+            "n": "NO"
+        },
+        {
+            "t": "tutor",
+            "c": "habilitado",
+            "d": "boolean",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "usuario",
+            "c": "id_usuario",
+            "d": "integer",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "usuario",
+            "c": "nombres",
+            "d": "character varying",
+            "l": 100,
+            "n": "NO"
+        },
+        {
+            "t": "usuario",
+            "c": "apellidos",
+            "d": "character varying",
+            "l": 100,
+            "n": "NO"
+        },
+        {
+            "t": "usuario",
+            "c": "correo",
+            "d": "character varying",
+            "l": 150,
+            "n": "NO"
+        },
+        {
+            "t": "usuario",
+            "c": "contrasena",
+            "d": "character varying",
+            "l": 255,
+            "n": "NO"
+        },
+        {
+            "t": "usuario",
+            "c": "telefono",
+            "d": "character varying",
+            "l": 20,
+            "n": "YES"
+        },
+        {
+            "t": "usuario",
+            "c": "facultad",
+            "d": "character varying",
+            "l": 100,
+            "n": "YES"
+        },
+        {
+            "t": "usuario",
+            "c": "tipo_registro",
+            "d": "character varying",
+            "l": 30,
+            "n": "NO"
+        },
+        {
+            "t": "usuario",
+            "c": "activo",
+            "d": "boolean",
+            "l": null,
+            "n": "NO"
+        },
+        {
+            "t": "usuario",
+            "c": "foto_perfil",
+            "d": "character varying",
+            "l": 255,
+            "n": "YES"
+        },
+        {
+            "t": "usuario",
+            "c": "registro_auxiliar",
+            "d": "character varying",
+            "l": 30,
+            "n": "YES"
+        },
+        {
+            "t": "usuario",
+            "c": "codigo_docente",
+            "d": "character varying",
+            "l": 30,
+            "n": "YES"
+        },
+        {
+            "t": "usuario",
+            "c": "id_carrera",
+            "d": "integer",
+            "l": null,
+            "n": "YES"
+        }
+    ],
+    "pk": [
+        {
+            "t": "facultad",
+            "c": "id_facultad"
+        },
+        {
+            "t": "carrera",
+            "c": "id_carrera"
+        },
+        {
+            "t": "horario_curso",
+            "c": "id_horario_curso"
+        },
+        {
+            "t": "recordatorio_sesion",
+            "c": "id_curso"
+        },
+        {
+            "t": "recordatorio_sesion",
+            "c": "fecha"
+        },
+        {
+            "t": "reporte_resena",
+            "c": "id_reporte"
+        },
+        {
+            "t": "configuracion",
+            "c": "clave"
+        },
+        {
+            "t": "restablecimiento_clave",
+            "c": "correo"
+        },
+        {
+            "t": "migrations",
+            "c": "id"
+        },
+        {
+            "t": "usuario",
+            "c": "id_usuario"
+        },
+        {
+            "t": "estudiante",
+            "c": "id_estudiante"
+        },
+        {
+            "t": "tutor",
+            "c": "id_tutor"
+        },
+        {
+            "t": "administrador",
+            "c": "id_administrador"
+        },
+        {
+            "t": "perfil_academico",
+            "c": "id_perfil_academico"
+        },
+        {
+            "t": "categoria",
+            "c": "id_categoria"
+        },
+        {
+            "t": "curso",
+            "c": "id_curso"
+        },
+        {
+            "t": "certificado",
+            "c": "id_certificado"
+        },
+        {
+            "t": "horario_academico",
+            "c": "id_horario"
+        },
+        {
+            "t": "temario",
+            "c": "id_curso"
+        },
+        {
+            "t": "temario",
+            "c": "id_temario"
+        },
+        {
+            "t": "recurso",
+            "c": "id_recurso"
+        },
+        {
+            "t": "recurso",
+            "c": "id_temario"
+        },
+        {
+            "t": "recurso",
+            "c": "id_curso"
+        },
+        {
+            "t": "inscripcion",
+            "c": "id_inscripcion"
+        },
+        {
+            "t": "curso_inscripcion",
+            "c": "id_inscripcion"
+        },
+        {
+            "t": "curso_inscripcion",
+            "c": "id_curso"
+        },
+        {
+            "t": "calificacion_resena",
+            "c": "id_calificacion"
+        },
+        {
+            "t": "formulario",
+            "c": "id_formulario"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "c": "id_solicitud"
+        },
+        {
+            "t": "documento_solicitud",
+            "c": "id_documento"
+        },
+        {
+            "t": "notificacion",
+            "c": "id_notificacion"
+        },
+        {
+            "t": "notificacion_usuario",
+            "c": "id_usuario"
+        },
+        {
+            "t": "notificacion_usuario",
+            "c": "id_notificacion"
+        }
+    ],
+    "fk": [
+        {
+            "t": "carrera",
+            "r": "facultad",
+            "def": "FOREIGN KEY (id_facultad) REFERENCES facultad(id_facultad) ON DELETE RESTRICT"
+        },
+        {
+            "t": "usuario",
+            "r": "carrera",
+            "def": "FOREIGN KEY (id_carrera) REFERENCES carrera(id_carrera) ON DELETE RESTRICT"
+        },
+        {
+            "t": "horario_curso",
+            "r": "curso",
+            "def": "FOREIGN KEY (id_curso) REFERENCES curso(id_curso) ON DELETE CASCADE"
+        },
+        {
+            "t": "recordatorio_sesion",
+            "r": "curso",
+            "def": "FOREIGN KEY (id_curso) REFERENCES curso(id_curso) ON DELETE CASCADE"
+        },
+        {
+            "t": "reporte_resena",
+            "r": "calificacion_resena",
+            "def": "FOREIGN KEY (id_calificacion) REFERENCES calificacion_resena(id_calificacion) ON DELETE CASCADE"
+        },
+        {
+            "t": "reporte_resena",
+            "r": "usuario",
+            "def": "FOREIGN KEY (id_tutor) REFERENCES usuario(id_usuario)"
+        },
+        {
+            "t": "reporte_resena",
+            "r": "usuario",
+            "def": "FOREIGN KEY (revisado_por) REFERENCES usuario(id_usuario)"
+        },
+        {
+            "t": "estudiante",
+            "r": "usuario",
+            "def": "FOREIGN KEY (id_estudiante) REFERENCES usuario(id_usuario) ON DELETE CASCADE"
+        },
+        {
+            "t": "tutor",
+            "r": "usuario",
+            "def": "FOREIGN KEY (id_tutor) REFERENCES usuario(id_usuario) ON DELETE CASCADE"
+        },
+        {
+            "t": "administrador",
+            "r": "usuario",
+            "def": "FOREIGN KEY (id_administrador) REFERENCES usuario(id_usuario) ON DELETE CASCADE"
+        },
+        {
+            "t": "perfil_academico",
+            "r": "tutor",
+            "def": "FOREIGN KEY (id_tutor) REFERENCES tutor(id_tutor) ON DELETE CASCADE"
+        },
+        {
+            "t": "curso",
+            "r": "categoria",
+            "def": "FOREIGN KEY (id_categoria) REFERENCES categoria(id_categoria)"
+        },
+        {
+            "t": "curso",
+            "r": "tutor",
+            "def": "FOREIGN KEY (id_tutor) REFERENCES tutor(id_tutor)"
+        },
+        {
+            "t": "certificado",
+            "r": "curso_inscripcion",
+            "def": "FOREIGN KEY (id_inscripcion, id_curso) REFERENCES curso_inscripcion(id_inscripcion, id_curso) ON DELETE CASCADE"
+        },
+        {
+            "t": "horario_academico",
+            "r": "usuario",
+            "def": "FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON DELETE CASCADE"
+        },
+        {
+            "t": "temario",
+            "r": "curso",
+            "def": "FOREIGN KEY (id_curso) REFERENCES curso(id_curso) ON DELETE CASCADE"
+        },
+        {
+            "t": "recurso",
+            "r": "temario",
+            "def": "FOREIGN KEY (id_curso, id_temario) REFERENCES temario(id_curso, id_temario) ON DELETE CASCADE"
+        },
+        {
+            "t": "inscripcion",
+            "r": "usuario",
+            "def": "FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)"
+        },
+        {
+            "t": "curso_inscripcion",
+            "r": "inscripcion",
+            "def": "FOREIGN KEY (id_inscripcion) REFERENCES inscripcion(id_inscripcion) ON DELETE CASCADE"
+        },
+        {
+            "t": "curso_inscripcion",
+            "r": "curso",
+            "def": "FOREIGN KEY (id_curso) REFERENCES curso(id_curso)"
+        },
+        {
+            "t": "notificacion_usuario",
+            "r": "usuario",
+            "def": "FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON DELETE CASCADE"
+        },
+        {
+            "t": "notificacion_usuario",
+            "r": "notificacion",
+            "def": "FOREIGN KEY (id_notificacion) REFERENCES notificacion(id_notificacion) ON DELETE CASCADE"
+        },
+        {
+            "t": "calificacion_resena",
+            "r": "curso_inscripcion",
+            "def": "FOREIGN KEY (id_inscripcion, id_curso) REFERENCES curso_inscripcion(id_inscripcion, id_curso)"
+        },
+        {
+            "t": "formulario",
+            "r": "calificacion_resena",
+            "def": "FOREIGN KEY (id_calificacion) REFERENCES calificacion_resena(id_calificacion) ON DELETE CASCADE"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "r": "administrador",
+            "def": "FOREIGN KEY (id_administrador) REFERENCES administrador(id_administrador)"
+        },
+        {
+            "t": "solicitud_habilitacion",
+            "r": "estudiante",
+            "def": "FOREIGN KEY (id_estudiante) REFERENCES estudiante(id_estudiante)"
+        },
+        {
+            "t": "documento_solicitud",
+            "r": "solicitud_habilitacion",
+            "def": "FOREIGN KEY (id_solicitud) REFERENCES solicitud_habilitacion(id_solicitud) ON DELETE CASCADE"
+        }
+    ],
+    "v": [
+        {
+            "t": "sesion_curso"
+        }
+    ]
+}

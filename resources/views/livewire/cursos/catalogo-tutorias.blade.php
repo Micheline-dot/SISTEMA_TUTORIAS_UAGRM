@@ -54,7 +54,7 @@
 
     @include('livewire.cursos._tarjeta-estilos')
 
-    {{-- (+) CU30 Recomendaciones según el horario académico --}}
+    {{-- (+) CU30 Horario académico --}}
     @if (! $tieneHorario)
         <section class="reco aviso">
             <span class="reco-ico" aria-hidden="true">🕒</span>
@@ -64,22 +64,21 @@
             </div>
             <a class="reco-btn" href="{{ route('horario') }}" wire:navigate>Subir mi horario</a>
         </section>
-    @elseif (! $hayFiltros)
+    @endif
+
+    {{-- (+) CU35 Recomendaciones personalizadas (colaborativo + carrera + popularidad + horario) --}}
+    @if (! $hayFiltros && count($recomendadas) > 0)
         <section class="reco">
             <div class="reco-cab">
-                <h3>⭐ Recomendadas para tu horario</h3>
-                <a href="{{ route('horario') }}" wire:navigate>Ver mi horario</a>
+                <h3>⭐ Recomendadas para ti</h3>
+                @if ($tieneHorario) <a href="{{ route('horario') }}" wire:navigate>Ver mi horario</a> @endif
             </div>
-            @if (count($recomendadas) > 0)
-                <p>Ninguna de sus sesiones choca con tus clases.</p>
-                <div class="tt-lista">
-                    @foreach ($recomendadas as $t)
-                        @include('livewire.cursos._tarjeta-tutoria', ['t' => $t, 'ajuste' => $ajustes[$t->id] ?? null, 'clave' => 'reco-'])
-                    @endforeach
-                </div>
-            @else
-                <p>Por ahora no hay tutorías con horario definido que encajen por completo en tus horas libres. Revisa el catálogo: en cada tarjeta verás cuántas sesiones encajan.</p>
-            @endif
+            <p>Según lo que tomaron estudiantes con intereses parecidos, tu carrera y {{ $tieneHorario ? 'tus horas libres (ninguna choca con tus clases)' : 'lo más solicitado' }}.</p>
+            <div class="tt-lista">
+                @foreach ($recomendadas as $r)
+                    @include('livewire.cursos._tarjeta-tutoria', ['t' => $r->course, 'ajuste' => $r->fit, 'motivo' => $r->reason, 'clave' => 'reco-'])
+                @endforeach
+            </div>
         </section>
     @endif
 
@@ -120,6 +119,7 @@
         <div class="campo">
             <label for="orden">Ordenar por</label>
             <select id="orden" wire:model.live="orden">
+                <option value="RELEVANCIA">Más relevantes</option>
                 <option value="RECIENTES">Más recientes</option>
                 <option value="PROXIMOS">Próximas a iniciar</option>
                 <option value="VALORACION">Mejor valoradas</option>
@@ -143,7 +143,14 @@
 
     @if (count($tutorias) === 0)
         <div class="vacio">
-            @if ($hayFiltros)
+            @if ($sugerencia)
+                <p style="margin:0 0 8px">¿Quisiste decir
+                    <button class="btn-link" wire:click="usarSugerencia(@js($sugerencia))">«{{ $sugerencia }}»</button>?</p>
+            @endif
+            @if ($ocultasPorFiltros > 0)
+                Hay {{ $ocultasPorFiltros }} tutoría(s) que coinciden con «{{ trim($search) }}», pero no cumplen los filtros seleccionados{{ $compatibles ? ' (por ejemplo, «Solo compatibles con mi horario»)' : '' }}.
+                <button class="btn-link" wire:click="quitarFiltros">Quitar los filtros y mantener la búsqueda</button>
+            @elseif ($hayFiltros)
                 No encontramos tutorías con esos criterios. Prueba con otra búsqueda o
                 <button class="btn-link" wire:click="limpiarFiltros">limpia los filtros</button>.
             @else
@@ -153,7 +160,7 @@
     @else
         <div class="tt-lista">
             @foreach ($tutorias as $t)
-                @include('livewire.cursos._tarjeta-tutoria', ['t' => $t, 'ajuste' => $ajustes[$t->id] ?? null])
+                @include('livewire.cursos._tarjeta-tutoria', ['t' => $t, 'ajuste' => $ajustes[$t->id] ?? null, 'motivo' => isset($porSignificado[$t->id]) ? 'Relacionada por tema con tu búsqueda' : null])
             @endforeach
         </div>
     @endif

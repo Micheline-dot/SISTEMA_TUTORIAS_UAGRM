@@ -29,6 +29,22 @@ final class DbTutoringSessionRepository implements TutoringSessionRepository
             ->all();
     }
 
+    public function weeklySlots(): array
+    {
+        return DB::table('horario_curso as h')
+            ->join('curso as c', 'c.id_curso', '=', 'h.id_curso')
+            ->where('c.estado', 'PUBLICADO')
+            ->orderBy('h.id_curso')->orderBy('h.dia_semana')->orderBy('h.hora_inicio')
+            ->get(['h.id_curso', 'h.dia_semana', 'h.hora_inicio', 'h.hora_fin'])
+            ->map(fn (object $r): array => [
+                'courseId' => (string) $r->id_curso,
+                'day' => (int) $r->dia_semana,
+                'startTime' => substr((string) $r->hora_inicio, 0, 5),
+                'endTime' => substr((string) $r->hora_fin, 0, 5),
+            ])
+            ->all();
+    }
+
     public function coursesToExclude(string $userId): array
     {
         $enrolled = DB::table('curso_inscripcion as ci')
